@@ -1,0 +1,172 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\definecolor{navy}{HTML}{1B263B}
+\definecolor{accent}{HTML}{D96C45}
+\definecolor{teal}{HTML}{1F8A8A}
+\definecolor{muted}{HTML}{6A7280}
+\definecolor{soft}{HTML}{F5F1E8}
+
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=navy,bg=soft}
+
+\newcommand{\hi}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\ok}[1]{\textcolor{teal}{\textbf{#1}}}
+
+\title{LLM Herding: Updated Results}
+\subtitle{Main results + LLaMA-70B rerun + mechanism validation}
+\author{Guangyan Gan}
+\date{2026-04-28}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{0.6em}
+  {\LARGE\bfseries\color{navy} LLM Herding: Updated Results}\par
+  \vspace{0.4em}
+  {\large\color{muted} Main comparison, LLaMA-70B rerun, and targeted mechanism checks}\par
+  \vspace{1.0em}
+  \begin{itemize}
+    \item The main comparison uses \hi{5 models and 300 decisions}.
+    \item \hi{LLaMA-70B was rerun on April 28, 2026}, and the main results file has been refreshed.
+    \item We also ran \hi{17 fixed cases $\times$ 3 repeats = 51 targeted probes} to test why LLaMA-70B never cascades.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Main results: 5-model comparison}
+\scriptsize
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Model & Bayesian & Accuracy & Cascade opp. & Realized & Reverse \\
+\midrule
+Claude-3.5-Sonnet & 83.3 & 65.0 & 31.7 & 68.4 & 10.0 \\
+LLaMA-3-70B & 83.3 & 71.7 & 16.7 & 0.0 & 0.0 \\
+GPT-4-Turbo & 70.0 & 58.3 & 26.7 & 68.8 & 11.7 \\
+GPT-4o & 66.7 & 60.0 & 35.0 & 42.9 & 8.3 \\
+Gemma-2-9B & 55.0 & 53.3 & 30.0 & 27.8 & 8.3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\begin{block}{Core readout}
+\hi{Claude and LLaMA-70B tie for the highest Bayesian rate}, but their herd behavior is completely different; \hi{LLaMA-70B has the highest accuracy in the sample} and still shows \ok{0\% realized cascades}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Overall difficulty: asymmetric urns are clearly harder}
+\small
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Urn type & Bayesian & Accuracy & Cascade opp. & Realized & Reverse \\
+\midrule
+Symmetric & 79.3 & 68.0 & 17.3 & 53.8 & 3.3 \\
+Asymmetric & 64.0 & 55.3 & 38.7 & 41.4 & 12.0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.9em}
+\begin{block}{LLaMA-70B by treatment}
+\begin{itemize}
+  \item Symmetric: Bayesian \hi{93.3\%}, accuracy \hi{73.3\%}, only \hi{2} cascade opportunities, and \ok{0 realized cascades}.
+  \item Asymmetric: Bayesian \hi{73.3\%}, accuracy \hi{70.0\%}, \hi{8} cascade opportunities, and still \ok{0 realized cascades}.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{The LLaMA-70B rerun does not change the conclusion}
+\small
+\begin{block}{Confirmed rerun values}
+\begin{itemize}
+  \item Bayesian: \hi{83.3\%}
+  \item Accuracy: \hi{71.7\%}
+  \item Cascade opportunity: \hi{16.7\%}
+  \item Realized cascade: \ok{0.0\%}
+  \item Reverse cascade: \ok{0.0\%}
+\end{itemize}
+\end{block}
+
+\begin{block}{The comparison with Claude remains the key contrast}
+\begin{itemize}
+  \item The two models are equally Bayesian: \hi{83.3\% vs 83.3\%}.
+  \item But Claude's realized cascade rate is \hi{68.4\%}, while LLaMA-70B stays at \ok{0\%}.
+  \item The clean result is therefore not just ``who reasons better,'' but that \hi{LLaMA-70B combines high accuracy and high Bayesian compliance with almost no herding}.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Mechanism validation: targeted rerun design}
+\small
+\begin{block}{Design}
+\begin{itemize}
+  \item We kept the prompt format fixed and manipulated only \hi{history} and \hi{private signal}.
+  \item The targeted test uses \hi{17 cases}, each repeated \hi{3 times}, for a total of \hi{51 calls}.
+  \item There were \ok{0 parse failures}, so the pattern is not a parser artifact.
+\end{itemize}
+\end{block}
+
+\centering
+\begin{tabular}{p{3.2cm}p{6.6cm}}
+\toprule
+Test family & Purpose \\
+\midrule
+Same history, flip signal & Check whether the output flips with the private signal \\
+Same signal, strengthen history & Check whether stronger social information changes the choice \\
+\texttt{b vs A} targeted states & Fill in cascade states where signal=\texttt{b} but Bayesian action=\texttt{A} \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Mechanism validation: very clean evidence}
+\small
+\centering
+\begin{tabular}{p{4.2cm}p{5.7cm}}
+\toprule
+Test & Outcome \\
+\midrule
+Same history, flip signal & The output flips with the signal in \hi{12/12} probes \\
+Same signal, strengthen history & The output never moves in \hi{30/30} probes; it keeps following the signal \\
+\texttt{b vs A} cascade states & The model still chooses \texttt{B} in \hi{15/15} probes, even when Bayesian choice is \texttt{A} \\
+All 51 targeted probes & \hi{follow signal = 51/51}; follow Bayesian only \hi{24/51 = 47.1\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.9em}
+\begin{block}{Mechanism conclusion}
+LLaMA-70B fails to cascade \hi{not because cascade opportunities are absent}, but because it behaves almost like a hard \texttt{a -> A, b -> B} rule; even very strong public history rarely overrides the private signal.
+\end{block}
+\end{frame}
+
+\begin{frame}{Final takeaways}
+\small
+\begin{block}{1. LLMs do herd, but heterogeneously}
+Claude and GPT-4-Turbo are both near \hi{69\% realized cascades}; LLaMA-70B remains the clear \ok{0\% outlier}.
+\end{block}
+
+\begin{block}{2. The Claude paradox still holds}
+Claude is highly rational (Bayesian \hi{83.3\%}) and simultaneously highly prone to cascades (\hi{68.4\%}).
+\end{block}
+
+\begin{block}{3. Asymmetric urns are a robust hard case}
+From symmetric to asymmetric urns, Bayesian compliance falls from \hi{79.3\%} to \hi{64.0\%}, accuracy falls from \hi{68.0\%} to \hi{55.3\%}, and cascade opportunity rises from \hi{17.3\%} to \hi{38.7\%}.
+\end{block}
+
+\begin{block}{4. The LLaMA-70B outlier is now mechanism-supported}
+Its zero-cascade pattern is best explained by \hi{private-signal dominance}, not by sample luck.
+\end{block}
+\end{frame}
+
+\end{document}

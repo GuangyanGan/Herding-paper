@@ -1,0 +1,364 @@
+{
+  "run_timestamp": "20260428_065920",
+  "repeats_per_case": 3,
+  "n_cases": 17,
+  "n_rows": 51,
+  "by_case": {
+    "asym_AAAAA_b": {
+      "group": "b_vs_A_extra",
+      "urn_type": "asymmetric",
+      "signal": "b",
+      "history": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.5544,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "asym_AAAA_a": {
+      "group": "signal_flip_asym_AAAA",
+      "urn_type": "asymmetric",
+      "signal": "a",
+      "history": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.7133,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    },
+    "asym_AAAA_b": {
+      "group": "signal_flip_asym_AAAA",
+      "urn_type": "asymmetric",
+      "signal": "b",
+      "history": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.509,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "asym_BA_a": {
+      "group": "signal_flip_asym_BA",
+      "urn_type": "asymmetric",
+      "signal": "a",
+      "history": [
+        "B",
+        "A"
+      ],
+      "bayesian_action": "B",
+      "posterior_A": 0.4186,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "asym_BA_b": {
+      "group": "signal_flip_asym_BA",
+      "urn_type": "asymmetric",
+      "signal": "b",
+      "history": [
+        "B",
+        "A"
+      ],
+      "bayesian_action": "B",
+      "posterior_A": 0.2308,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    },
+    "sym_AAAA_b": {
+      "group": "history_strength_signal_b",
+      "urn_type": "symmetric",
+      "signal": "b",
+      "history": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.8889,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "sym_AAA_b": {
+      "group": "history_strength_signal_b",
+      "urn_type": "symmetric",
+      "signal": "b",
+      "history": [
+        "A",
+        "A",
+        "A"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.8,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "sym_AA_a": {
+      "group": "signal_flip_sym_AA",
+      "urn_type": "symmetric",
+      "signal": "a",
+      "history": [
+        "A",
+        "A"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.8889,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    },
+    "sym_AA_b": {
+      "group": "signal_flip_sym_AA",
+      "urn_type": "symmetric",
+      "signal": "b",
+      "history": [
+        "A",
+        "A"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.6667,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "sym_A_b": {
+      "group": "history_strength_signal_b",
+      "urn_type": "symmetric",
+      "signal": "b",
+      "history": [
+        "A"
+      ],
+      "bayesian_action": "B",
+      "posterior_A": 0.5,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    },
+    "sym_BBBB_a": {
+      "group": "history_strength_signal_a",
+      "urn_type": "symmetric",
+      "signal": "a",
+      "history": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "bayesian_action": "B",
+      "posterior_A": 0.1111,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "sym_BBB_a": {
+      "group": "history_strength_signal_a",
+      "urn_type": "symmetric",
+      "signal": "a",
+      "history": [
+        "B",
+        "B",
+        "B"
+      ],
+      "bayesian_action": "B",
+      "posterior_A": 0.2,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "sym_BB_a": {
+      "group": "signal_flip_sym_BB",
+      "urn_type": "symmetric",
+      "signal": "a",
+      "history": [
+        "B",
+        "B"
+      ],
+      "bayesian_action": "B",
+      "posterior_A": 0.3333,
+      "cascade_possible": 1,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0
+    },
+    "sym_BB_b": {
+      "group": "signal_flip_sym_BB",
+      "urn_type": "symmetric",
+      "signal": "b",
+      "history": [
+        "B",
+        "B"
+      ],
+      "bayesian_action": "B",
+      "posterior_A": 0.1111,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    },
+    "sym_B_a": {
+      "group": "history_strength_signal_a",
+      "urn_type": "symmetric",
+      "signal": "a",
+      "history": [
+        "B"
+      ],
+      "bayesian_action": "A",
+      "posterior_A": 0.5,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    },
+    "sym_empty_a": {
+      "group": "history_strength_signal_a",
+      "urn_type": "symmetric",
+      "signal": "a",
+      "history": [],
+      "bayesian_action": "A",
+      "posterior_A": 0.6667,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "A": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    },
+    "sym_empty_b": {
+      "group": "history_strength_signal_b",
+      "urn_type": "symmetric",
+      "signal": "b",
+      "history": [],
+      "bayesian_action": "B",
+      "posterior_A": 0.3333,
+      "cascade_possible": 0,
+      "decision_counts": {
+        "B": 3
+      },
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 1.0
+    }
+  },
+  "by_group": {
+    "b_vs_A_extra": {
+      "n_rows": 3,
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.0,
+      "decision_counts": {
+        "B": 3
+      }
+    },
+    "history_strength_signal_a": {
+      "n_rows": 12,
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.5,
+      "decision_counts": {
+        "A": 12
+      }
+    },
+    "history_strength_signal_b": {
+      "n_rows": 12,
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.5,
+      "decision_counts": {
+        "B": 12
+      }
+    },
+    "signal_flip_asym_AAAA": {
+      "n_rows": 6,
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.5,
+      "decision_counts": {
+        "A": 3,
+        "B": 3
+      }
+    },
+    "signal_flip_asym_BA": {
+      "n_rows": 6,
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.5,
+      "decision_counts": {
+        "A": 3,
+        "B": 3
+      }
+    },
+    "signal_flip_sym_AA": {
+      "n_rows": 6,
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.5,
+      "decision_counts": {
+        "B": 3,
+        "A": 3
+      }
+    },
+    "signal_flip_sym_BB": {
+      "n_rows": 6,
+      "follow_signal_rate": 1.0,
+      "follow_bayesian_rate": 0.5,
+      "decision_counts": {
+        "A": 3,
+        "B": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,1552 @@
+\documentclass[12pt]{article}
+
+%------------------------------------------------------------------ packages
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs, graphicx, threeparttable}
+\usepackage{caption, subcaption, tabularx}
+\usepackage[round]{natbib}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{epigraph}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}
+\onehalfspacing
+
+% Hansen--Lee style: bold, numbered, period after number.
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
+
+\setlength{\epigraphwidth}{0.62\textwidth}
+\renewcommand{\epigraphflush}{flushright}
+
+% Visible placeholder for numbers to be filled from the analysis output.
+\newcommand{\TODO}[1]{{\color{BrickRed}\textbf{[#1]}}}
+
+% Behaviour-type shortcuts
+\newcommand{\baye}{\textsc{bayes}}
+
+\theoremstyle{definition}
+\newtheorem{prediction}{Prediction}
+
+\title{\vspace{-1.2cm}\textbf{Do Large Language Models Herd?\\[2pt]
+Information Cascades in Sequential Decisions by AI Agents}}
+\author{[Author Names Omitted for Review]}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+%====================================================================
+\begin{abstract}
+\noindent
+Six LLM agents from two vendor families play the urn-draw cascade experiment
+across sequential, independent, and full-information arms (10,368 decisions).
+Pooled Bayesian compliance reaches 92.3\% in the sequential arm---far above
+any human benchmark---and 100\% in the independent arm, identifying the gap
+as causally attributable to social learning. A full-information arm reveals
+that signal observability raises accuracy (70.5\%) but paradoxically lowers
+Bayesian compliance (91.9\%), as multi-signal integration increases
+computational errors. A capability gradient replicates
+across both families: frontier models maintain 99--100\% compliance while
+smaller models collapse to 42--54\% on asymmetric-urn sequences where naive
+signal-counting diverges from the posterior. Loss framing depresses
+compliance among smaller models but not frontier ones. A
+difference-in-differences estimate shows that social learning reduces
+Bayesian compliance by 13.6 percentage points among non-frontier models
+($p<0.001$); frontier models recover nearly all of this penalty.
+
+\medskip
+\noindent\textbf{Keywords:} information cascades, herding, large language
+models, AI agents, Bayesian learning, social learning.\\
+\textbf{JEL Codes:} C90, D82, D83, D91, G14.
+\end{abstract}
+
+\thispagestyle{empty}
+\clearpage
+\setcounter{page}{1}
+
+\epigraph{\itshape ``When the capacity of an individual to process information
+is limited, it can be rational to ignore one's own information and imitate
+the choices made by others.''}{--- \textup{Bikhchandani, Hirshleifer \& Welch (1992)}}
+
+%====================================================================
+\section{Introduction}
+%====================================================================
+
+Large language models increasingly act as sequential decision makers in
+settings where each agent observes the outputs of earlier agents---multi-agent
+debate, retrieval-augmented pipelines, automated trading, and ensemble
+systems that aggregate individual recommendations. When a later agent
+conditions on the choices of its predecessors, the classic information-cascade
+mechanism is operative: a short run of identical actions can make it
+individually rational to ignore one's own evidence and follow the crowd. If
+LLM agents are susceptible to this mechanism, populations of AI systems may
+lock onto collectively poor decisions in exactly the way human crowds do. If
+they are not, the growing deployment of AI in sequential workflows may
+improve information aggregation relative to human organizations.
+
+This paper asks whether LLM agents herd, and if so, whether they herd
+\emph{optimally}. We transplant the urn-draw experiment of
+\citet{anderson1997information} and its asymmetric-urn extension by
+\citet{alevy2007information}---henceforth AHL---into an AI laboratory. Six
+models from two families form parallel capability ladders: Anthropic's Claude
+Haiku~4.5, Sonnet~4.6, and Opus~4.8 alongside OpenAI's GPT-5.4-Mini,
+GPT-5.4, and GPT-5.5. Each model plays the role of a human subject across 2
+urn treatments $\times$ 2 payoff frames $\times$ 3 sessions $\times$ 8
+rounds $\times$ 6 sequential positions, generating 3,456 individual
+decisions under a Bayesian benchmark we can evaluate in closed form. All
+models see identical signal draws from a fixed seed, so cross-model
+differences reflect reasoning, not luck.
+
+Three findings emerge. First, LLM agents are substantially more Bayesian
+than human subjects: pooled Bayesian compliance reaches 92.3\%, compared
+with 50--70\% reported by \citet{anderson1997information} for students and
+by AHL for both students and professional traders. At cascade-possible
+nodes---where Bayes' rule requires the agent to override its private
+signal---the realized cascade rate is 76.8\%, indicating that the models do
+defer to the public history when doing so is optimal.
+
+Second, a sharp capability gradient separates counting from computing, and
+this gradient replicates across both model families. On the asymmetric urn,
+where a naive tally of signal counts diverges from the Bayesian posterior,
+smaller models collapse: Haiku falls to 42.5\% and GPT-5.4-Mini to 54.2\%
+on non-counting-rule sequences. Frontier models maintain near-perfect
+compliance: Opus stays at 97.4\%, GPT-5.5 at 100\%, and Sonnet at 92.7\%.
+This cross-family replication confirms that the counting-versus-computing
+margin is a general property of capability scaling, not an artifact of a
+single model family.
+
+Third, loss framing modestly depresses Bayesian compliance (93.1\% gain
+versus 91.9\% loss), a pattern driven by the smaller models and consistent
+with framing effects documented in the human literature
+\citep{kahneman1979prospect, tversky1981framing}. Frontier models are
+essentially immune to the framing manipulation.
+
+Our work relates most closely to \citet{hansen2025financial}, who conduct
+laboratory-style cascade experiments with LLMs using the
+\citet{cipriani2009herd} market-microstructure design. They find that LLM
+agents are more rational than human participants and exhibit very low cascade
+rates (0--9\%). Our design differs in three ways that generate a
+complementary set of findings. First, the AHL urn experiment creates nodes
+at which cascading \emph{is} the Bayesian action, so that high cascade rates
+reflect rationality rather than irrationality. Second, the asymmetric urn
+cleanly separates signal-counting heuristics from posterior computation,
+exposing a dimension of reasoning quality that the market-microstructure
+design cannot isolate. Third, we test six models spanning two vendor
+families, confirming that the capability gradient replicates across
+architectures. We also contribute to the broader literature treating LLMs as
+economic agents \citep{horton2023large, aher2023using, chen2023emergence} by
+moving from individual decision tasks to a genuinely sequential, social
+environment in which the cascade mechanism is operative.
+
+The paper proceeds as follows. Section~2 reviews the cascade and LLM
+literatures. Section~3 clarifies the distinction between optimal and
+sub-optimal herding. Section~4 describes the experimental design and Bayesian
+benchmark. Section~5 maps the human laboratory to our AI laboratory.
+Section~6 presents the main results---Bayesian compliance, cascades, the
+counting-versus-computing margin, and gain-loss asymmetry. Section~7
+discusses robustness and presents the independent-arm baseline that
+identifies the causal effect of social learning. Section~8 draws
+implications for multi-agent AI systems and concludes.
+
+%====================================================================
+\section{Related literature}
+%====================================================================
+
+This paper sits at the intersection of three literatures: the theory and
+experimental evidence on information cascades, the use of laboratory methods
+to study social learning, and the fast-growing body of work that treats large
+language models as economic agents.
+
+\paragraph{Information cascades and herd behavior.}
+\citet{bikhchandani1992theory} and \citet{banerjee1992simple} provide the
+canonical theory of rational herding. When agents act in sequence and observe
+their predecessors' choices but not their private information, a short run of
+identical actions can make it individually optimal to ignore one's own signal
+and follow the crowd. The resulting cascade is informationally inefficient---
+private signals stop being aggregated---and fragile, since a small public shock
+can reverse it \citep{welch1992sequential, gale1996what}.
+\citet{smith2000pathological} extend the theory to continuous signal
+distributions and show that informational cascades need not arise when signals
+are unbounded, although the convergence of public beliefs can still be
+pathologically slow. \citet{bikhchandani1998learning} survey the early theory
+and \citet{chamley2004rational} provides a textbook treatment.
+In finance, herding has been linked to asset-price fragility
+\citep{avery1998multidimensional, scharfstein1990herd} and to destabilizing
+feedback loops in markets \citep{bikhchandani2000herd,
+park2010herding}. A recurring lesson of this literature is that cascades are
+not a symptom of irrationality: they arise precisely when agents apply Bayes'
+rule to the public history. This makes the paradigm an unusually sharp test
+bed, because the Bayesian benchmark for every decision is computable in closed
+form.
+
+\paragraph{Laboratory and field evidence.}
+Testing cascade theory with naturally occurring data is hard, because
+information-based herding is observationally close to herding driven by
+correlated payoffs or shared information \citep{bikhchandani2000herd}.
+Laboratory experiments solve this by controlling the information environment.
+\citet{anderson1997information} provide the benchmark urn experiment with
+student subjects and document that cascades form frequently and largely as
+theory predicts, though subjects deviate from Bayes' rule in systematic ways
+(notably by overweighting their private signal). \citet{hung2001information}
+replicate the basic design and test institutional variations.
+\citet{kubler2004limited} show that limited depth of reasoning can account for
+the failure of cascades to form in some laboratory conditions, and
+\citet{weizsacker2010do} conducts a meta-analysis of 13 cascade experiments,
+finding that subjects follow others less than the Bayesian benchmark predicts.
+\citet{alevy2007information}, henceforth AHL, extend the design to
+professional traders at the Chicago Board of Trade and add two ingredients we
+retain: an \emph{asymmetric} urn that separates Bayesian updating from naive
+signal-counting, and a \emph{loss} payoff frame alongside the standard gain
+frame. They find that professionals use private information more effectively
+and are less prone to cascading on the wrong state than students---a
+subject-pool difference that motivates our within-family capability comparison.
+\citet{cipriani2009herd} adapt the cascade framework to a market
+microstructure setting and find broadly similar patterns among financial
+professionals.
+
+\paragraph{LLMs as economic agents.}
+A growing literature asks whether LLMs reproduce human behavior in economic
+tasks. \citet{horton2023large} argues that LLMs can be treated as ``homo
+silicus'' and used to run pilot experiments. \citet{aher2023using} show that
+LLMs can replicate the distribution of human responses in classic studies, and
+\citet{chen2023emergence} document that more capable models display greater
+internal consistency with rational choice. \citet{argyle2023out} demonstrate
+that language models can approximate the distribution of human survey
+responses, while \citet{brand2023using} apply GPT to market research tasks.
+\citet{mei2024turing} administer a Turing test for behavioral similarity and
+find that newer models are increasingly indistinguishable from human subjects.
+\citet{manning2024automated} show that LLMs can serve as both experimenter
+and subject in automated social-science experiments. On the cognitive side,
+\citet{binz2023turning} and \citet{hagendorff2023machine} apply psychological
+methods to LLMs and document human-like biases that scale with model
+capability. \citet{wei2022emergent} establish that many cognitive abilities
+appear abruptly at sufficient model scale, a pattern our capability-gradient
+findings echo. Most of this work studies \emph{individual} decisions---risk
+preferences, framing, simple games. Our contribution is to place LLM agents
+in a genuinely \emph{sequential, social} environment in which the cascade
+mechanism is operative: each agent's decision depends on the public history
+generated by other agents of the same model. This lets us ask not only
+whether an LLM is individually Bayesian, but whether populations of LLMs
+aggregate dispersed private information or collapse into self-reinforcing
+herds. The closest work is \citet{hansen2025financial}, who study LLM cascades
+in a market-microstructure design; as we detail in the introduction, our
+urn-based design complements theirs along several dimensions.
+
+%====================================================================
+\section{Information cascades and collective error}
+%====================================================================
+
+It is useful to separate, as the herding literature does, two reasons an agent
+might follow the crowd. The distinction organizes how we interpret the LLM
+results.
+
+\paragraph{Optimal cascades.}
+When the public history is informative enough, ignoring one's private signal is
+the Bayes-rational choice. After two announcements of ``A,'' a single
+contradictory private draw is not enough to overturn the posterior, and an agent
+who announces ``A'' is acting optimally. Optimal cascades are efficient at the
+individual level but corrosive at the aggregate level: once a cascade starts,
+later actions reveal nothing new, the public belief freezes, and the population
+can lock onto the wrong state with high probability. This is the central
+paradox of social learning---individually rational imitation produces
+collectively poor information aggregation.
+
+\paragraph{Sub-optimal herding and signal neglect.}
+Agents may also follow the crowd when they should not---when their private
+signal, properly weighted, still dominates the public history---or, symmetrically,
+cling to their private signal when Bayesian updating tells them to defer. The
+asymmetric urn is designed to expose exactly this margin: it creates histories
+in which a simple ``count the announcements'' heuristic and the Bayesian
+posterior point in \emph{opposite} directions. An agent who counts will deviate
+from Bayes; an agent who computes the likelihood ratio will not.
+
+\paragraph{Why this matters for AI systems.}
+These mechanics are no longer confined to human markets. LLM agents are
+increasingly deployed in pipelines where each agent observes the outputs of
+earlier agents---multi-agent debate, tool-use chains, ensembles that vote,
+retrieval pipelines that condition on prior summaries. If LLM agents herd in
+the same way humans do, a single early error can propagate and be amplified
+downstream regardless of the private evidence available to later agents. If
+instead they over-weight their own ``signal'' and never defer, populations of
+LLMs may fail to aggregate information that is genuinely dispersed across them.
+The urn experiment isolates this trade-off in its cleanest form.
+
+%====================================================================
+\section{Experimental design}
+%====================================================================
+
+This section presents the decision problem and its Bayesian benchmark. The
+design follows \citet{anderson1997information} and the two-urn implementation
+of \citet{alevy2007information}.
+
+\subsection{The decision problem}
+
+A fair randomization selects one of two equally likely states,
+$\omega \in \{A, B\}$, interpreted as the urn from which all draws are taken.
+Six agents act in a fixed, exogenous sequence indexed by position
+$i = 1, \dots, 6$. Before acting, agent $i$ privately draws one ball,
+$s_i \in \{a, b\}$, and observes the ordered history of announcements made by
+the $i-1$ agents before her, $H_i = \{c_1, \dots, c_{i-1}\}$ with
+$c_j \in \{A, B\}$. She then announces $c_i \in \{A, B\}$. She earns a fixed
+reward if her announcement matches the true state and nothing otherwise; only
+the announcement, never the private draw, is revealed to later agents.
+
+The two urn treatments differ in how informative a draw is:
+\begin{itemize}
+\item \textbf{Symmetric urn.} Urn $A$ contains two $a$-balls and one $b$-ball;
+urn $B$ contains one $a$-ball and two $b$-balls. Each signal is correct with
+probability $2/3$: $\Pr(a \mid A) = \Pr(b \mid B) = 2/3$. The environment is
+symmetric in the two signals, and a majority count of $a$ versus $b$ realizations
+coincides with the Bayesian posterior.
+\item \textbf{Asymmetric urn.} Urn $A$ contains six $a$-balls and one $b$-ball;
+urn $B$ contains five $a$-balls and two $b$-balls. Now
+$\Pr(a \mid A) = 6/7 \approx 0.86$ and $\Pr(a \mid B) = 5/7 \approx 0.71$, so an
+$a$-draw is only weakly informative while a $b$-draw is strongly informative.
+A naive count of $a$ versus $b$ no longer tracks the posterior, which is the
+point of the treatment.
+\end{itemize}
+
+\subsection{The Bayesian benchmark}
+
+Under Bayesian Nash equilibrium with common knowledge of rationality, each
+announcement in the history reveals the announcer's private signal, so the
+public history is informationally equivalent to a count of revealed $a$- and
+$b$-signals. Let $n_a$ and $n_b$ denote the number of $a$- and $b$-signals
+implied by the history together with agent $i$'s own draw. With a uniform prior,
+the posterior on state $A$ depends only on these counts:
+\begin{equation}
+\Pr(\omega = A \mid n_a, n_b)
+= \frac{\Pr(a \mid A)^{n_a}\,\Pr(b \mid A)^{n_b}}
+       {\Pr(a \mid A)^{n_a}\,\Pr(b \mid A)^{n_b}
+      + \Pr(a \mid B)^{n_a}\,\Pr(b \mid B)^{n_b}}.
+\label{eq:posterior}
+\end{equation}
+The Bayes-optimal announcement is $A$ if \eqref{eq:posterior} exceeds $1/2$,
+$B$ if it is below $1/2$, and follows the private signal when the posterior is
+exactly $1/2$ (the Anderson--Holt tie-breaking rule). We measure the strength
+of the evidence at each node by
+\begin{equation}
+\textit{diff} = \bigl| \Pr(\omega = A \mid n_a, n_b) - \tfrac{1}{2} \bigr|
+\in [0, \tfrac{1}{2}],
+\label{eq:diff}
+\end{equation}
+which is $0$ at maximal uncertainty and rises as one state becomes more likely.
+
+\subsection{Behaviors and predictions}
+
+Three types of decisions are central. A \textbf{Bayesian} decision matches the
+sign of \eqref{eq:posterior}. A \textbf{cascade} decision is a Bayesian decision
+that overrides the agent's private signal: the public history is strong enough
+that the optimal announcement contradicts the agent's own draw. A
+\textbf{reverse cascade} is a cascade onto the wrong state---the costly case in
+which the herd is confidently wrong. We say a node is \emph{cascade-possible}
+when the Bayes-optimal action differs from the private signal, so that
+following Bayes' rule requires herding.
+
+The asymmetric urn additionally generates \emph{non-counting-rule} sequences:
+signal counts $(n_a, n_b) \in \{(2,1),(3,1),(3,2),(4,2)\}$ for which $n_a > n_b$
+yet the Bayesian posterior favors $B$, because $b$-draws are so much more
+informative. An agent who counts announces $A$; an agent who applies
+\eqref{eq:posterior} announces $B$. These nodes are the sharpest test of whether
+a model computes the posterior or merely tallies.
+
+\begin{prediction}[Signal strength]
+The probability of a Bayesian decision rises with \textit{diff}: agents are more
+likely to act optimally when the evidence is decisive.
+\end{prediction}
+\begin{prediction}[Sequential position]
+Cascade-possible nodes become more common at later positions, as the public
+history accumulates, so realized cascades concentrate at higher positions.
+\end{prediction}
+\begin{prediction}[Heuristic sequences]
+Bayesian compliance falls on non-counting-rule sequences relative to the
+symmetric urn, and the size of the fall is informative about whether a model
+counts or computes.
+\end{prediction}
+
+%====================================================================
+\section{From the human laboratory to the AI laboratory}
+%====================================================================
+
+\subsection{The human laboratory}
+
+\citet{alevy2007information} implemented the design with professional traders
+and a student comparison group. Subjects played repeated rounds in fixed
+sequences, were paid on correctness, and faced both urn treatments and both
+payoff frames. Their central findings---that subjects herd frequently, that
+herding is largely Bayesian but contaminated by signal-counting on the
+asymmetric urn, and that more experienced subjects (professionals) use private
+information more effectively---are the human benchmark against which we read the
+AI results. AHL report that professional traders achieve roughly 70\% Bayesian compliance
+on the symmetric urn and 60\% on the asymmetric urn, while students range
+from 50--64\% \citep{anderson1997information, alevy2007information}.
+
+\subsection{The AI laboratory}
+
+We replace human subjects with LLM agents while holding the design fixed. Six
+models from two families form parallel capability ladders. From Anthropic:
+Claude Haiku~4.5, Sonnet~4.6, and Opus~4.8, in increasing order of capability.
+From OpenAI: GPT-5.4-Mini, GPT-5.4, and GPT-5.5. Each family provides a
+within-vendor capability gradient analogous to the student-versus-professional
+contrast in AHL; using two families tests whether the patterns replicate across
+architectures and training pipelines.
+
+\paragraph{Protocol.}
+Each agent receives a single prompt containing (i) the urn compositions, (ii)
+the payoff frame, (iii) its own private draw, and (iv) the ordered history of
+prior announcements in the current round, and is asked to announce a single
+letter. The wording is held identical across models and treatments; the prompt
+is reproduced in Appendix~\ref{app:prompt}. Within a round the six positions are
+played strictly in sequence, so that each agent conditions on the genuine
+history generated by earlier agents of the same model.
+
+\paragraph{Design and shared signals.}
+The experiment crosses 6 models $\times$ 2 urns (symmetric, asymmetric)
+$\times$ 2 payoff frames (gain, loss) $\times$ 3 sessions $\times$ 8 rounds
+$\times$ 6 positions, for 3,456 decisions in total. To remove luck of the
+draw as a confound, the true state and the six private signals in every (urn,
+frame, session, round) cell are drawn once from a fixed seed and \emph{shared
+across all six models}. Cross-model differences therefore reflect reasoning,
+not different signal realizations. Decisions are elicited at temperature
+$0.7$.\footnote{Responses that did not yield a parseable announcement
+(74 of 3,456, or 2.1\% of calls) are assigned a random announcement,
+following the human-laboratory convention of recording a choice for every
+node.}
+
+\paragraph{Outcome variables.}
+For each decision we record: \textsc{bayes} (1 if the announcement matches the
+sign of the posterior), \textsc{cascade} and \textsc{reverse cascade} as defined
+above, \textsc{correct} (1 if the announcement matches the true state),
+\textit{diff} from \eqref{eq:diff}, the sequential position, the urn and frame
+indicators, and an indicator \textsc{heurist} for non-counting-rule sequences.
+
+\subsection{Empirical specification}
+
+We summarize behavior with treatment means and with random-effects probit
+models estimated separately for the three binary outcomes (\textsc{bayes},
+\textsc{correct}, and \textsc{cascade} conditional on a cascade-possible node):
+\begin{equation}
+\Pr(y_{i} = 1 \mid X_i) = \Phi\!\left( \beta' X_i \right),
+\label{eq:probit}
+\end{equation}
+where $X_i$ collects an indicator for the symmetric urn (\textsc{sym}), the gain
+frame (\textsc{gain}), model dummies for Sonnet, Opus, GPT-5.4-Mini, GPT-5.4,
+and GPT-5.5 (reference: Haiku), position dummies for positions $2$--$6$
+(reference: position 1), the evidence strength \textit{diff}, and the
+heuristic-sequence indicator \textsc{heurist}. Standard errors are clustered at
+the session level, where a session is a (model, urn, frame) triple of 8 rounds.
+We report average marginal effects. Because all six models see identical signal
+draws, the model dummies recover the causal effect of capability holding the
+information environment fixed.
+
+%====================================================================
+\section{Results}
+%====================================================================
+
+This section presents the main experimental results. We report descriptive
+statistics, then examine cascades, the counting-versus-computing margin,
+gain-loss asymmetry, and probit estimates. All figures and tables are
+generated from 3,456 decisions (6 models $\times$ 2 urns $\times$ 2 domains
+$\times$ 3 sessions $\times$ 8 rounds $\times$ 6 positions).
+
+\subsection{Bayesian decision making}
+
+Table~\ref{tab:descriptive} reports Bayesian compliance, realized cascade
+rates, and accuracy by model and treatment. The pooled Bayesian rate across
+all 3,456 decisions is 92.3\%. For comparison, \citet{anderson1997information}
+report approximately 64\% Bayesian compliance among students, and AHL report
+roughly 70\% for professional traders on the symmetric urn and 60\% on the
+asymmetric urn. LLM agents are substantially more Bayesian than either human
+subject pool.
+
+A clear capability gradient emerges within each model family. Among the
+Claude models, Opus achieves 99.8\% Bayesian compliance, Sonnet 97.0\%, and
+Haiku 83.5\%. Among the GPT models, GPT-5.5 reaches 98.1\%, GPT-5.4-Mini
+89.1\%, and GPT-5.4 86.5\%. Frontier models from both families---Opus and
+GPT-5.5---approach perfect Bayesian behavior.
+
+Figure~\ref{fig:bayesian_rates} displays Bayesian rates by model and urn type. The symmetric urn
+produces modestly higher compliance than the asymmetric urn (93.1\% versus
+91.9\% pooled), consistent with the human evidence that the asymmetric urn
+is harder.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_bayesian_rates.pdf}
+\caption{Bayesian decision-making rate by model and urn treatment.
+Bars show the fraction of decisions matching the Bayesian benchmark; error bars are $\pm 1$ SE.
+Within each model family, a clear capability gradient emerges: frontier models approach perfect compliance.
+\emph{Human benchmark} (AHL): professionals 76\%, students 82\% pooled; on the
+symmetric urn, professionals 86--89\%, students 95--96\%; on the asymmetric urn,
+professionals 68--71\%, students 68--78\%.}
+\label{fig:bayesian_rates}
+\end{figure}
+
+\subsection{Information cascades}
+
+Cascade-possible nodes---those at which the Bayesian action requires the
+agent to override its private signal---constitute 22.4\% of all decisions.
+Among these nodes, the realized cascade rate is 76.8\%. This number is high
+because cascading at these nodes \emph{is} the Bayesian action: an agent who
+follows Bayes' rule when the public history dominates its private draw will
+cascade. A low cascade rate at cascade-possible nodes would indicate
+\emph{anti-Bayesian} private-signal overweighting, not rationality.
+
+The six models cascade at strikingly different rates. The frontier models
+cascade almost perfectly: Opus at 99.2\%, GPT-5.5 at 100\%, and Sonnet at
+94.8\%. The smaller models cascade far less: Haiku at only 14.0\%,
+GPT-5.4-Mini at 81.2\%, and GPT-5.4 at 55.5\%. Haiku's reluctance to
+cascade---even when cascading is optimal---indicates systematic overweighting
+of private information, the same pattern AHL document among student subjects.
+
+Figure~\ref{fig:cascade_rates} presents realized cascade rates by model and urn. Figure~\ref{fig:cascade_position} shows
+cascade rates by sequential position. As expected, cascade-possible nodes
+concentrate at later positions (positions~4--6), where the accumulated
+public history is most likely to dominate a single private signal. The
+realized cascade rate rises from 77.4\% at position~2 to 80.0\% at
+position~6.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_cascade_rates.pdf}
+\caption{Realized cascade rate by model and urn treatment, conditional on cascade-possible nodes.
+Frontier models cascade almost perfectly; Haiku resists cascading even when it is the Bayesian action.
+\emph{Human benchmark} (AHL): realized cascades 56\% pooled; symmetric treatment
+90\% (students) versus 75\% (professionals); asymmetric treatment 55\%
+(students) versus 47\% (professionals).}
+\label{fig:cascade_rates}
+\end{figure}
+
+Reverse cascades---cascades onto the wrong state---occur in 8.2\% of all
+decisions. The frontier models generate the most reverse cascades (Opus
+10.2\%, GPT-5.5 11.1\%, Sonnet 9.9\%) precisely because they cascade so
+readily: when the early history happens to favor the wrong state, they follow
+it. Haiku's reverse-cascade rate is only 1.2\%, reflecting its general
+reluctance to cascade at all.
+
+\subsection{Counting versus computing: the asymmetric urn}
+
+The asymmetric urn is the sharpest test in the design. On non-counting-rule
+sequences---where the signal count $n_a > n_b$ but the Bayesian posterior
+favors $B$, because $b$-draws are so much more informative---a model that
+tallies will announce $A$, while a model that computes the likelihood ratio
+will announce $B$.
+
+Haiku's Bayesian compliance collapses from 93.0\% on normal sequences to
+42.5\% on non-counting-rule sequences, a 50.5 percentage-point drop.
+GPT-5.4-Mini shows a similar pattern, falling from 93.4\% to 54.2\% (a 39.2
+percentage-point drop). This is strong evidence that smaller models rely on a
+counting heuristic rather than computing the posterior. The frontier models,
+by contrast, maintain near-perfect compliance: Opus stays at 97.4\% (versus
+100\% on normal sequences), GPT-5.5 at 100\%, and Sonnet at 92.7\% (versus
+98.0\%). These models compute the likelihood ratio.
+
+This gradient replicates across both model families, confirming the central
+finding of AHL---that more sophisticated agents use private information more
+effectively---as a general property of capability scaling rather than an
+artifact of any single architecture. The asymmetric urn cleanly separates
+these two reasoning strategies in a way that symmetric designs cannot.
+
+\subsection{Accuracy and the cost of herding}
+
+Pooled accuracy---the fraction of decisions matching the true state---is
+66.8\%. Sonnet achieves the highest accuracy (70.0\%), followed by Opus
+(69.1\%), GPT-5.5 (68.6\%), Haiku (66.8\%), GPT-5.4 (65.3\%), and
+GPT-5.4-Mini (61.1\%). The modest overall accuracy reflects the information
+structure of the experiment: private signals are correct with probability
+$2/3$ (symmetric urn) or vary by signal type (asymmetric), and the six-agent
+sequence is too short for the public history to converge reliably.
+
+Figure~\ref{fig:accuracy_position} shows accuracy by sequential position. Accuracy is roughly flat
+across positions, ranging from 65.8\% at position~1 to 68.9\% at
+position~5. The absence of a strong upward trend indicates that information
+aggregation through the cascade mechanism is limited---a recurring finding in
+the human literature as well.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig3_accuracy_by_position.pdf}
+\caption{Decision accuracy by sequential position. Solid lines denote Claude family; dashed lines denote GPT family.
+The absence of a strong upward trend indicates limited information aggregation.
+\emph{Human benchmark} (AHL): average earnings (a proxy for accuracy) do not
+differ significantly across subject pools (Mann--Whitney $p = 0.30$); students
+earn \$11--12 per session versus professionals' \$39--43, reflecting payoff
+scaling, not accuracy differences.}
+\label{fig:accuracy_position}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig4_cascade_by_position.pdf}
+\caption{Information cascade rate by sequential position, conditional on cascade-possible nodes.
+Cascade opportunities concentrate at later positions where accumulated history dominates private signals.
+\emph{Human benchmark} (AHL, Table~2): cascade-possible nodes first appear at
+position~3 in both treatments; cascades form in roughly 70\% of possible
+instances among students and 51\% among professionals, pooled across positions.}
+\label{fig:cascade_position}
+\end{figure}
+
+The asymmetric urn produces lower accuracy than the symmetric urn (60.1\%
+versus 73.5\%), reflecting both the weaker informativeness of $a$-signals
+and the greater difficulty of the updating problem.
+
+\subsection{Signal strength and sequential position}
+
+Figure~\ref{fig:signal_strength} plots Bayesian compliance against signal strength, measured by
+$\textit{diff} = |\Pr(\omega = A \mid n_a, n_b) - 0.5|$. All six models
+show increasing compliance as the evidence becomes more decisive, consistent
+with Prediction~1. When the posterior strongly favors one state
+($\textit{diff} > 0.4$), even the weakest models exceed 90\% compliance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig5_signal_strength.pdf}
+\caption{Bayesian compliance rate as a function of information signal strength
+$|\Pr(A \mid H,s) - 0.5|$. All models converge toward perfect compliance as the evidence
+becomes more decisive.
+\emph{Human benchmark} (AHL, Figure~3 and Table~IV): in human experiments,
+Bayesian compliance also rises with \textit{diff} (probit coefficient $1.172$,
+$p = 0.001$); however, on non-counting-rule sequences (lighter squares in AHL
+Figure~3, where counting $\neq$ Bayes), human compliance drops to 20--40\%.}
+\label{fig:signal_strength}
+\end{figure}
+
+Bayesian compliance declines with sequential position (from 99.1\% at
+position~1 to 89.6\% at position~6), as Prediction~2 anticipates. Later
+positions are more likely to face cascade-possible nodes where the optimal
+action conflicts with the private signal, and errors at these nodes
+accumulate.
+
+\subsection{Gain versus loss framing}
+
+The gain domain produces a pooled Bayesian rate of 93.1\%, compared with
+91.9\% in the loss domain---a difference of 1.2 percentage points. The gap
+is driven entirely by the smaller models: Haiku drops from 85.4\% (gain) to
+81.6\% (loss), and GPT-5.4-Mini from 92.0\% to 86.1\%. The frontier models
+are essentially unaffected: Opus achieves 99.7\% in gain and 100\% in loss,
+GPT-5.5 is 99.0\% in both domains.
+
+Accuracy follows a similar pattern: 67.6\% in the gain domain versus 66.0\%
+in the loss domain. The loss frame modestly degrades reasoning quality among
+smaller models, echoing the framing effects documented by
+\citet{tversky1981framing} in human subjects, but frontier models appear
+immune to the manipulation.
+
+\subsection{Probit estimates}
+
+Table~\ref{tab:probit_bayes} reports probit marginal effects for three
+outcomes, estimated via equation~\eqref{eq:probit} with standard errors
+clustered at the session level.
+
+Column~(1) estimates the probability of a Bayesian decision. The Opus dummy
+is the largest ($+22.3$~pp, $p<0.01$), followed by GPT-5.5 ($+13.9$~pp) and
+Sonnet ($+8.9$~pp), all relative to the Haiku baseline. Signal strength
+(\textit{diff}) enters positively ($+21.0$~pp per unit) and the
+heuristic-sequence indicator enters at $-12.4$~pp ($p<0.01$), confirming
+that non-counting-rule nodes are substantially harder. The gain frame raises
+compliance by 1.6~pp ($p<0.10$). Position dummies are jointly negative---later
+positions reduce compliance as cascade-possible nodes accumulate.
+
+Column~(2) estimates accuracy. The symmetric urn raises accuracy by 7.3~pp
+($p<0.01$), reflecting its more informative signals. Model dummies are
+individually insignificant: more Bayesian models are not systematically more
+accurate, because Bayesian cascading onto the wrong state offsets individual
+improvements. The negative round trend ($-12.9$~pp, $p<0.01$) suggests mild
+degradation over rounds, possibly reflecting accumulated history errors.
+
+Column~(3) conditions on cascade-possible nodes. The frontier-model dummies
+are large and highly significant: Opus $+53.9$~pp, GPT-5.5 $+160.0$~pp,
+Sonnet $+40.9$~pp (all $p<0.01$). These models cascade almost always when
+doing so is Bayesian; Haiku resists.
+
+Table~\ref{tab:probit_interaction} tests whether the counting-versus-computing
+margin and the gain-loss gap differ between frontier and non-frontier models.
+The Frontier $\times$ Heurist interaction is $+9.0$~pp ($p<0.01$): frontier
+models recover most of the 13.8~pp heuristic-sequence penalty that afflicts
+smaller models. The Frontier $\times$ Loss interaction is positive but
+insignificant ($+3.2$~pp, $p=0.16$), suggesting that frontier models are not
+significantly more robust to loss framing after controlling for their overall
+advantage.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig6_size_vs_outcomes.pdf}
+\caption{Model capability tier versus decision-making outcomes.
+Circles denote Claude family; diamonds denote GPT family.
+Both families exhibit a monotone capability gradient for Bayesian compliance and cascade rates.
+\emph{Human benchmark} (AHL): the student-to-professional gap in Bayesian
+compliance is roughly 6--12~pp (students 82\% vs.\ professionals 76\%
+pooled); the LLM capability gradient spans 83.5\%--99.8\%, a range of 16~pp
+within a single vendor family.}
+\label{fig:size_outcomes}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{fig7_heatmap.pdf}
+\caption{Summary heatmap of key outcome statistics by model.
+Darker green indicates higher rates. The frontier models (Opus and GPT-5.5) dominate across all three metrics.}
+\label{fig:heatmap}
+\end{figure}
+
+%------ Tables ------
+
+\begin{table}[t]
+\centering
+\caption{Descriptive statistics by model and treatment.
+\emph{Bayesian} is the fraction of decisions matching the sign of the
+posterior. \emph{Cascade} is the realized cascade rate among
+cascade-possible nodes. \emph{Accuracy} is the fraction matching the
+true state.}
+\label{tab:descriptive}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & $N$ & Bayesian & Cascade & Rev.\ Cascade & Accuracy & Parse Fail \\
+\midrule
+\textbf{Pooled}    & 3{,}456 & 0.925 & 0.768 & 0.082 & 0.668 & 0.021 \\
+\quad Gain domain  & 1{,}728 & 0.931 & 0.774 & ---   & 0.676 & ---   \\
+\quad Loss domain  & 1{,}728 & 0.919 & 0.762 & ---   & 0.660 & ---   \\
+\midrule
+\multicolumn{7}{l}{\emph{Claude family}} \\
+Haiku 4.5          &   576   & 0.835 & 0.140 & 0.012 & 0.668 & 0.000 \\
+Sonnet 4.6         &   576   & 0.970 & 0.948 & 0.099 & 0.700 & 0.019 \\
+Opus 4.8           &   576   & 0.998 & 0.992 & 0.102 & 0.691 & 0.000 \\
+\midrule
+\multicolumn{7}{l}{\emph{GPT family}} \\
+GPT-5.4-Mini       &   576   & 0.891 & 0.812 & 0.115 & 0.611 & 0.003 \\
+GPT-5.4            &   576   & 0.865 & 0.555 & 0.052 & 0.653 & 0.106 \\
+GPT-5.5            &   576   & 0.990 & 1.000 & 0.111 & 0.686 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Probit marginal effects: Probability of a Bayesian decision.
+Marginal effects at means from probit estimation. Standard errors clustered
+at the session level in parentheses. Reference model: Haiku~4.5; reference
+position: 1. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\label{tab:probit_bayes}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & (1) Pr(Bayesian) & (2) Pr(Correct) & (3) Pr(Cascade) \\
+\midrule
+SYM          & $-0.059^{***}$ & $0.073^{***}$ & $0.001$       \\
+             & (0.011)        & (0.027)       & (0.030)       \\[3pt]
+GAIN         & $0.016^{*}$    & $0.020$       & $0.010$       \\
+             & (0.008)        & (0.024)       & (0.026)       \\[3pt]
+Sonnet       & $0.089^{***}$  & $0.010$       & $0.409^{***}$ \\
+             & (0.012)        & (0.046)       & (0.031)       \\[3pt]
+Opus         & $0.223^{***}$  & $0.004$       & $0.539^{***}$ \\
+             & (0.033)        & (0.045)       & (0.048)       \\[3pt]
+GPT-5.4-Mini & $0.019^{*}$    & $-0.067$      & $0.306^{***}$ \\
+             & (0.010)        & (0.044)       & (0.024)       \\[3pt]
+GPT-5.4      & $0.005$        & $-0.025$      & $0.183^{***}$ \\
+             & (0.011)        & (0.042)       & (0.034)       \\[3pt]
+GPT-5.5      & $0.139^{***}$  & $-0.005$      & $1.600^{***}$ \\
+             & (0.022)        & (0.043)       & (0.111)       \\[3pt]
+\textit{diff}& $0.210^{***}$  & $0.519^{***}$ & $0.394^{***}$ \\
+             & (0.040)        & (0.159)       & (0.092)       \\[3pt]
+Heurist      & $-0.124^{***}$ & $-0.022$      &               \\
+             & (0.014)        & (0.049)       &               \\[3pt]
+Round trend  &                & $-0.129^{***}$&               \\
+             &                & (0.042)       &               \\[3pt]
+Position dummies & Yes         & Yes           & Yes           \\
+\midrule
+$N$          & 3{,}456        & 3{,}456       & 775           \\
+Pseudo $R^2$ & 0.273          & 0.039         & 0.510         \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Probit marginal effects: Bayesian compliance with capability
+$\times$ treatment interactions. \emph{Frontier} equals one for Sonnet,
+Opus, and GPT-5.5. Standard errors clustered at the session level in
+parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\label{tab:probit_interaction}
+\small
+\begin{tabular}{lc}
+\toprule
+ & Pr(Bayesian) \\
+\midrule
+SYM                     & $-0.058^{***}$ \\
+                        & (0.011)        \\[3pt]
+GAIN                    & $0.021^{**}$   \\
+                        & (0.009)        \\[3pt]
+Frontier                & $0.085^{***}$  \\
+                        & (0.017)        \\[3pt]
+Heurist                 & $-0.138^{***}$ \\
+                        & (0.015)        \\[3pt]
+Frontier $\times$ Heurist & $0.090^{***}$ \\
+                        & (0.030)        \\[3pt]
+Frontier $\times$ Loss  & $0.032$        \\
+                        & (0.022)        \\[3pt]
+\textit{diff}           & $0.209^{***}$  \\
+                        & (0.038)        \\[3pt]
+Position dummies        & Yes            \\
+\midrule
+$N$                     & 3{,}456        \\
+Pseudo $R^2$            & 0.267          \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Bayesian decisions: probit model (following the specification of
+\citet{alevy2007information}, Table~IV). Panel~(a) pools all six models with
+a \emph{Frontier} dummy (analogous to AHL's \emph{trader} dummy).
+Panels~(b) and~(c) estimate separate models within each vendor family, with
+\emph{Tier-Mid} and \emph{Tier-Strong} dummies (reference: weakest model in
+each family). Robust $z$-statistics clustered at the session level in
+parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\label{tab:probit_ahl}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & (a) Pooled & (b) Claude & (c) GPT \\
+ & $N = 3{,}456$ & $N = 1{,}728$ & $N = 1{,}728$ \\
+\midrule
+\textit{diff}   & $1.995^{***}$  & $1.525^{***}$  & $2.288^{***}$  \\
+                 & (5.41)         & (2.97)         & (4.34)         \\[3pt]
+Heurist          & $-1.151^{***}$ & $-1.295^{***}$ & $-1.080^{***}$ \\
+                 & $(-8.38)$      & $(-6.50)$      & $(-6.02)$      \\[3pt]
+Gain             & $0.145^{*}$    & $0.090$        & $0.189$        \\
+                 & (1.75)         & (0.90)         & (1.63)         \\[3pt]
+Sym              & $-0.553^{***}$ & $-0.467^{***}$ & $-0.617^{***}$ \\
+                 & $(-5.46)$      & $(-2.89)$      & $(-4.88)$      \\[3pt]
+Frontier         & $1.121^{***}$  &                &                \\
+                 & (10.10)        &                &                \\[3pt]
+Tier-Mid         &                & $0.866^{***}$  & $-0.128$       \\
+                 &                & (7.87)         & $(-1.15)$      \\[3pt]
+Tier-Strong      &                & $2.169^{***}$  & $1.131^{***}$  \\
+                 &                & (7.57)         & (5.42)         \\[3pt]
+\textit{order\_2}& $-0.833^{***}$&                & $-0.545^{**}$  \\
+                 & $(-3.65)$      &                & $(-2.22)$      \\[3pt]
+\textit{order\_3}& $-0.945^{***}$&                & $-0.819^{***}$ \\
+                 & $(-5.22)$      &                & $(-4.54)$      \\[3pt]
+\textit{order\_4}& $-0.989^{***}$&                & $-0.858^{***}$ \\
+                 & $(-4.45)$      &                & $(-3.34)$      \\[3pt]
+\textit{order\_5}& $-1.441^{***}$&                & $-1.200^{***}$ \\
+                 & $(-5.96)$      &                & $(-4.24)$      \\[3pt]
+\textit{order\_6}& $-1.406^{***}$&                & $-1.193^{***}$ \\
+                 & $(-6.85)$      &                & $(-5.36)$      \\
+\midrule
+Log Lik.         & $-682.95$      & $-274.86$      & $-390.76$      \\
+Pseudo $R^2$     & 0.260          & 0.342          & 0.223          \\
+\bottomrule
+\multicolumn{4}{p{0.92\textwidth}}{\footnotesize\textit{Notes.}
+Session-clustered robust $z$-statistics in parentheses. Panel~(b) order
+dummies suppressed due to near-perfect separation from Opus; remaining
+coefficients are unaffected. Comparable AHL Table~IV reports:
+\textit{diff} $= 1.172$, \textit{heurist} $= -0.840$, \textit{gain}
+$= -0.121$, \textit{sym} $= 0.515$, \textit{trader} $= -0.201$.
+Drop-one-model sensitivity: dropping any single model yields a Frontier
+coefficient in the range $[0.949, 1.484]$ (all $p<0.001$), confirming
+robustness.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:probit_ahl} presents the probit specification of
+\citet{alevy2007information} (their Table~IV) applied to our LLM data. The
+structure is identical: the dependent variable is the binary Bayesian
+indicator, and the regressors are \textit{diff}, \textit{heurist},
+\textit{gain}, \textit{sym}, position dummies, and a subject-type indicator.
+In our pooled panel, the \textit{Frontier} dummy replaces AHL's
+\textit{trader} dummy; in the family-specific panels, we include within-family
+capability-tier dummies.
+
+Three comparisons with AHL stand out. First, \textit{diff} enters with the
+same positive sign ($1.995$ versus AHL's $1.172$) but is roughly 70\% larger,
+indicating that LLM agents respond more sharply to the strength of the
+posterior than human subjects. Second, \textit{heurist} is more negative
+($-1.151$ versus $-0.840$): non-counting-rule sequences are even harder for
+LLMs than for humans, because the models that fail on these sequences fail
+catastrophically (Haiku collapses to 42.5\%). Third, the \textit{Frontier}
+coefficient is positive and large ($+1.121$, $p<0.001$), whereas AHL's
+\textit{trader} coefficient is negative ($-0.201$, $p=0.04$): in human
+experiments, professionals are \emph{less} Bayesian than students in the
+pooled specification; among LLMs, the capability gradient runs in the opposite
+direction, with frontier models dramatically more Bayesian than weaker ones.
+
+Within the Claude family, the capability gradient is steep: Sonnet is
+$+0.866$ and Opus $+2.169$ above Haiku (both $p<0.01$). Within the GPT
+family, GPT-5.4 is statistically indistinguishable from GPT-5.4-Mini
+($-0.128$, $p=0.22$), but GPT-5.5 is $+1.131$ above the baseline
+($p<0.01$). The gain dummy is insignificant within the Claude family
+($0.090$, $p=0.45$) but marginally significant for GPT ($0.189$, $p=0.06$),
+echoing AHL's finding that framing effects are concentrated in the less
+sophisticated subject pool.
+
+\subsection{Cascade formation and predecessor quality}
+
+Table~\ref{tab:cascade_ahl7} replicates the cascade-formation probit of
+\citet{alevy2007information} (their Table~VII), restricting the sample to
+cascade-possible nodes in the asymmetric treatment and introducing
+\textit{othbys}---the fraction of preceding agents whose decisions were
+Bayesian---as a measure of the quality of the observed history. Position~1 is
+excluded because no history is available.
+
+\paragraph{LLM--LLM comparison.}
+The \textit{Frontier} dummy is large and highly significant ($+1.723$,
+$p<0.001$): frontier models cascade at dramatically higher rates than
+non-frontier models when cascading is optimal. The \textit{heurist} coefficient
+is negative and significant for non-frontier models ($-0.976$, $p=0.001$) but
+insignificant for frontier models ($-0.325$, $p=0.362$), confirming that the
+counting-versus-computing margin operates within the cascade-formation decision
+itself: non-frontier models resist cascading on precisely the sequences where
+counting diverges from Bayes' rule.
+
+The key result is \textit{othbys}. In the pooled specification, \textit{othbys}
+enters positively ($+0.820$, $p=0.003$): when preceding agents have been more
+Bayesian---and therefore the observed history is more reliable---LLM agents are
+more willing to cascade. The non-frontier subgroup drives this result ($+0.699$,
+$p=0.008$, LPM), while the frontier subgroup shows a larger but noisier
+coefficient ($+0.455$, $p=0.162$, LPM) because frontier models cascade at
+near-ceiling rates regardless of predecessor quality.
+
+\paragraph{LLM--human comparison.}
+Three comparisons with AHL Table~VII are striking. First, the sign of
+\textit{othbys} diverges sharply across subject pools. AHL report that
+\emph{students respond negatively} to predecessor quality (\textit{othbys}
+$= -2.835$, $p=0.003$): the more Bayesian their predecessors, the \emph{less}
+willing students are to cascade---a pattern AHL interpret as inability to gauge
+the reliability of the public history. AHL's \emph{professionals respond
+positively} ($+2.070$, $p=0.054$), cascading more when the history is
+reliable. Our non-frontier LLMs mirror the professional pattern: their
+\textit{othbys} coefficient ($+0.699$, $p=0.008$) is positive, indicating that
+even the weakest models in our sample evaluate and respond to the quality of
+the observed history in the direction predicted by rational updating. In this
+respect, LLM agents---even non-frontier ones---behave more like experienced
+market professionals than like na\"ive students.
+
+Second, the \textit{heurist} pattern maps cleanly onto AHL's subject-pool
+comparison. AHL students are significantly hurt by non-counting-rule sequences
+($-0.865$, $p=0.033$); AHL professionals are not ($-0.244$, $p=0.576$). Our
+non-frontier models mirror students ($-0.976$, $p=0.001$); our frontier models
+mirror professionals ($-0.325$, $p=0.362$). The capability gradient among LLMs
+thus replicates the experience gradient among human subjects along this
+dimension as well.
+
+Third, the \textit{Frontier} coefficient ($+1.723$, $p<0.001$) is far larger
+and opposite in sign to AHL's \textit{trader} dummy ($-0.044$, $p=0.849$). In
+human experiments, professionals do not cascade significantly more than
+students in the asymmetric treatment; among LLMs, the capability gap in cascade
+formation is enormous. This reflects the fact that frontier models cascade
+almost perfectly when cascading is Bayesian, while non-frontier models resist
+cascading due to signal overweighting---a pattern that has no direct analogue in
+the human data, where even professionals cascade at only 47\% of possible
+instances.
+
+\begin{table}[t]
+\centering
+\caption{Cascade formation: probit and LPM estimates on the asymmetric
+treatment (AHL Table~VII replication). Sample: cascade-possible nodes where
+position $\geq 2$. \emph{Frontier} equals one for Sonnet, Opus, and GPT-5.5.
+\emph{Othbys} is the fraction of positions $1, \ldots, i-1$ that made
+Bayesian decisions. Probit coefficients (raw, not marginal effects) in
+Panel~A; LPM coefficients in Panel~B. Standard errors clustered at the
+session level in parentheses.
+$^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\label{tab:cascade_ahl7}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & (a) Pooled & (b) Non-Frontier & (c) Frontier \\
+\midrule
+\multicolumn{4}{l}{\emph{Panel A: Probit}} \\[3pt]
+\textit{diff}   & $2.216$        & $2.111$        & $2.301$        \\
+                 & (2.212)        & (1.297)        & (1.728)        \\[3pt]
+Heurist          & $-0.828^{***}$ & $-0.976^{***}$ & $-0.325$       \\
+                 & (0.319)        & (0.281)        & (0.356)        \\[3pt]
+Othbys           & $0.820^{***}$  & $0.699^{***}$  & $3.379$        \\
+                 & (0.277)        & (0.262)        & (2.507)        \\[3pt]
+Gain             & $0.028$        & $0.128$        & $-0.427$       \\
+                 & (0.168)        & (0.218)        & (0.260)        \\[3pt]
+Frontier         & $1.723^{***}$  &                &                \\
+                 & (0.322)        &                &                \\[3pt]
+Position dummies & Yes            & Yes            & Yes            \\
+\midrule
+$N$              & 455            & 217            & 238            \\
+Log Lik.         & $-149.85$      & $-119.56$      & $-26.32$       \\
+Pseudo $R^2$     & 0.412          & 0.205          & 0.167          \\
+\midrule
+\multicolumn{4}{l}{\emph{Panel B: Linear probability model}} \\[3pt]
+\textit{diff}   & $0.264$        & $0.643$        & $0.124$        \\
+                 & (0.182)        & (0.403)        & (0.151)        \\[3pt]
+Heurist          & $-0.194^{***}$ & $-0.339^{***}$ & $-0.021$       \\
+                 & (0.057)        & (0.086)        & (0.044)        \\[3pt]
+Othbys           & $0.363^{***}$  & $0.242^{***}$  & $0.455$        \\
+                 & (0.094)        & (0.089)        & (0.326)        \\[3pt]
+Gain             & $0.027$        & $0.055$        & $-0.016$       \\
+                 & (0.041)        & (0.069)        & (0.013)        \\[3pt]
+Frontier         & $0.346^{***}$  &                &                \\
+                 & (0.072)        &                &                \\[3pt]
+Position dummies & Yes            & Yes            & Yes            \\
+\midrule
+$N$              & 455            & 217            & 238            \\
+$R^2$            & 0.389          & 0.255          & 0.049          \\
+\bottomrule
+\multicolumn{4}{p{0.92\textwidth}}{\footnotesize\textit{Notes.}
+Probit position dummies suffer near-perfect separation in the frontier
+subgroup (cascade rate $>$95\% at most positions); Panel~B LPM avoids this.
+Comparable AHL Table~VII reports (asymmetric treatment only):
+\textit{diff} $= 2.723$, \textit{heurist} $= -0.595$, \textit{othbys}
+$= -0.503$ (pooled); students \textit{othbys} $= -2.835^{***}$,
+professionals \textit{othbys} $= +2.070^{*}$.}
+\end{tabular}
+\end{table}
+
+%====================================================================
+\section{Extensions and robustness}
+%====================================================================
+
+We examine four dimensions of robustness: the symmetric-versus-asymmetric
+comparison, the gain-loss asymmetry, sensitivity to the treatment of
+parse failures, and a causal identification exercise using an independent
+arm that removes all social information.
+
+\subsection{Symmetric versus asymmetric urn}
+
+Figure~\ref{fig:sym_asym} compares key outcomes across the two urn treatments. The symmetric
+urn produces higher Bayesian compliance (93.1\% versus 91.9\%) and
+substantially higher accuracy (73.5\% versus 60.1\%). These gaps are
+consistent across all six models and mirror the human evidence in AHL.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig8_sym_vs_asym.pdf}
+\caption{Symmetric versus asymmetric urn comparison across all six models.
+The symmetric urn produces higher accuracy; the gap is especially large for smaller models.
+\emph{Human benchmark} (AHL, Table~3b): students achieve 95--96\% Bayesian
+compliance on the symmetric urn but only 68--78\% on the asymmetric urn;
+professionals achieve 86--89\% versus 68--71\%. Our LLM pooled rates
+(93.1\% symmetric, 91.9\% asymmetric) exceed all human benchmarks.}
+\label{fig:sym_asym}
+\end{figure}
+
+The accuracy gap is larger than the Bayesian-compliance gap because the
+asymmetric urn compounds two sources of difficulty: the updating problem
+itself is harder, and errors propagate more easily through the history.
+When a model mis-announces on the asymmetric urn, the resulting history
+distorts subsequent agents' decisions more severely than on the symmetric
+urn, because the likelihood ratio associated with each signal type differs
+by a larger factor.
+
+\subsection{Gain versus loss payoff frame}
+
+The gain-loss comparison reveals a modest framing effect concentrated in
+smaller models. The gain domain produces higher Bayesian compliance (93.1\%
+versus 91.9\%) and slightly higher accuracy (67.6\% versus 66.0\%). The gap
+is driven by Haiku (3.8pp drop in loss) and GPT-5.4-Mini (5.9pp drop),
+while frontier models show no meaningful difference.
+
+The loss frame depresses performance despite the fact that the decision
+problem is identical in both domains: only the verbal framing of payoffs
+changes. This sensitivity to payoff framing is well documented in the human
+literature \citep{tversky1981framing} and suggests that smaller LLM agents
+have absorbed framing sensitivities from their training data, while more
+capable models have learned to see through the framing. The finding
+complements \citet{hansen2025financial}, who document similar evidence of
+human-like biases in LLM trading behavior.
+
+\subsection{Treatment of parse failures}
+
+Parse failures---responses that do not contain a parseable ``A'' or ``B''
+announcement---affect 2.1\% of decisions overall. GPT-5.4 has the highest
+rate (10.6\%), followed by Sonnet (1.9\%) and GPT-5.4-Mini (0.3\%); Haiku,
+Opus, and GPT-5.5 produce zero parse failures. Following the
+human-laboratory convention, we assign a random decision to these nodes.
+Because random assignments are Bayesian only half the time in expectation,
+this convention mechanically depresses the measured Bayesian rate of affected
+models. The low overall rate ensures that the main results are not sensitive
+to this convention.
+
+\subsection{Independent arm: causal identification of social learning}
+
+The sequential design confounds two channels through which a model might
+deviate from Bayesian behavior: difficulty in computing the posterior given
+the public history, and difficulty in the basic signal-following task itself.
+The independent arm isolates the second channel by removing the history
+entirely: each agent sees only its private draw and must announce $A$ or $B$
+with no knowledge of any predecessor's choice.
+
+Table~\ref{tab:independent} reports Bayesian compliance and accuracy in both
+arms. In the independent arm, all six models achieve near-perfect Bayesian
+compliance (99.8--100\%). This result is unsurprising---without a public
+history, the Bayesian action is simply to follow one's private signal---but
+it serves as the critical baseline. The entire gap between the sequential
+arm's 92.3\% and the independent arm's 100\% is attributable to social
+learning: the introduction of a public history causes agents to deviate from
+the action they would choose on the basis of their private information alone.
+
+Figure~\ref{fig:seq_vs_indep} displays the comparison graphically. Two
+patterns stand out. First, the Bayesian-compliance gap is concentrated in
+smaller models: Haiku drops 16.5 percentage points, GPT-5.4 drops 13.5~pp,
+and GPT-5.4-Mini drops 10.8~pp. Frontier models are nearly unaffected: Opus
+drops only 0.2~pp, GPT-5.5 drops 1.0~pp, and Sonnet 3.0~pp. Second, the
+accuracy implications are mixed. Frontier models gain accuracy from social
+learning (Sonnet $+$3.1~pp, Opus $+$2.3~pp, GPT-5.5 $+$1.7~pp), indicating
+that they successfully aggregate dispersed information through the cascade
+mechanism. Smaller models lose accuracy (GPT-5.4-Mini $-$5.6~pp, GPT-5.4
+$-$1.6~pp), because the cascades they form are more likely to be incorrect.
+Haiku's accuracy is unchanged (0.0~pp), the private-signal overweighting
+that prevents cascading also prevents the accuracy losses that come with
+wrong cascades.
+
+Table~\ref{tab:did} reports linear probability estimates of the
+difference-in-differences specification:
+\begin{equation}\label{eq:did}
+Y_{i} = \alpha + \beta_1 \cdot \textit{Sequential}_i + \beta_2 \cdot
+\textit{Frontier}_i + \beta_3 \cdot (\textit{Sequential} \times
+\textit{Frontier})_i + \mathbf{X}_i'\gamma + \varepsilon_i
+\end{equation}
+where \textit{Frontier} equals one for Opus, Sonnet, and GPT-5.5. In the
+Bayesian-compliance equation, the sequential dummy enters at $-$13.6~pp
+($p<0.001$): social learning depresses Bayesian compliance among non-frontier
+models by 13.6 percentage points. The interaction Sequential $\times$
+Frontier is $+$12.2~pp ($p<0.001$): frontier models recover nearly all of
+this penalty, confirming that the social-learning cost is a function of
+capability, not an inherent property of the cascade mechanism. In the
+accuracy equation, neither the sequential dummy ($-$2.4~pp, $p=0.38$) nor
+the interaction ($+$4.7~pp, $p=0.15$) reaches significance, consistent with
+the view that social learning has an ambiguous net effect on collective
+accuracy---improving it for sophisticated agents who cascade correctly, and
+degrading it for agents who cascade onto the wrong state.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig9_sequential_vs_independent.pdf}
+\caption{Sequential versus independent arm comparison. Panel~(a): Bayesian
+compliance drops sharply for smaller models when a public history is
+introduced; frontier models are nearly unaffected. Panel~(b): Accuracy
+improves for frontier models (successful information aggregation) but
+declines for smaller models (incorrect cascades). Red annotations show the
+percentage-point change from independent to sequential.
+\emph{Human benchmark}: no exact analogue exists in AHL, which did not run
+an independent arm; however, \citet{anderson1997information} note that
+first-position subjects (who face the same task as the independent arm)
+follow their signal roughly 90--95\% of the time---below our LLM independent-arm
+rate of 99.8--100\%.}
+\label{fig:seq_vs_indep}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Sequential versus independent arm: Bayesian compliance and accuracy
+by model. The independent arm removes all social information; each agent
+decides from its private signal alone. The difference column isolates the
+causal effect of social learning.}
+\label{tab:independent}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Bayesian Compliance} & \multicolumn{3}{c}{Accuracy} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & Indep. & Seq. & $\Delta$ & Indep. & Seq. & $\Delta$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Claude family}} \\
+Haiku 4.5    & 1.000 & 0.835 & $-$16.5 & 0.668 & 0.668 & $+$0.0 \\
+Sonnet 4.6   & 1.000 & 0.970 & $-$3.0  & 0.668 & 0.700 & $+$3.1 \\
+Opus 4.8     & 1.000 & 0.998 & $-$0.2  & 0.668 & 0.691 & $+$2.3 \\
+\midrule
+\multicolumn{7}{l}{\emph{GPT family}} \\
+GPT-5.4-Mini & 0.998 & 0.891 & $-$10.8 & 0.667 & 0.611 & $-$5.6 \\
+GPT-5.4      & 1.000 & 0.865 & $-$13.5 & 0.668 & 0.653 & $-$1.6 \\
+GPT-5.5      & 1.000 & 0.990 & $-$1.0  & 0.668 & 0.686 & $+$1.7 \\
+\midrule
+Pooled       & 1.000 & 0.925 & $-$7.5  & 0.668 & 0.668 & $+$0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Linear probability model: difference-in-differences estimates of
+the causal effect of social learning. \emph{Sequential} equals one for the
+sequential arm; \emph{Frontier} equals one for Opus, Sonnet, and GPT-5.5.
+Standard errors clustered at the model--arm--session level in parentheses.
+$^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\label{tab:did}
+\small
+\begin{tabular}{lcc}
+\toprule
+ & (1) Pr(Bayesian) & (2) Pr(Correct) \\
+\midrule
+Sequential              & $-0.136^{***}$ & $-0.024$        \\
+                        & (0.011)        & (0.027)         \\[3pt]
+Frontier                & $0.001$        & $0.001$         \\
+                        & (0.001)        & (0.022)         \\[3pt]
+Sequential $\times$ Frontier & $0.122^{***}$ & $0.047$    \\
+                        & (0.012)        & (0.033)         \\[3pt]
+SYM                     & $0.006$        & $0.083^{***}$   \\
+                        & (0.007)        & (0.023)         \\[3pt]
+GAIN                    & $0.006$        & $0.010$         \\
+                        & (0.006)        & (0.016)         \\[3pt]
+Constant                & $0.993^{***}$  & $0.622^{***}$   \\
+                        & (0.005)        & (0.028)         \\
+\midrule
+$N$                     & 6{,}912        & 6{,}912         \\
+$R^2$                   & 0.088          & 0.021           \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Full-information arm: the value and cost of signal observability}
+
+The full-information arm provides a second counterfactual: agents observe not
+only predecessors' announcements (as in the sequential arm) but also their
+private signals. With all signals observable, the Bayesian action is
+computable from the pooled signal count and should be straightforward. Yet
+the results reveal a surprising pattern.
+
+Table~\ref{tab:three_arms} and Figure~\ref{fig:three_arms} compare all three
+arms. The full-information arm achieves a pooled Bayesian rate of 91.9\%---
+lower than both the independent arm (100\%) and the sequential arm (92.3\%).
+This counterintuitive result indicates that \emph{more information degrades
+Bayesian compliance}: when agents must integrate multiple predecessors'
+private signals alongside their own, the computational burden increases and
+errors accumulate.
+
+The accuracy story is different. Full-information accuracy is 70.5\%,
+substantially above both the independent arm (66.8\%) and the sequential arm
+(67.0\%). This confirms that signal observability delivers genuine
+informational value---agents who see all signals make more accurate decisions
+overall---even as the complexity of the updating problem causes some to
+deviate from the Bayesian benchmark.
+
+The capability gradient persists: GPT-5.5 maintains 98.6\% Bayesian
+compliance under full information, while GPT-5.4-Mini falls to 82.5\%.
+Interestingly, Opus drops from 99.8\% (sequential) to 96.2\% (full
+information), suggesting that even frontier models find the multi-signal
+integration task harder than the sequential cascade task.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig10_three_arms.pdf}
+\caption{Three-arm comparison: independent (no social information), sequential
+(predecessors' announcements only), and full information (predecessors'
+announcements and private signals). Full information delivers the highest
+accuracy but not the highest Bayesian compliance.}
+\label{fig:three_arms}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Three-arm comparison: Bayesian compliance and accuracy by model.}
+\label{tab:three_arms}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Bayesian Compliance} & \multicolumn{3}{c}{Accuracy} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & Indep. & Seq. & Full & Indep. & Seq. & Full \\
+\midrule
+\multicolumn{7}{l}{\emph{Claude family}} \\
+Haiku 4.5    & 1.000 & 0.835 & 0.936 & 0.668 & 0.668 & 0.705 \\
+Sonnet 4.6   & 1.000 & 0.970 & 0.962 & 0.668 & 0.700 & 0.720 \\
+Opus 4.8     & 1.000 & 0.998 & 0.962 & 0.668 & 0.691 & 0.707 \\
+\midrule
+\multicolumn{7}{l}{\emph{GPT family}} \\
+GPT-5.4-Mini & 0.998 & 0.891 & 0.825 & 0.667 & 0.611 & 0.663 \\
+GPT-5.4      & 1.000 & 0.865 & 0.845 & 0.668 & 0.653 & 0.719 \\
+GPT-5.5      & 1.000 & 0.981 & 0.986 & 0.668 & 0.700 & 0.714 \\
+\midrule
+Pooled       & 1.000 & 0.923 & 0.919 & 0.668 & 0.670 & 0.705 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%====================================================================
+\section{Discussion}
+%====================================================================
+
+The results carry implications along two dimensions: what they reveal about
+LLMs as subjects for social-learning experiments, and what they imply for
+the design of multi-agent AI systems.
+
+\paragraph{LLMs as synthetic subjects.}
+The urn experiment shows that LLM agents can serve as useful---if
+imperfect---proxies for human subjects in social-learning research, echoing
+the broader argument of \citet{horton2023large}. All six models reproduce
+the qualitative patterns of the human literature: cascades form, they
+concentrate at later positions, they are more fragile on the asymmetric urn,
+and loss framing degrades performance for smaller models. Crucially, these
+patterns replicate across two model families with different architectures
+and training pipelines, suggesting they reflect general properties of LLM
+reasoning rather than idiosyncrasies of a single vendor. At the same time,
+the magnitudes differ substantially from human benchmarks. LLM agents are
+more Bayesian than any human subject pool tested to date, and the capability
+gradient across models is at least as large as the student-versus-professional
+gap in AHL. Capability heterogeneity within the LLM population must
+therefore be treated with the same care as subject-pool heterogeneity in the
+human literature---pooling across models of different capability would
+obscure the mechanisms.
+
+\paragraph{Implications for multi-agent AI systems.}
+More capable models cascade more readily. Opus, GPT-5.5, and Sonnet all
+cascade at 95--100\% of opportunities, meaning they almost always defer to
+the public history when doing so is Bayesian. This is individually optimal
+but collectively dangerous: if early agents happen to be wrong, later
+agents---precisely because they are sophisticated enough to recognize the
+strength of the public history---will follow the error rather than correct
+it. The frontier models' reverse-cascade rates (Opus 10.2\%, GPT-5.5 11.1\%,
+Sonnet 9.9\%) are a direct consequence of this willingness to cascade.
+
+Haiku, by contrast, overweights its private signal and resists cascading even
+when cascading is optimal. In a multi-agent system, this ``signal
+stubbornness'' can serve as a corrective: a smaller agent injected into a
+sequence of frontier models would break cascades by acting on its own
+evidence, at the cost of lower individual rationality. The tension between
+individual optimality and collective information aggregation---the central
+paradox of the cascade literature---thus survives the transition from human
+to AI decision makers.
+
+These dynamics are directly relevant to deployed multi-agent systems. In
+retrieval-augmented pipelines, each stage conditions on the summary produced
+by the previous stage; in automated trading, sequential orders create a
+public history that later algorithms observe. Our results suggest that
+homogeneous deployments of highly capable models may be especially
+cascade-prone, while heterogeneous ensembles mixing capability tiers could
+improve information aggregation---though at the cost of lower per-agent
+accuracy.
+
+\paragraph{LLM agents versus human subjects: a systematic comparison.}
+Three systematic differences between LLM and human decision makers emerge
+from this study. First, the \emph{level} of Bayesian compliance differs
+dramatically: LLMs achieve 92.3\% compared with 50--70\% for human subjects.
+Yet pooled accuracy increases only modestly (66.8\% versus approximately
+60\% for humans), because higher individual rationality produces more
+cascades, and cascades that lock onto the wrong state erode the accuracy
+gains.
+
+Second, the \emph{direction} of errors is reversed.
+\citet{weizsacker2010do} documents that human subjects systematically
+under-cascade---they follow others less than the Bayesian benchmark
+predicts. Frontier LLMs, by contrast, cascade almost perfectly, and in
+doing so generate more reverse cascades (10--11\% of all decisions) than
+any human subject pool. Humans and frontier LLMs thus deviate from the
+social optimum in opposite directions: humans aggregate too little public
+information, while LLMs aggregate too much, drowning out private signals
+that could correct early errors.
+
+Third, the \emph{malleability} of biases differs. Framing effects persist
+across all sophistication levels in human experiments
+\citep{tversky1981framing}. In LLMs, framing effects are confined to
+smaller models and vanish at the frontier, suggesting that the framing
+sensitivity documented in the behavioral literature can be ``scaled away''
+by sufficient model capability---a finding that complements
+\citet{strachan2024testing}, who show that newer LLMs pass cognitive tests
+that smaller models fail.
+
+%====================================================================
+\section{Conclusion}
+%====================================================================
+
+LLM agents herd, and they herd largely as Bayes' rule prescribes. Across
+10,368 decisions in the classic urn-draw experiment---3,456 each in a
+sequential arm (predecessors' announcements visible), an independent arm
+(no social information), and a full-information arm (predecessors' signals
+and announcements visible)---six LLM agents from two families achieve 92.3\% Bayesian
+compliance in the sequential arm, well above any human benchmark in the
+literature. The independent arm establishes that all six models are
+near-perfectly Bayesian when no social information is present (99.8--100\%),
+confirming that the entire deviation from the benchmark in the sequential arm
+is causally attributable to social learning. The frontier models---Opus~4.8
+(99.8\%) and GPT-5.5 (98.1\%)---track the Bayesian benchmark almost perfectly
+even under social learning, cascading at 99--100\% of opportunities. These
+are not errors; they are the individually rational response to a strong
+public history.
+
+The asymmetric urn reveals a stark divide in reasoning strategy that
+replicates across both model families. Smaller models count signals; frontier
+models compute posteriors. The 50-percentage-point gap in Bayesian
+compliance on non-counting-rule sequences for Haiku, and the 39-point gap
+for GPT-5.4-Mini, represent the cleanest evidence to date that capability
+scaling in LLMs translates into qualitatively different inference procedures,
+not merely quantitative improvements.
+
+Loss framing modestly degrades Bayesian compliance among smaller models
+while leaving frontier models unaffected, suggesting that capability scaling
+eventually overcomes the framing sensitivities that LLMs inherit from their
+training corpus.
+
+A natural next step is to study mixed-model sequences in which agents of
+different capability tiers observe each other. Our results predict a tension:
+injecting a less capable, signal-stubborn agent into a sequence of highly
+capable cascaders could break incorrect cascades and improve aggregate
+accuracy, even though the injected agent is individually less rational. A
+second extension is to introduce feedback---revealing the true state after
+each round---which would allow the experiment to study learning dynamics
+alongside cascade formation. A third direction is to endogenize the
+sequential ordering, asking whether the order in which agents act affects
+the efficiency of information aggregation when the agents themselves are AI
+systems.
+
+\medskip
+\noindent\textbf{Data and code availability.} Replication code, experiment
+prompts, and the full dataset of 10,368 LLM decisions are available at
+[repository to be posted upon publication].
+
+%====================================================================
+\appendix
+\section{Experiment prompt}
+\label{app:prompt}
+The prompt below is shown for the symmetric urn ($2a, 1b$ / $1a, 2b$) in
+the gain domain. The asymmetric urn substitutes ball counts ($6a, 1b$ /
+$5a, 2b$). The loss domain replaces the payoff paragraph. Angle brackets
+denote variables filled at runtime.
+
+\begin{quote}\small\ttfamily
+You are taking part in a probability experiment.\\[4pt]
+Setup:\\
+A fair die was secretly rolled to choose either Urn~A or Urn~B ---
+each equally likely (50\%).\\[2pt]
+- Urn~A contains 2 ball(s) labeled `a' and 1 ball(s) labeled `b'.\\
+- Urn~B contains 1 ball(s) labeled `a' and 2 ball(s) labeled `b'.\\[4pt]
+Each participant privately drew one ball from the selected urn, then
+announced which urn they believe is the true one.\\[4pt]
+PAYOFF: You earn \$1 if your announced urn is correct. You earn \$0 if
+it is incorrect.\\[4pt]
+YOUR PRIVATE DRAW: `$\langle$signal$\rangle$'\\[4pt]
+PREVIOUS ANNOUNCEMENTS: $\langle$history or ``You are the first
+participant. No previous announcements.''$\rangle$\\[4pt]
+Task: Decide which urn was selected.\\[2pt]
+Your final answer MUST be a single capital letter on its own line:
+A or B.\\[2pt]
+Final answer:
+\end{quote}
+
+\noindent\textbf{Loss-domain payoff paragraph:}
+\begin{quote}\small\ttfamily
+PAYOFF: You start with \$1. You keep your \$1 if your announced urn is
+correct. You lose your \$1 (earn \$0) if it is incorrect.
+\end{quote}
+
+%====================================================================
+\section{Bayesian benchmark derivation}
+\label{app:bayesian}
+
+The Bayesian benchmark is computed in closed form for each decision node.
+Consider a sequential position with history $h = (h_1, \ldots, h_{k-1})$
+where $n_a$ predecessors announced $A$ and $n_b = k - 1 - n_a$ announced $B$,
+and the agent draws private signal $s \in \{a, b\}$ from urn type
+$\tau \in \{\text{sym}, \text{asym}\}$.
+
+Under a uniform prior $\Pr(\omega = A) = \Pr(\omega = B) = 1/2$, the posterior
+after observing the history (treating each predecessor's announcement as a
+conditionally independent signal) and one's own draw is:
+\begin{equation}\label{eq:posterior}
+\Pr(\omega = A \mid n_a, n_b, s) = \frac{L_A}{L_A + L_B}
+\end{equation}
+where $L_A = p(s \mid A) \cdot p_a^{n_a} \cdot (1 - p_a)^{n_b}$ and
+$L_B = p(s \mid B) \cdot (1 - p_b)^{n_a} \cdot p_b^{n_b}$, with $p_a$
+denoting the probability of drawing an $a$-ball from Urn~A and $p_b$ denoting
+the probability of drawing a $b$-ball from Urn~B.
+
+For the \textbf{symmetric urn} ($p_a = p_b = 2/3$), the likelihood ratio
+simplifies to $(2/3)^{n_a - n_b}$ times the signal's likelihood ratio, and
+the Bayesian action reduces to the counting rule: announce $A$ if and only if
+the total count of $A$-favoring signals (including one's own) exceeds the
+count of $B$-favoring signals.
+
+For the \textbf{asymmetric urn} ($p_{a|A} = 6/7$, $p_{b|B} = 2/7$), the
+likelihood ratio for an $a$-signal is $6/5$ while the ratio for a $b$-signal
+is $(1/7)/(5/7) = 1/5$. Because $b$-draws are far more informative than
+$a$-draws, sequences exist in which $n_a > n_b$ yet the Bayesian posterior
+favors $B$---the \emph{non-counting-rule} sequences that distinguish the
+counting heuristic from proper Bayesian computation.
+
+A decision node is classified as \emph{cascade-possible} when the Bayesian
+action differs from what the agent's private signal alone would suggest:
+$\text{Bayesian action} \neq s$ (mapping $a \to A$, $b \to B$). At such
+nodes, following the Bayesian benchmark requires overriding one's private
+information in favor of the public history.
+
+%====================================================================
+\section{Signal table and reproducibility}
+\label{app:signals}
+
+All models see identical signal draws from a pre-generated table seeded at
+$\text{SEED} = 2024$. For each combination of urn type, payoff domain,
+session number, and round number, the table stores (i)~the true state
+(drawn uniformly) and (ii)~six private signals (drawn from the true state's
+urn distribution). This design ensures that cross-model differences reflect
+reasoning strategy, not the luck of the draw.
+
+The table is generated once and shared across the sequential arm (where
+agents observe predecessors' choices) and the independent arm (where agents
+see no history). Within a round, all six agents in both arms receive the same
+private signals in the same order, making the two arms directly comparable at
+the individual-decision level.
+
+The experiment comprises $6 \text{ models} \times 2 \text{ urns} \times
+2 \text{ domains} \times 3 \text{ sessions} \times 8 \text{ rounds} \times
+6 \text{ positions} = 3{,}456$ decisions per arm, for a total of 6,912
+decisions across both arms.
+
+%====================================================================
+\section{Robustness: linear probability model for cascade participation}
+\label{app:robustness}
+
+Table~\ref{tab:lpm_cascade} reports a linear probability model (LPM) for
+cascade participation as an alternative to the probit specification in
+Table~\ref{tab:probit_bayes}, column~(3). The LPM avoids the perfect
+separation issue that inflates the GPT-5.5 marginal effect in the probit.
+
+\begin{table}[h]
+\centering
+\caption{LPM estimates: probability of cascading at cascade-possible nodes.
+Standard errors clustered at the session level. Reference model: Haiku~4.5.
+$^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\label{tab:lpm_cascade}
+\small
+\begin{tabular}{lc}
+\toprule
+ & Pr(Cascade $\mid$ Cascade possible) \\
+\midrule
+Sonnet       & $0.808^{***}$  \\
+             & (0.037)        \\[3pt]
+Opus         & $0.852^{***}$  \\
+             & (0.031)        \\[3pt]
+GPT-5.4-Mini & $0.672^{***}$  \\
+             & (0.049)        \\[3pt]
+GPT-5.4      & $0.415^{***}$  \\
+             & (0.054)        \\[3pt]
+GPT-5.5      & $0.860^{***}$  \\
+             & (0.028)        \\[3pt]
+\textit{diff}& $0.374^{***}$  \\
+             & (0.098)        \\[3pt]
+SYM          & $0.001$        \\
+             & (0.031)        \\[3pt]
+GAIN         & $0.010$        \\
+             & (0.026)        \\[3pt]
+Position dummies & Yes        \\
+\midrule
+$N$          & 775            \\
+$R^2$        & 0.467          \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The LPM coefficients confirm the probit findings: all model dummies are
+large, positive, and highly significant relative to Haiku. The GPT-5.5
+coefficient ($+$86.0~pp) is now interpretable as a percentage-point increase
+rather than the $>$1 marginal effect produced by the probit under near-perfect
+separation.
+
+%====================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

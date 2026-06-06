@@ -1,0 +1,44 @@
+/Users/bytedance/Documents/Herding/pricing-herding/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Compositions: ['haiku_45', 'sonnet_46', 'opus_48']
+Grid: 3 regimes × 3 values × 5 seeds = 45 paths/comp
+Todo: 135 paths (already done: 45), workers=1, T=20
+
+--- LLM paths (135 paths, 1 workers) ---
+      ERR(1/30) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(1/30) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(1/30) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(1/30) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+  [5/135] haiku_45   flexible V=0 s 5 final= 50 fail=0 skip=0
+  [10/135] haiku_45   flexible V=50 s 5 final= 50 fail=0 skip=0
+  [15/135] haiku_45   flexible V=100 s 5 final= 50 fail=0 skip=0
+      ERR(1/30) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(1/30) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [20/135] haiku_45   fixed    V=0 s 5 final= 50 fail=0 skip=0
+      ERR(1/30) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(1/30) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(6/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(11/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(16/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(1/30) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(1/30) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(1/30) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(1/30) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(6/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(11/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(16/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(21/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(26/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(1/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(6/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(11/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(16/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(21/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(26/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(1/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(6/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR(11/30) ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  [23/135] haiku_45   fixed    V=50 s 3 final= 50 fail=2 skip=0
+      ERR(1/30) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(1/30) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+  [25/135] haiku_45   fixed    V=50 s 5 final= 50 fail=0 skip=0

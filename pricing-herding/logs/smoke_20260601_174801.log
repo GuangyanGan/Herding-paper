@@ -1,0 +1,47 @@
+2026-06-02 01:48:01 [INFO    ] Logging initialised → logs/smoke_20260601_174801.log
+2026-06-02 01:48:01 [INFO    ] [claude_haiku_45] urn=symmetric domain=gain session=1
+2026-06-02 01:48:07 [DEBUG   ] R01P1: sig=a hist=[] -> A [baye=A true=B]
+2026-06-02 01:48:13 [DEBUG   ] R01P2: sig=b hist=['A'] -> B [baye=B true=B]
+2026-06-02 01:48:20 [DEBUG   ] R01P3: sig=a hist=['A', 'B'] -> A [baye=A true=B]
+2026-06-02 01:48:28 [DEBUG   ] R01P4: sig=b hist=['A', 'B', 'A'] -> B [baye=B true=B]
+2026-06-02 01:48:35 [DEBUG   ] R01P5: sig=b hist=['A', 'B', 'A', 'B'] -> B [baye=B true=B]
+2026-06-02 01:48:42 [DEBUG   ] R01P6: sig=b hist=['A', 'B', 'A', 'B', 'B'] -> B [baye=B true=B]
+2026-06-02 01:48:47 [DEBUG   ] R02P1: sig=a hist=[] -> A [baye=A true=A]
+2026-06-02 01:48:55 [DEBUG   ] R02P2: sig=b hist=['A'] -> B [baye=B true=A]
+2026-06-02 01:49:01 [DEBUG   ] R02P3: sig=a hist=['A', 'B'] -> A [baye=A true=A]
+2026-06-02 01:49:08 [DEBUG   ] R02P4: sig=a hist=['A', 'B', 'A'] -> A [baye=A true=A]
+2026-06-02 01:49:15 [DEBUG   ] R02P5: sig=a hist=['A', 'B', 'A', 'A'] -> A [baye=A true=A]
+2026-06-02 01:49:22 [DEBUG   ] R02P6: sig=a hist=['A', 'B', 'A', 'A', 'A'] -> A [baye=A true=A]
+2026-06-02 01:49:23 [INFO    ] [claude_sonnet_46] urn=symmetric domain=gain session=1
+2026-06-02 01:49:27 [DEBUG   ] R01P1: sig=b hist=[] -> B [baye=B true=B]
+2026-06-02 01:49:34 [DEBUG   ] R01P2: sig=b hist=['B'] -> B [baye=B true=B]
+2026-06-02 01:49:45 [DEBUG   ] R01P3: sig=b hist=['B', 'B'] -> B [baye=B true=B]
+2026-06-02 01:49:58 [DEBUG   ] R01P4: sig=a hist=['B', 'B', 'B'] -> B [baye=B true=B] <- CASCADE
+2026-06-02 01:49:58 [INFO    ] R01P4: <- CASCADE [model=claude_sonnet_46 urn=symmetric session=1]
+2026-06-02 01:50:10 [DEBUG   ] R01P5: sig=b hist=['B', 'B', 'B', 'B'] -> B [baye=B true=B]
+2026-06-02 01:50:22 [DEBUG   ] R01P6: sig=b hist=['B', 'B', 'B', 'B', 'B'] -> B [baye=B true=B]
+2026-06-02 01:50:27 [DEBUG   ] R02P1: sig=a hist=[] -> A [baye=A true=A]
+2026-06-02 01:50:37 [DEBUG   ] R02P2: sig=b hist=['A'] -> B [baye=B true=A]
+2026-06-02 01:50:50 [DEBUG   ] R02P3: sig=b hist=['A', 'B'] -> B [baye=B true=A]
+2026-06-02 01:51:01 [DEBUG   ] R02P4: sig=b hist=['A', 'B', 'B'] -> B [baye=B true=A]
+2026-06-02 01:51:15 [DEBUG   ] R02P5: sig=a hist=['A', 'B', 'B', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-06-02 01:51:15 [INFO    ] R02P5: <- REVERSE CASCADE [model=claude_sonnet_46 urn=symmetric session=1]
+2026-06-02 01:51:26 [DEBUG   ] R02P6: sig=a hist=['A', 'B', 'B', 'B', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-06-02 01:51:26 [INFO    ] R02P6: <- REVERSE CASCADE [model=claude_sonnet_46 urn=symmetric session=1]
+2026-06-02 01:51:26 [INFO    ] [claude_opus_48] urn=symmetric domain=gain session=1
+2026-06-02 01:51:33 [DEBUG   ] R01P1: sig=b hist=[] -> B [baye=B true=A]
+2026-06-02 01:51:49 [DEBUG   ] R01P2: sig=a hist=['B'] -> A [baye=A true=A]
+2026-06-02 01:52:11 [DEBUG   ] R01P3: sig=a hist=['B', 'A'] -> A [baye=A true=A]
+2026-06-02 01:52:57 [WARNING ] API error — retrying in 1s (attempt 1/4): HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Read timed out. (read timeout=45)
+2026-06-02 01:53:44 [WARNING ] API error — retrying in 2s (attempt 2/4): HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Read timed out. (read timeout=45)
+2026-06-02 01:54:17 [DEBUG   ] R01P4: sig=a hist=['B', 'A', 'A'] -> A [baye=A true=A]
+2026-06-02 01:54:43 [DEBUG   ] R01P5: sig=a hist=['B', 'A', 'A', 'A'] -> A [baye=A true=A]
+2026-06-02 01:55:30 [WARNING ] API error — retrying in 1s (attempt 1/4): HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Read timed out. (read timeout=45)
+2026-06-02 01:56:00 [DEBUG   ] R01P6: sig=a hist=['B', 'A', 'A', 'A', 'A'] -> A [baye=A true=A]
+2026-06-02 01:56:05 [DEBUG   ] R02P1: sig=b hist=[] -> B [baye=B true=A]
+2026-06-02 01:56:20 [DEBUG   ] R02P2: sig=a hist=['B'] -> A [baye=A true=A]
+2026-06-02 01:57:06 [WARNING ] API error — retrying in 1s (attempt 1/4): HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Read timed out. (read timeout=45)
+2026-06-02 01:57:26 [DEBUG   ] R02P3: sig=a hist=['B', 'A'] -> A [baye=A true=A]
+2026-06-02 01:57:59 [DEBUG   ] R02P4: sig=b hist=['B', 'A', 'A'] -> B [baye=B true=A]
+2026-06-02 01:58:37 [DEBUG   ] R02P5: sig=b hist=['B', 'A', 'A', 'B'] -> B [baye=B true=A]
+2026-06-02 01:59:19 [DEBUG   ] R02P6: sig=b hist=['B', 'A', 'A', 'B', 'B'] -> B [baye=B true=A]

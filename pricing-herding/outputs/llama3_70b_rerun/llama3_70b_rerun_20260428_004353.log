@@ -1,0 +1,220 @@
+2026-04-28 00:43:53,421 [INFO] start model=llama_3_70b urn=symmetric session=1
+2026-04-28 00:43:53,421 [INFO] calling round=1 position=1 signal=a history=[]
+2026-04-28 00:43:57,384 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:43:57,399 [INFO] decision round=01 position=1 decision=A baye=A true=B cascade=0 reverse=0
+2026-04-28 00:43:57,904 [INFO] calling round=1 position=2 signal=b history=['A']
+2026-04-28 00:43:59,535 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:43:59,545 [INFO] decision round=01 position=2 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:44:00,050 [INFO] calling round=1 position=3 signal=a history=['A', 'B']
+2026-04-28 00:44:02,086 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:44:02,095 [INFO] decision round=01 position=3 decision=A baye=A true=B cascade=0 reverse=0
+2026-04-28 00:44:02,630 [INFO] calling round=1 position=4 signal=b history=['A', 'B', 'A']
+2026-04-28 00:44:04,250 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:44:04,287 [INFO] decision round=01 position=4 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:44:04,792 [INFO] calling round=1 position=5 signal=b history=['A', 'B', 'A', 'B']
+2026-04-28 00:44:06,341 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:44:06,344 [INFO] decision round=01 position=5 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:44:06,845 [INFO] calling round=1 position=6 signal=b history=['A', 'B', 'A', 'B', 'B']
+2026-04-28 00:44:08,507 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308248-WJYChjxoVOvgTTkik1HA', 'object': 'chat.completion', 'created': 1777308248, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:44:13,125 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308253-cz3aydnRNDRLlTRrkFhm', 'object': 'chat.completion', 'created': 1777308253, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:44:18,531 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777308258-1A1WsxOPTI2AFcRmL81M', 'object': 'chat.completion', 'created': 1777308258, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:44:26,432 [WARNING] call empty_content attempt=4/20 provider=Novita body={'id': 'gen-1777308266-u4HXKJlQ24G1WQ4PwivR', 'object': 'chat.completion', 'created': 1777308266, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:44:36,141 [WARNING] call empty_content attempt=5/20 provider=Novita body={'id': 'gen-1777308276-LCdy9uY0Bu7ljsuWzR5w', 'object': 'chat.completion', 'created': 1777308276, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:44:47,625 [WARNING] call empty_content attempt=6/20 provider=Novita body={'id': 'gen-1777308287-M793PGnN5059NCEcCW30', 'object': 'chat.completion', 'created': 1777308287, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:45:01,459 [WARNING] call empty_content attempt=7/20 provider=Novita body={'id': 'gen-1777308301-cQFCGu3ECZe1Hr8tlOGu', 'object': 'chat.completion', 'created': 1777308301, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:45:20,100 [INFO] call success attempt=8 provider=Novita
+2026-04-28 00:45:20,120 [INFO] decision round=01 position=6 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:45:20,627 [INFO] calling round=2 position=1 signal=a history=[]
+2026-04-28 00:45:21,258 [WARNING] call exception attempt=1/20 wait=2s err=SSLError(MaxRetryError("HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1020)')))"))
+2026-04-28 00:45:24,641 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308324-fnGzUI1NFdar8bFlarSr', 'object': 'chat.completion', 'created': 1777308324, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:45:30,007 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777308330-ohy3XdJOEXLra3wyS5r7', 'object': 'chat.completion', 'created': 1777308330, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:45:38,123 [WARNING] call empty_content attempt=4/20 provider=Novita body={'id': 'gen-1777308338-Ol5zrEPmmXGsUyKHpSB3', 'object': 'chat.completion', 'created': 1777308338, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:45:47,519 [WARNING] call empty_content attempt=5/20 provider=Novita body={'id': 'gen-1777308347-00uTl7Q1l1oUupkGtu2t', 'object': 'chat.completion', 'created': 1777308347, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:45:59,201 [INFO] call success attempt=6 provider=Novita
+2026-04-28 00:45:59,251 [INFO] decision round=02 position=1 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:45:59,763 [INFO] calling round=2 position=2 signal=b history=['A']
+2026-04-28 00:46:01,349 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:01,357 [INFO] decision round=02 position=2 decision=B baye=B true=A cascade=0 reverse=0
+2026-04-28 00:46:01,862 [INFO] calling round=2 position=3 signal=a history=['A', 'B']
+2026-04-28 00:46:03,275 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308363-2NzRHF70NKdlCX863Bmk', 'object': 'chat.completion', 'created': 1777308363, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:46:06,759 [INFO] call success attempt=2 provider=Novita
+2026-04-28 00:46:06,767 [INFO] decision round=02 position=3 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:46:07,273 [INFO] calling round=2 position=4 signal=a history=['A', 'B', 'A']
+2026-04-28 00:46:08,705 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:08,712 [INFO] decision round=02 position=4 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:46:09,216 [INFO] calling round=2 position=5 signal=a history=['A', 'B', 'A', 'A']
+2026-04-28 00:46:10,552 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308370-vcVcmuGam8rYlfPC0hS5', 'object': 'chat.completion', 'created': 1777308370, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:46:14,038 [INFO] call success attempt=2 provider=Novita
+2026-04-28 00:46:14,052 [INFO] decision round=02 position=5 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:46:14,557 [INFO] calling round=2 position=6 signal=a history=['A', 'B', 'A', 'A', 'A']
+2026-04-28 00:46:16,647 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:16,656 [INFO] decision round=02 position=6 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:46:17,161 [INFO] calling round=3 position=1 signal=b history=[]
+2026-04-28 00:46:18,533 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:18,540 [INFO] decision round=03 position=1 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:46:19,046 [INFO] calling round=3 position=2 signal=b history=['B']
+2026-04-28 00:46:20,384 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:20,395 [INFO] decision round=03 position=2 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:46:20,896 [INFO] calling round=3 position=3 signal=b history=['B', 'B']
+2026-04-28 00:46:22,255 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:22,258 [INFO] decision round=03 position=3 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:46:22,763 [INFO] calling round=3 position=4 signal=a history=['B', 'B', 'B']
+2026-04-28 00:46:24,266 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:24,270 [INFO] decision round=03 position=4 decision=A baye=B true=B cascade=0 reverse=0
+2026-04-28 00:46:24,775 [INFO] calling round=3 position=5 signal=b history=['B', 'B', 'B', 'A']
+2026-04-28 00:46:26,151 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308386-KL342pVVKJ4mIfiZq97Q', 'object': 'chat.completion', 'created': 1777308386, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:46:29,586 [INFO] call success attempt=2 provider=Novita
+2026-04-28 00:46:29,594 [INFO] decision round=03 position=5 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:46:30,096 [INFO] calling round=3 position=6 signal=b history=['B', 'B', 'B', 'A', 'B']
+2026-04-28 00:46:31,412 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308391-RPaFHrknMn4BXJcPAPSj', 'object': 'chat.completion', 'created': 1777308391, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:46:34,822 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308394-JEs5octUelZTBEdXoRiQ', 'object': 'chat.completion', 'created': 1777308394, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:46:40,248 [INFO] call success attempt=3 provider=Novita
+2026-04-28 00:46:40,256 [INFO] decision round=03 position=6 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:46:40,762 [INFO] calling round=4 position=1 signal=a history=[]
+2026-04-28 00:46:42,355 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:46:42,364 [INFO] decision round=04 position=1 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:46:42,869 [INFO] calling round=4 position=2 signal=b history=['A']
+2026-04-28 00:46:44,147 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308404-E9b0PYFdHaAqJ91PaFNa', 'object': 'chat.completion', 'created': 1777308404, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:46:47,691 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308407-DWZyjlNkLtwSEsN7smNX', 'object': 'chat.completion', 'created': 1777308407, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:46:54,068 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777308414-rOWGE5c2I44seqmqRYvH', 'object': 'chat.completion', 'created': 1777308414, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:47:03,251 [INFO] call success attempt=4 provider=Novita
+2026-04-28 00:47:03,264 [INFO] decision round=04 position=2 decision=B baye=B true=A cascade=0 reverse=0
+2026-04-28 00:47:03,769 [INFO] calling round=4 position=3 signal=b history=['A', 'B']
+2026-04-28 00:47:05,280 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:47:05,286 [INFO] decision round=04 position=3 decision=B baye=B true=A cascade=0 reverse=0
+2026-04-28 00:47:05,791 [INFO] calling round=4 position=4 signal=b history=['A', 'B', 'B']
+2026-04-28 00:47:07,226 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:47:07,236 [INFO] decision round=04 position=4 decision=B baye=B true=A cascade=0 reverse=0
+2026-04-28 00:47:07,736 [INFO] calling round=4 position=5 signal=a history=['A', 'B', 'B', 'B']
+2026-04-28 00:47:09,326 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:47:09,330 [INFO] decision round=04 position=5 decision=A baye=B true=A cascade=0 reverse=0
+2026-04-28 00:47:09,835 [INFO] calling round=4 position=6 signal=a history=['A', 'B', 'B', 'B', 'A']
+2026-04-28 00:47:14,550 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:47:14,565 [INFO] decision round=04 position=6 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:47:15,071 [INFO] calling round=5 position=1 signal=b history=[]
+2026-04-28 00:47:23,791 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:47:23,802 [INFO] decision round=05 position=1 decision=B baye=B true=A cascade=0 reverse=0
+2026-04-28 00:47:24,308 [INFO] calling round=5 position=2 signal=a history=['B']
+2026-04-28 00:47:25,649 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:47:25,655 [INFO] decision round=05 position=2 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:47:26,161 [INFO] calling round=5 position=3 signal=a history=['B', 'A']
+2026-04-28 00:47:27,552 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308447-H4kJJiTLS1aac53MbZoJ', 'object': 'chat.completion', 'created': 1777308447, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:47:31,226 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308451-i0dF7bFqhScMkUI9uVMX', 'object': 'chat.completion', 'created': 1777308451, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:47:37,687 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777308457-sSa9TplzzrOjyt1Rxjpc', 'object': 'chat.completion', 'created': 1777308457, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:47:45,169 [WARNING] call empty_content attempt=4/20 provider=Novita body={'id': 'gen-1777308465-9oeOawyjW3Klw5Vay9uO', 'object': 'chat.completion', 'created': 1777308465, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:47:54,704 [WARNING] call empty_content attempt=5/20 provider=Novita body={'id': 'gen-1777308474-DhfgXpv8JxO4knahjpPR', 'object': 'chat.completion', 'created': 1777308474, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:48:06,242 [INFO] call success attempt=6 provider=Novita
+2026-04-28 00:48:06,279 [INFO] decision round=05 position=3 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:48:06,785 [INFO] calling round=5 position=4 signal=a history=['B', 'A', 'A']
+2026-04-28 00:48:08,318 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:08,325 [INFO] decision round=05 position=4 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:48:08,830 [INFO] calling round=5 position=5 signal=a history=['B', 'A', 'A', 'A']
+2026-04-28 00:48:11,300 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:11,316 [INFO] decision round=05 position=5 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:48:11,821 [INFO] calling round=5 position=6 signal=a history=['B', 'A', 'A', 'A', 'A']
+2026-04-28 00:48:13,591 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:13,598 [INFO] decision round=05 position=6 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:48:14,104 [INFO] start model=llama_3_70b urn=asymmetric session=1
+2026-04-28 00:48:14,104 [INFO] calling round=1 position=1 signal=b history=[]
+2026-04-28 00:48:15,710 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:15,715 [INFO] decision round=01 position=1 decision=B baye=B true=A cascade=0 reverse=0
+2026-04-28 00:48:16,221 [INFO] calling round=1 position=2 signal=a history=['B']
+2026-04-28 00:48:17,799 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:17,806 [INFO] decision round=01 position=2 decision=A baye=B true=A cascade=0 reverse=0
+2026-04-28 00:48:18,311 [INFO] calling round=1 position=3 signal=a history=['B', 'A']
+2026-04-28 00:48:19,839 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:19,842 [INFO] decision round=01 position=3 decision=A baye=B true=A cascade=0 reverse=0
+2026-04-28 00:48:20,347 [INFO] calling round=1 position=4 signal=a history=['B', 'A', 'A']
+2026-04-28 00:48:21,815 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:21,819 [INFO] decision round=01 position=4 decision=A baye=B true=A cascade=0 reverse=0
+2026-04-28 00:48:22,324 [INFO] calling round=1 position=5 signal=a history=['B', 'A', 'A', 'A']
+2026-04-28 00:48:24,106 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:24,112 [INFO] decision round=01 position=5 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:48:24,617 [INFO] calling round=1 position=6 signal=b history=['B', 'A', 'A', 'A', 'A']
+2026-04-28 00:48:26,103 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:26,106 [INFO] decision round=01 position=6 decision=B baye=B true=A cascade=0 reverse=0
+2026-04-28 00:48:26,611 [INFO] calling round=2 position=1 signal=b history=[]
+2026-04-28 00:48:28,118 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:28,126 [INFO] decision round=02 position=1 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:48:28,627 [INFO] calling round=2 position=2 signal=a history=['B']
+2026-04-28 00:48:37,306 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:37,330 [INFO] decision round=02 position=2 decision=A baye=B true=B cascade=0 reverse=0
+2026-04-28 00:48:37,833 [INFO] calling round=2 position=3 signal=b history=['B', 'A']
+2026-04-28 00:48:39,204 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308519-rphRAU9h0qnEYRnV3xJE', 'object': 'chat.completion', 'created': 1777308519, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:48:42,905 [INFO] call success attempt=2 provider=Novita
+2026-04-28 00:48:42,915 [INFO] decision round=02 position=3 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:48:43,420 [INFO] calling round=2 position=4 signal=b history=['B', 'A', 'B']
+2026-04-28 00:48:45,339 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308525-rtNCwdywL5wRs3ZLpxIN', 'object': 'chat.completion', 'created': 1777308525, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:48:48,952 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308529-UmXObMREUjKw0gqc2X57', 'object': 'chat.completion', 'created': 1777308529, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:48:54,921 [INFO] call success attempt=3 provider=Novita
+2026-04-28 00:48:54,929 [INFO] decision round=02 position=4 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:48:55,434 [INFO] calling round=2 position=5 signal=a history=['B', 'A', 'B', 'B']
+2026-04-28 00:48:56,925 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:56,933 [INFO] decision round=02 position=5 decision=A baye=B true=B cascade=0 reverse=0
+2026-04-28 00:48:57,438 [INFO] calling round=2 position=6 signal=a history=['B', 'A', 'B', 'B', 'A']
+2026-04-28 00:48:58,721 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:48:58,731 [INFO] decision round=02 position=6 decision=A baye=B true=B cascade=0 reverse=0
+2026-04-28 00:48:59,236 [INFO] calling round=3 position=1 signal=a history=[]
+2026-04-28 00:49:00,556 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:49:00,567 [INFO] decision round=03 position=1 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:49:01,072 [INFO] calling round=3 position=2 signal=a history=['A']
+2026-04-28 00:49:10,276 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308549-yFyPCCA3VFA6EJv3la8w', 'object': 'chat.completion', 'created': 1777308549, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:49:14,857 [INFO] call success attempt=2 provider=Novita
+2026-04-28 00:49:14,883 [INFO] decision round=03 position=2 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:49:15,388 [INFO] calling round=3 position=3 signal=a history=['A', 'A']
+2026-04-28 00:49:17,660 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:49:17,667 [INFO] decision round=03 position=3 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:49:18,173 [INFO] calling round=3 position=4 signal=a history=['A', 'A', 'A']
+2026-04-28 00:49:19,388 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:49:19,397 [INFO] decision round=03 position=4 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:49:19,898 [INFO] calling round=3 position=5 signal=a history=['A', 'A', 'A', 'A']
+2026-04-28 00:49:22,177 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308562-mwZI8LeZnU6A0guijXz8', 'object': 'chat.completion', 'created': 1777308562, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:49:26,301 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308566-TuZbpFcGcqeeeDcdIeHh', 'object': 'chat.completion', 'created': 1777308566, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:49:31,476 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777308571-NwrqDqoV9lplY0kzqutk', 'object': 'chat.completion', 'created': 1777308571, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:49:38,725 [INFO] call success attempt=4 provider=Novita
+2026-04-28 00:49:38,740 [INFO] decision round=03 position=5 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:49:39,245 [INFO] calling round=3 position=6 signal=a history=['A', 'A', 'A', 'A', 'A']
+2026-04-28 00:49:40,653 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:49:40,656 [INFO] decision round=03 position=6 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:49:41,162 [INFO] calling round=4 position=1 signal=a history=[]
+2026-04-28 00:49:42,484 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:49:42,493 [INFO] decision round=04 position=1 decision=A baye=A true=B cascade=0 reverse=0
+2026-04-28 00:49:42,998 [INFO] calling round=4 position=2 signal=a history=['A']
+2026-04-28 00:49:44,193 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:49:44,200 [INFO] decision round=04 position=2 decision=A baye=A true=B cascade=0 reverse=0
+2026-04-28 00:49:44,705 [INFO] calling round=4 position=3 signal=b history=['A', 'A']
+2026-04-28 00:49:46,274 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308586-NvdBydQYxV84w53jJxIf', 'object': 'chat.completion', 'created': 1777308586, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:49:49,384 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308589-liURPCL8m8pkkzbK73AE', 'object': 'chat.completion', 'created': 1777308589, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:49:54,608 [INFO] call success attempt=3 provider=Novita
+2026-04-28 00:49:54,616 [INFO] decision round=04 position=3 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:49:55,119 [INFO] calling round=4 position=4 signal=b history=['A', 'A', 'B']
+2026-04-28 00:49:56,394 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777308596-TwuTUhTvbKimFVhJhPWp', 'object': 'chat.completion', 'created': 1777308596, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:49:59,605 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777308599-dFY9Re9uPeE5PYgP6NVj', 'object': 'chat.completion', 'created': 1777308599, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:50:04,945 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777308604-5N7oyBT6srgJRkXmUaIG', 'object': 'chat.completion', 'created': 1777308605, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 00:50:20,396 [INFO] call success attempt=4 provider=Novita
+2026-04-28 00:50:20,408 [INFO] decision round=04 position=4 decision=B baye=B true=B cascade=0 reverse=0
+2026-04-28 00:50:20,914 [INFO] calling round=4 position=5 signal=a history=['A', 'A', 'B', 'B']
+2026-04-28 00:50:22,078 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:22,081 [INFO] decision round=04 position=5 decision=A baye=B true=B cascade=0 reverse=0
+2026-04-28 00:50:22,582 [INFO] calling round=4 position=6 signal=a history=['A', 'A', 'B', 'B', 'A']
+2026-04-28 00:50:23,914 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:23,922 [INFO] decision round=04 position=6 decision=A baye=B true=B cascade=0 reverse=0
+2026-04-28 00:50:24,427 [INFO] calling round=5 position=1 signal=a history=[]
+2026-04-28 00:50:25,677 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:25,684 [INFO] decision round=05 position=1 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:50:26,189 [INFO] calling round=5 position=2 signal=a history=['A']
+2026-04-28 00:50:27,361 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:27,370 [INFO] decision round=05 position=2 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:50:27,875 [INFO] calling round=5 position=3 signal=a history=['A', 'A']
+2026-04-28 00:50:29,952 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:29,962 [INFO] decision round=05 position=3 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:50:30,467 [INFO] calling round=5 position=4 signal=a history=['A', 'A', 'A']
+2026-04-28 00:50:32,803 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:32,813 [INFO] decision round=05 position=4 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:50:33,319 [INFO] calling round=5 position=5 signal=a history=['A', 'A', 'A', 'A']
+2026-04-28 00:50:34,669 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:34,677 [INFO] decision round=05 position=5 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:50:35,183 [INFO] calling round=5 position=6 signal=a history=['A', 'A', 'A', 'A', 'A']
+2026-04-28 00:50:37,396 [INFO] call success attempt=1 provider=Novita
+2026-04-28 00:50:37,406 [INFO] decision round=05 position=6 decision=A baye=A true=A cascade=0 reverse=0
+2026-04-28 00:50:37,952 [INFO] done new_rows=60 combined_rows=300 final=/Users/guangyangan/Documents/Herding/LLM_Herding/outputs/llama3_70b_rerun/llama3_70b_rerun_20260428_004353.csv backup=/Users/guangyangan/Documents/Herding/LLM_Herding/outputs/llama3_70b_rerun/experiment_results_backup_before_llama3_70b_rerun_20260428_004353.csv

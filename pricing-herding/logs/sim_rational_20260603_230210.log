@@ -1,0 +1,16 @@
+Compositions: ['rational']
+Grid: 3 regimes × 3 values × 10 seeds = 90 paths/comp
+Todo: 45 paths (already done: 56), workers=6, T=30
+
+--- Rational baseline (45 paths, no API) ---
+  [5/45] rational   flexible V=0 s10 final=  0 fail=0 skip=0
+  [10/45] rational   flexible V=50 s10 final= 50 fail=0 skip=0
+  [15/45] rational   flexible V=100 s10 final=100 fail=0 skip=0
+  [20/45] rational   fixed    V=0 s10 final= 50 fail=0 skip=0
+  [25/45] rational   fixed    V=50 s10 final= 50 fail=0 skip=0
+  [30/45] rational   fixed    V=100 s10 final= 50 fail=0 skip=0
+  [35/45] rational   friction V=0 s10 final=  0 fail=0 skip=0
+  [40/45] rational   friction V=50 s10 final= 50 fail=0 skip=0
+  [45/45] rational   friction V=100 s10 final=100 fail=0 skip=0
+
+DONE. 45 written, 0 skipped -> results_sim_grid.jsonl

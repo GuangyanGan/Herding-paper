@@ -1,0 +1,116 @@
+Sessions to run: 36 (of 36 total). Workers=8
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   315s] (1/36) gpt_5_4_mini       asy gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   330s] (2/36) gpt_5_4_mini       asy gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   397s] (3/36) gpt_5_4_mini       sym gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   440s] (4/36) gpt_5_4_mini       sym loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   455s] (5/36) gpt_5_4_mini       asy gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   559s] (6/36) gpt_5_4_mini       asy loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   596s] (7/36) gpt_5_4_mini       sym gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   597s] (8/36) gpt_5_4_mini       sym gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   695s] (9/36) gpt_5_4_mini       sym loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   775s] (10/36) gpt_5_4_mini       asy loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   779s] (11/36) gpt_5_4_mini       asy loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1135s] (12/36) gpt_5_4_mini       sym loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1474s] (13/36) gpt_5_4            asy gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1493s] (14/36) gpt_5_4            asy gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1576s] (15/36) gpt_5_4            asy gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  5505s] (16/36) gpt_5_4            sym gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 21575s] (17/36) gpt_5_4            asy loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 22057s] (18/36) gpt_5_4            asy loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 22502s] (19/36) gpt_5_4            sym gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 22659s] (20/36) gpt_5_4            sym loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 22677s] (21/36) gpt_5_5            sym gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 22731s] (22/36) gpt_5_5            sym gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 22735s] (23/36) gpt_5_4            asy loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 22846s] (24/36) gpt_5_4            sym loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23064s] (25/36) gpt_5_5            sym gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23190s] (26/36) gpt_5_5            asy gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23195s] (27/36) gpt_5_5            asy gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23234s] (28/36) gpt_5_5            asy gain s3  rows=48
+[ 23430s] (29/36) gpt_5_5            sym loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23587s] (30/36) gpt_5_5            sym loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23641s] (31/36) gpt_5_5            asy loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23646s] (32/36) gpt_5_5            asy loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23648s] (33/36) gpt_5_5            sym loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23685s] (34/36) gpt_5_5            asy loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 23759s] (35/36) gpt_5_4            sym gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_gpt5.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[ 24087s] (36/36) gpt_5_4            sym loss s2  rows=48
+
+DONE  rows=1728  elapsed=24087s  -> data/experiment_results_gpt5.csv
+parse_failed: 63

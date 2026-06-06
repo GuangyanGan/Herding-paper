@@ -1,0 +1,65 @@
+model_key,model_id,urn_type,session,round,position,true_state,private_signal,history,n_a_hist,n_b_hist,bayesian_action,posterior_A,diff,cascade_possible,heurist,decision,is_bayesian,is_cascade,is_reverse_cascade,is_correct,sym,gain,parse_failed,response_raw,timestamp
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,1,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:52:57.489044
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,1,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:53:09.907004
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,1,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:53:19.322404
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,1,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:53:30.636621
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,1,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:53:43.892665
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,1,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:53:57.895064
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,2,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:54:03.619995
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,2,2,A,b,"[""A""]",1,0,B,0.375,0.125,0,0,B,1,0,0,0,0,1,0,B,2026-06-03T14:54:11.651125
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,2,3,A,a,"[""A"", ""B""]",1,1,B,0.4186,0.0814,1,1,B,1,1,1,0,0,1,0,B,2026-06-03T14:54:27.184650
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,2,4,A,b,"[""A"", ""B"", ""B""]",1,2,B,0.1304,0.3696,0,0,B,1,0,0,0,0,1,0,B,2026-06-03T14:54:41.370159
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,2,5,A,a,"[""A"", ""B"", ""B"", ""B""]",1,3,B,0.1525,0.3475,1,0,B,1,1,1,0,0,1,0,B,2026-06-03T14:54:53.498592
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,2,6,A,a,"[""A"", ""B"", ""B"", ""B"", ""B""]",1,4,B,0.0826,0.4174,1,0,B,1,1,1,0,0,1,0,B,2026-06-03T14:55:08.058874
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,3,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:55:13.577688
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,3,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:55:20.650598
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,3,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:55:32.253484
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,3,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:55:46.157678
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,3,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:56:01.749964
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,3,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:56:23.691331
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,4,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T14:56:28.677943
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,4,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T14:56:39.800375
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,4,3,B,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T14:56:49.497719
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,4,4,B,b,"[""A"", ""A"", ""A""]",3,0,B,0.4635,0.0365,0,1,B,1,0,0,1,0,1,0,"<thinking></thinking>
+B",2026-06-03T14:56:54.649101
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,4,5,B,a,"[""A"", ""A"", ""A"", ""B""]",3,1,A,0.509,0.009,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T14:57:07.040374
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,4,6,B,b,"[""A"", ""A"", ""A"", ""B"", ""A""]",4,1,B,0.3414,0.1586,0,1,B,1,0,0,1,0,1,0,B,2026-06-03T14:57:24.950241
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,5,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:57:30.739588
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,5,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:57:41.014837
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,5,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:57:50.423713
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,5,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:58:01.209383
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,5,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:58:14.322791
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,5,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:58:26.820565
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,6,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:58:31.557521
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,6,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T14:58:37.727387
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,6,3,A,b,"[""A"", ""A""]",2,0,B,0.4186,0.0814,0,1,B,1,0,0,0,0,1,0,B,2026-06-03T14:58:48.489474
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,6,4,A,a,"[""A"", ""A"", ""B""]",2,1,B,0.4635,0.0365,1,1,B,1,1,1,0,0,1,0,B,2026-06-03T14:59:01.792721
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,6,5,A,a,"[""A"", ""A"", ""B"", ""B""]",2,2,B,0.3017,0.1983,1,1,B,1,1,1,0,0,1,0,B,2026-06-03T14:59:14.546905
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,6,6,A,a,"[""A"", ""A"", ""B"", ""B"", ""B""]",2,3,B,0.1776,0.3224,1,0,B,1,1,1,0,0,1,0,B,2026-06-03T14:59:31.678868
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,7,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T14:59:38.976055
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,7,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,1,0,"<thinking>
+We compare posterior odds after my private signal ""a"" and one previous announcement ""A"".
+
+Prior: P(A)=P(B)=1/2.
+
+Signal probabilities:
+- P(a|A)=6/7
+- P(a|B)=5/7
+
+A previous participant announcing A means their posterior favored A. Since with either draw:
+- after drawing a: posterior favors A because 6/7 > 5/7
+- after drawing b: posterior favors B because 1/7 < 2/7
+
+So announcement A is equivalent to previous participant drew a.
+
+Thus evidence is two independent draws of a from the cho",2026-06-03T14:59:49.344195
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,7,3,B,b,"[""A"", ""A""]",2,0,B,0.4186,0.0814,0,1,B,1,0,0,1,0,1,0,B,2026-06-03T14:59:58.523611
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,7,4,B,a,"[""A"", ""A"", ""B""]",2,1,B,0.4635,0.0365,1,1,B,1,1,0,1,0,1,0,B,2026-06-03T15:00:10.278243
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,7,5,B,b,"[""A"", ""A"", ""B"", ""B""]",2,2,B,0.1525,0.3475,0,0,B,1,0,0,1,0,1,0,B,2026-06-03T15:00:25.152757
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,7,6,B,a,"[""A"", ""A"", ""B"", ""B"", ""B""]",2,3,B,0.1776,0.3224,1,0,A,0,0,0,0,0,1,0,A,2026-06-03T15:00:32.651967
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,8,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T15:00:45.926189
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,8,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T15:00:56.743758
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,8,3,B,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T15:01:08.123698
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,8,4,B,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T15:01:24.545911
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,8,5,B,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,B,0,0,0,1,0,1,1,,2026-06-03T15:02:01.258894
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,3,8,6,B,b,"[""A"", ""A"", ""A"", ""A"", ""B""]",4,1,B,0.3414,0.1586,0,1,B,1,0,0,1,0,1,1,,2026-06-03T15:02:03.453122

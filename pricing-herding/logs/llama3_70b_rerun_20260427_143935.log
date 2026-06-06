@@ -1,0 +1,5 @@
+2026-04-27 22:39:35 [INFO    ] Logging initialised → logs/llama3_70b_rerun_20260427_143935.log
+2026-04-27 22:39:36 [INFO    ] Running llama_3_70b - symmetric - session 1
+2026-04-27 22:39:36 [INFO    ] [llama_3_70b] urn=symmetric domain=gain session=1
+2026-04-27 22:39:38 [DEBUG   ] R01P1: sig=a hist=[] -> A [baye=A true=B]
+2026-04-27 22:39:40 [DEBUG   ] R01P2: sig=b hist=['A'] -> B [baye=B true=B]

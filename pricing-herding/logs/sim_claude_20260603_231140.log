@@ -1,0 +1,176 @@
+Compositions: ['haiku_45', 'sonnet_46', 'opus_48']
+Grid: 3 regimes × 3 values × 10 seeds = 90 paths/comp
+Todo: 260 paths (already done: 101), workers=3, T=30
+
+--- LLM paths (260 paths, 3 workers) ---
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without

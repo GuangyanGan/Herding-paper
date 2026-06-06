@@ -1,0 +1,15 @@
+data/*.csv
+!data/experiment_results_clean.csv
+!data/experiment_results_2models.csv
+figures/*.pdf
+figures/*.png
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+__pycache__/
+*.pyc
+.env
+# tables not ignored - include CSVs

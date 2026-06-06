@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Related Literature Map</title>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.65;
+       max-width: 44em; margin: 2em auto; padding: 0 1.5em; color: #111; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 0.5em; }
+h2 { font-size: 14pt; margin-top: 2em; border-bottom: 2px solid #333; padding-bottom: 0.2em; color: #1a1a1a; }
+h3 { font-size: 12pt; margin-top: 1.5em; color: #333; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 10.5pt; }
+th, td { border: 1px solid #aaa; padding: 6px 10px; text-align: left; }
+th { background: #f0f0f0; font-weight: bold; }
+p { text-align: justify; margin: 0.7em 0; }
+ul { margin: 0.5em 0; }
+li { margin: 0.3em 0; }
+strong { color: #1a1a1a; }
+code { background: #f5f5f5; padding: 0.15em 0.3em; font-size: 10pt; }
+pre { background: #f5f5f5; padding: 1em; overflow-x: auto; font-size: 9.5pt; line-height: 1.4; }
+hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+@media print {
+    body { font-size: 10.5pt; margin: 0; max-width: none; }
+    h2 { page-break-before: auto; }
+    pre { font-size: 8.5pt; }
+}
+</style></head><body>
+<h1>Related Literature Map</h1>
+<p><strong>Paper: "Observational Equivalence of Rational and Boundedly-Rational AI Traders"</strong></p>
+<hr />
+<h2>Tier 1: Direct Theoretical Foundations (Must Cite)</h2>
+<h3>Avery, C. and Zemsky, P. (1998)</h3>
+<p><strong>"Multidimensional Uncertainty and Herd Behavior in Financial Markets"</strong>
+<em>American Economic Review</em>, 88(4), 724–748.</p>
+<ul>
+<li><strong>Core contribution:</strong> Introduces the IS-event information structure (V ∈ {0, ½, 1}) with event uncertainty. Proves that in a Glosten-Milgrom market with flexible price, rational herding is generically prevented because the price absorbs public information. Herding can occur only in narrow parameter regions when event uncertainty creates non-monotone signals.</li>
+<li><strong>Our link:</strong> Our entire experimental framework is built on A-Z's IS-event structure. Our Proposition 1 (observational equivalence under flexible price) is a direct consequence of their price-absorption result. Our Proposition 3 (λ* threshold) generalizes their flexible/fixed dichotomy to a continuous parameter.</li>
+<li><strong>Key difference:</strong> A-Z assume rational traders; we test what happens when traders are boundedly rational LLMs of graded capability.</li>
+</ul>
+<h3>Bikhchandani, S., Hirshleifer, D., and Welch, I. (1992)</h3>
+<p><strong>"A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades"</strong>
+<em>Journal of Political Economy</em>, 100(5), 992–1026.</p>
+<ul>
+<li><strong>Core contribution:</strong> The foundational cascade model. Sequential agents observe predecessors' actions and a private signal. When public information overwhelms private signals, agents rationally ignore their own information — an informational cascade. The key assumption: no price mechanism (equivalent to our fixed-price regime).</li>
+<li><strong>Our link:</strong> Our fixed-price regime is exactly the BHW limit. The cascade we observe under fixed price (Opus herds at 100% for L ≥ 2) is the BHW cascade. Our contribution is showing that adding a flexible price (the A-Z extension) makes rational and boundedly-rational types indistinguishable.</li>
+<li><strong>Key quote for positioning:</strong> "BHW show that cascades form readily without a price; A-Z show that a price prevents them. We show that this prevention simultaneously creates an identification problem: the price hides trader type."</li>
+</ul>
+<h3>Glosten, L.R. and Milgrom, P.R. (1985)</h3>
+<p><strong>"Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders"</strong>
+<em>Journal of Financial Economics</em>, 14(1), 71–100.</p>
+<ul>
+<li><strong>Core contribution:</strong> The canonical sequential-trade model with a Bayesian market maker who sets bid-ask prices. Information is revealed through order flow. The market maker's price converges to the true value as trading proceeds.</li>
+<li><strong>Our link:</strong> Our market maker follows the G-M updating rule. The "flexible price" regime is exactly the G-M price (P = E[V|history]). The efficiency of price discovery (R² approaching 1 for rational traders) is a G-M prediction that we verify and contrast with LLM traders.</li>
+</ul>
+<h3>Banerjee, A.V. (1992)</h3>
+<p><strong>"A Simple Model of Herd Behavior"</strong>
+<em>Quarterly Journal of Economics</em>, 107(3), 797–817.</p>
+<ul>
+<li><strong>Core contribution:</strong> Parallel to BHW; shows that rational agents may disregard private information and follow predecessors. Emphasizes the fragility of cascades (they can be "wrong" cascades based on initial noise).</li>
+<li><strong>Our link:</strong> Supports the theoretical motivation for why herding is rational under certain conditions, and why the capability to herd is not a defect but a sign of correct Bayesian reasoning.</li>
+</ul>
+<hr />
+<h2>Tier 2: Experimental Predecessors (We "Improve Upon")</h2>
+<h3>Alevy, J.E., Haigh, M.S., and List, J.A. (2007)</h3>
+<p><strong>"Information Cascades: Evidence from a Field Experiment with Financial Market Professionals"</strong>
+<em>Journal of Finance</em>, 62(1), 151–180.</p>
+<ul>
+<li><strong>Core contribution:</strong> Replicates the Anderson-Holt urn cascade experiment with CBOT professional traders vs. students. Finds professionals are more Bayesian: they cascade less and update beliefs more accurately. First evidence that expertise/capability affects cascade behavior.</li>
+<li><strong>Our link:</strong> <strong>Closest experimental antecedent.</strong> We recover the analogous capability contrast (Opus ≈ professional, Haiku ≈ student) but with three critical advances:</li>
+<li>We embed trading in a market with an actual price (they use a price-free urn), so we can study the price mechanism's role.</li>
+<li>LLM capability is precisely graded and reproducible (human expertise is noisy and uncontrolled).</li>
+<li>We can directly elicit LLM beliefs (human beliefs are unobservable).</li>
+<li><strong>Positioning strategy:</strong> Frame as "We bring Alevy-Haigh-List into a market with a price, and show that the capability contrast they document <em>disappears</em> under flexible price — the very condition that makes it invisible is the condition most relevant for real markets."</li>
+</ul>
+<h3>Cipriani, M. and Guarino, A. (2005)</h3>
+<p><strong>"Herd Behavior in a Laboratory Financial Market"</strong>
+<em>American Economic Review</em>, 95(5), 1427–1443.</p>
+<ul>
+<li><strong>Core contribution:</strong> First laboratory experiment testing herding in a financial market with a market maker (not just an urn). Finds that subjects herd less than predicted by theory, partly because the market maker's price adjustment reduces the incentive to herd.</li>
+<li><strong>Our link:</strong> Their design is closer to ours than Anderson-Holt or Alevy-Haigh-List because it includes a price. Our finding that flexible price eliminates herding across all LLM types is consistent with their result that the price mechanism reduces herding. We extend this by showing the price doesn't just reduce herding — it makes heterogeneous types indistinguishable.</li>
+</ul>
+<h3>Cipriani, M. and Guarino, A. (2009)</h3>
+<p><strong>"Herd Behavior in Financial Markets: An Experiment with Financial Market Professionals"</strong>
+<em>Journal of the European Economic Association</em>, 7(1), 206–233.</p>
+<ul>
+<li><strong>Core contribution:</strong> Extension of their 2005 paper using financial professionals instead of students. Finds professionals are closer to Bayesian benchmarks, consistent with Alevy et al. (2007).</li>
+<li><strong>Our link:</strong> Reinforces the capability-gradient finding. Their professional/student distinction maps onto our Opus/Haiku distinction.</li>
+</ul>
+<h3>Anderson, L.R. and Holt, C.A. (1997)</h3>
+<p><strong>"Information Cascades in the Laboratory"</strong>
+<em>American Economic Review</em>, 87(5), 847–862.</p>
+<ul>
+<li><strong>Core contribution:</strong> The classic lab cascade experiment. Binary urn, binary signal, sequential decisions. Confirms BHW predictions: cascades form, subjects follow predecessors, and cascades are fragile.</li>
+<li><strong>Our link:</strong> Our fixed-price regime replicates their design structure (no price feedback). Our flexible-price regime is the extension they could not test in the urn paradigm.</li>
+</ul>
+<hr />
+<h2>Tier 3: AI + Finance (Our Contemporaries)</h2>
+<h3>"Artificial Intelligence, Algorithmic Herding and Systemic Fragility in Financial Markets"</h3>
+<p><em>Working paper</em></p>
+<ul>
+<li><strong>Core contribution:</strong> Theoretical/simulation analysis of how AI trading algorithms may herd and create systemic risk. Models algorithmic herding as a consequence of similar training data and similar optimization objectives.</li>
+<li><strong>Our link:</strong> <strong>Most direct competitor.</strong> They theorize about AI herding; we provide the first experimental evidence with actual LLMs. They focus on systemic risk from similar algorithms; we focus on the identification problem (market quality ≠ trader rationality). Complementary but we have empirical priority.</li>
+<li><strong>Differentiation:</strong> They assume AI traders are homogeneous; we show capability heterogeneity matters enormously. They lack the observational equivalence result.</li>
+</ul>
+<h3>"Financial Stability Implications of Generative AI"</h3>
+<p><em>Policy paper (likely BIS/Fed)</em></p>
+<ul>
+<li><strong>Core contribution:</strong> Policy analysis of how generative AI (LLMs, foundation models) may affect financial stability. Discusses concentration risk, herding from model monoculture, and opacity.</li>
+<li><strong>Our link:</strong> We provide the empirical backbone for their policy concerns. Our finding that "the same AI population flips from stabilizing to destabilizing through microstructure alone" is exactly the kind of result this paper calls for.</li>
+</ul>
+<h3>Cao, S., Jiang, W., Wang, J.L., and Yang, B. (2024)</h3>
+<p><strong>"From Man vs. Machine to Man + Machine: The Art and AI of Stock Analyses"</strong>
+<em>Journal of Financial Economics</em>, 160, 103916.</p>
+<ul>
+<li><strong>Core contribution:</strong> Studies AI (ML models) in equity research. Finds AI complements human analysts rather than substituting. Published in JFE, establishing that AI-in-finance papers can reach top journals.</li>
+<li><strong>Our link:</strong> Not directly competing (they study stock analysis, we study trading/herding), but establishes the JFE precedent for AI + finance empirics. Cite for "AI in finance is a topic top journals publish."</li>
+</ul>
+<h3>López-Lira, A. and Tang, Y. (2023)</h3>
+<p><strong>"Can ChatGPT Forecast Stock Price Movements? Return Predictability and Large Language Models"</strong>
+<em>Working paper</em></p>
+<ul>
+<li><strong>Core contribution:</strong> Tests whether ChatGPT can predict stock returns from news headlines. Finds positive predictability, suggesting LLMs encode financial reasoning.</li>
+<li><strong>Our link:</strong> Methodologically related (using LLMs as financial decision-makers). But they study prediction accuracy; we study strategic interaction in a market. Cite for "LLMs have been shown to encode financial reasoning."</li>
+</ul>
+<hr />
+<h2>Tier 4: Bounded Rationality Theory</h2>
+<h3>Eyster, E. and Rabin, M. (2005)</h3>
+<p><strong>"Cursed Equilibrium"</strong>
+<em>Econometrica</em>, 73(5), 1623–1672.</p>
+<ul>
+<li><strong>Core contribution:</strong> Formalizes a specific form of bounded rationality: cursed agents fail to account for the informational content of others' actions. In a cursed equilibrium, agents best-respond to the <em>actual distribution of others' actions</em> but incorrectly believe those actions are uninformative about others' private information.</li>
+<li><strong>Our link:</strong> Haiku's behavior (ignoring public history, responding only to private signal) is consistent with full cursedness (χ = 1). Opus's behavior (correctly tracking the rational cascade) is consistent with χ ≈ 0. Our capability gradient traces out the cursedness spectrum. A formal connection to cursed equilibrium would strengthen the theory section for Econometrica/AER.</li>
+</ul>
+<h3>Esponda, I. and Vespa, E. (2018)</h3>
+<p><strong>"Endogenous Sample Selection: A Laboratory Study"</strong>
+<em>Quantitative Economics</em>, 9(1), 183–216.</p>
+<ul>
+<li><strong>Core contribution:</strong> Shows that human subjects fail to account for selection bias in their information — a form of bounded rationality related to cursed equilibrium.</li>
+<li><strong>Our link:</strong> Relevant as evidence that bounded rationality in strategic settings is pervasive. Our LLM subjects exhibit analogous failures (inability to condition on public information).</li>
+</ul>
+<h3>"Behavioral Economics of AI"</h3>
+<p><em>Working paper (in references folder)</em></p>
+<ul>
+<li><strong>Core contribution:</strong> Studies behavioral biases in LLM decision-making — framing effects, anchoring, loss aversion, etc.</li>
+<li><strong>Our link:</strong> Supports our premise that LLMs are boundedly rational, not fully rational. Our paper takes this further by embedding LLM biases in a market equilibrium setting and showing the market-level consequences.</li>
+</ul>
+<h3>"What Does ChatGPT Make of Historical Stock Returns?"</h3>
+<p><em>Working paper (in references folder)</em></p>
+<ul>
+<li><strong>Core contribution:</strong> Studies LLM extrapolation bias and miscalibration in stock return forecasting.</li>
+<li><strong>Our link:</strong> Their finding of LLM miscalibration is consistent with our finding that LLMs produce 6-9× the mispricing of rational benchmarks even under flexible price.</li>
+</ul>
+<h3>"AI as Decision-Maker: Risk Preferences"</h3>
+<p><em>Working paper (in references folder)</em></p>
+<ul>
+<li><strong>Core contribution:</strong> Studies risk preferences of LLMs — whether they exhibit expected utility violations, loss aversion, etc.</li>
+<li><strong>Our link:</strong> Supports the broader research program of characterizing LLM decision-making biases. Our paper is specifically about herding/cascade behavior rather than risk preferences.</li>
+</ul>
+<hr />
+<h2>Tier 5: Broader Market Microstructure (Supporting)</h2>
+<h3>Park, A. and Sabourian, H. (2011)</h3>
+<p><strong>"Herding and Contrarian Behavior in Financial Markets"</strong>
+<em>Econometrica</em>, 79(4), 973–1026.</p>
+<ul>
+<li><strong>Core contribution:</strong> Provides a general theory of herding and contrarian behavior in financial markets. Shows that herding depends on the information structure and the precision of public vs. private signals.</li>
+<li><strong>Our link:</strong> Our zero contrarian rate across all conditions is consistent with their theoretical predictions for the A-Z information structure.</li>
+</ul>
+<hr />
+<h2>Literature Positioning Map</h2>
+<pre><code>                    THEORY                          EXPERIMENTS
+                      │                                  │
+    BHW (1992) ───────┤                   Anderson-Holt (1997)
+    Banerjee (1992) ──┤                          │
+                      │                   Alevy-Haigh-List (2007/JF)
+    A-Z (1998) ───────┤                   Cipriani-Guarino (2005/AER)
+    G-M (1985) ───────┤                   Cipriani-Guarino (2009/JEEA)
+                      │                          │
+    Eyster-Rabin ─────┤              ┌───────────┘
+    (2005/Ecma)       │              │
+                      │              ▼
+                      └──────► OUR PAPER ◄──────┐
+                               │    │            │
+                               │    │     AI + Finance
+                               │    │     Cao et al (2024/JFE)
+                               │    │     López-Lira (2023)
+                               │    │     Algorithmic Herding WP
+                               │    │     Financial Stability WP
+                               │    │
+                               ▼    ▼
+                          Contribution:
+                     (1) LLMs as graded subjects
+                     (2) Observational equivalence
+                     (3) λ* threshold theorem
+                     (4) Herding-mispricing paradox
+</code></pre>
+<hr />
+<h2>Citation Priority for Space-Constrained Submission</h2>
+<p><strong>Must cite (10):</strong> A-Z 1998, BHW 1992, G-M 1985, Banerjee 1992, Alevy-Haigh-List 2007, Cipriani-Guarino 2005, Anderson-Holt 1997, Eyster-Rabin 2005, Cao et al 2024, Algorithmic Herding WP</p>
+<p><strong>Should cite (5):</strong> Cipriani-Guarino 2009, López-Lira 2023, Financial Stability WP, Park-Sabourian 2011, Behavioral Economics of AI WP</p>
+<p><strong>Nice to cite (3):</strong> Esponda-Vespa 2018, ChatGPT Stock Returns WP, AI Risk Preferences WP</p></body></html>

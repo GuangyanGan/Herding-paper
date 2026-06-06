@@ -1,0 +1,15 @@
+seed11 RATIONAL: {'vol': 24.5, 'final': 99.8, 'mispricing': 0.2, 'reversals': 12, 'peak': 99.9, 'trough': 21.4}
+seed17 RATIONAL: {'vol': 24.3, 'final': 100.0, 'mispricing': 0.0, 'reversals': 11, 'peak': 100.0, 'trough': 16.9}
+seed5 RATIONAL: {'vol': 21.3, 'final': 100.0, 'mispricing': 0.0, 'reversals': 12, 'peak': 100.0, 'trough': 43.0}
+seed1 RATIONAL: {'vol': 18.0, 'final': 99.8, 'mispricing': 0.2, 'reversals': 15, 'peak': 100.0, 'trough': 34.9}
+seed7 RATIONAL: {'vol': 10.8, 'final': 100.0, 'mispricing': 0.0, 'reversals': 4, 'peak': 100.0, 'trough': 50.0}
+seed11 HAIKU: {'vol': 23.6, 'final': 66.0, 'mispricing': 34.0, 'reversals': 14, 'peak': 94.6, 'trough': 12.1}
+seed17 HAIKU: {'vol': 20.2, 'final': 87.5, 'mispricing': 12.5, 'reversals': 13, 'peak': 91.0, 'trough': 16.9}
+seed5 HAIKU: {'vol': 22.1, 'final': 85.2, 'mispricing': 14.8, 'reversals': 14, 'peak': 91.1, 'trough': 12.2}
+seed1 HAIKU: {'vol': 18.4, 'final': 85.3, 'mispricing': 14.7, 'reversals': 17, 'peak': 91.5, 'trough': 30.0}
+seed7 HAIKU: {'vol': 13.4, 'final': 71.3, 'mispricing': 28.7, 'reversals': 18, 'peak': 88.1, 'trough': 34.4}
+
+=== SUMMARY (mean across seeds) ===
+  rational  vol=19.8 mispricing=0.1 reversals=10.8
+  haiku     vol=19.5 mispricing=20.9 reversals=15.2
+Saved results_vol.json

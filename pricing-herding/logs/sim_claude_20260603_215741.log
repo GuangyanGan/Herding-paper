@@ -1,0 +1,7 @@
+Compositions: ['haiku_45', 'sonnet_46', 'opus_48']
+Grid: 3 regimes × 3 values × 30 seeds = 270 paths/comp
+Todo: 810 paths (already done: 46), workers=6, T=30
+
+--- LLM paths (810 paths, 6 workers) ---
+  [5/810] haiku_45   flexible V=0 s 3 final= 23 fail=0 skip=0
+  [10/810] haiku_45   flexible V=0 s10 final= 50 fail=0 skip=0

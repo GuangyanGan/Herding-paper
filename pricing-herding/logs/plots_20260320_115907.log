@@ -1,0 +1,3 @@
+2026-03-20 19:59:07 [INFO    ] Logging initialised → logs/plots_20260320_115907.log
+2026-03-20 19:59:07 [INFO    ] Loaded 180 decisions from data/experiment_results.csv
+2026-03-20 19:59:07 [INFO    ] >>> Phase 3: Generating Figures

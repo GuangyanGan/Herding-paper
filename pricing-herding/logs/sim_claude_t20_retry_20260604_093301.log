@@ -1,0 +1,67 @@
+/Users/bytedance/Documents/Herding/pricing-herding/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Compositions: ['haiku_45', 'sonnet_46', 'opus_48']
+Grid: 3 regimes × 3 values × 5 seeds = 45 paths/comp
+Todo: 110 paths (already done: 70), workers=1, T=20
+
+--- LLM paths (110 paths, 1 workers) ---
+  [5/110] haiku_45   fixed    V=100 s 5 final= 50 fail=0 skip=0
+  [10/110] haiku_45   friction V=0 s 5 final= 45 fail=0 skip=0
+  [15/110] haiku_45   friction V=50 s 5 final= 50 fail=0 skip=0
+  [20/110] haiku_45   friction V=100 s 5 final= 79 fail=1 skip=0
+  [25/110] sonnet_46  flexible V=0 s 5 final= 50 fail=0 skip=0
+      ERR(attempt 1) ChunkedEncodingError: Response ended prematurely
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+  [30/110] sonnet_46  flexible V=50 s 5 final= 50 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 21) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [35/110] sonnet_46  flexible V=100 s 5 final= 50 fail=0 skip=0
+  [40/110] sonnet_46  fixed    V=0 s 5 final= 50 fail=0 skip=0
+  [45/110] sonnet_46  fixed    V=50 s 5 final= 50 fail=0 skip=0
+  [50/110] sonnet_46  fixed    V=100 s 5 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+  [55/110] sonnet_46  friction V=0 s 5 final= 38 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+  [60/110] sonnet_46  friction V=50 s 5 final= 50 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+  [65/110] sonnet_46  friction V=100 s 5 final= 65 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+  [70/110] opus_48    flexible V=0 s 5 final=  1 fail=0 skip=0
+  [75/110] opus_48    flexible V=50 s 5 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [80/110] opus_48    flexible V=100 s 5 final= 50 fail=0 skip=0
+  [85/110] opus_48    fixed    V=0 s 5 final= 50 fail=0 skip=0
+  [90/110] opus_48    fixed    V=50 s 5 final= 50 fail=0 skip=0
+  [95/110] opus_48    fixed    V=100 s 5 final= 50 fail=0 skip=0
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [100/110] opus_48    friction V=0 s 5 final= 16 fail=0 skip=0
+  [105/110] opus_48    friction V=50 s 5 final= 50 fail=0 skip=0
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [110/110] opus_48    friction V=100 s 5 final= 85 fail=0 skip=0
+
+DONE. 110 written, 0 skipped -> results_sim_grid_t20.jsonl

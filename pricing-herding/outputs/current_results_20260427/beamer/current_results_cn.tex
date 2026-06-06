@@ -1,0 +1,176 @@
+\documentclass[10pt,aspectratio=169,fontset=none]{ctexbeamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{Heiti SC}
+\setCJKmonofont{Songti SC}
+\setmonofont{Menlo}
+
+\definecolor{navy}{HTML}{1B263B}
+\definecolor{accent}{HTML}{D96C45}
+\definecolor{teal}{HTML}{1F8A8A}
+\definecolor{muted}{HTML}{6A7280}
+\definecolor{soft}{HTML}{F5F1E8}
+
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=navy,bg=soft}
+
+\newcommand{\hi}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\ok}[1]{\textcolor{teal}{\textbf{#1}}}
+
+\title{LLM Herding：更新结果}
+\subtitle{主结果 + LLaMA-70B 重跑 + 机制验证}
+\author{Guangyan Gan}
+\date{2026-04-28}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{0.6em}
+  {\LARGE\bfseries\color{navy} LLM Herding：更新结果}\par
+  \vspace{0.4em}
+  {\large\color{muted} 主结果、LLaMA-70B 重跑、以及定向机制验证}\par
+  \vspace{1.0em}
+  \begin{itemize}
+    \item 主比较样本：\hi{5 个模型，300 个决策}。
+    \item LLaMA-70B 已于 \hi{2026-04-28 重跑完成}，主结果文件已更新。
+    \item 额外做了 \hi{17 个固定状态 $\times$ 3 次重复 = 51 次} 定向 probe，用来验证“为什么 LLaMA-70B 不发生 cascade”。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{主结果：5 模型比较}
+\scriptsize
+\centering
+\begin{tabular}{lccccc}
+\toprule
+模型 & Bayesian & Accuracy & Cascade opp. & Realized & Reverse \\
+\midrule
+Claude-3.5-Sonnet & 83.3 & 65.0 & 31.7 & 68.4 & 10.0 \\
+LLaMA-3-70B & 83.3 & 71.7 & 16.7 & 0.0 & 0.0 \\
+GPT-4-Turbo & 70.0 & 58.3 & 26.7 & 68.8 & 11.7 \\
+GPT-4o & 66.7 & 60.0 & 35.0 & 42.9 & 8.3 \\
+Gemma-2-9B & 55.0 & 53.3 & 30.0 & 27.8 & 8.3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\begin{block}{核心读法}
+\hi{Claude 与 LLaMA-70B 的 Bayesian rate 同为最高}，但 herd 行为完全不同；\hi{LLaMA-70B 的 accuracy 最高}，而且 \ok{realized cascade = 0\%}。
+\end{block}
+\end{frame}
+
+\begin{frame}{总体难度：asymmetric urn 明显更难}
+\small
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Urn 类型 & Bayesian & Accuracy & Cascade opp. & Realized & Reverse \\
+\midrule
+Symmetric & 79.3 & 68.0 & 17.3 & 53.8 & 3.3 \\
+Asymmetric & 64.0 & 55.3 & 38.7 & 41.4 & 12.0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.9em}
+\begin{block}{LLaMA-70B 分 treatment 看}
+\begin{itemize}
+  \item Symmetric：Bayesian \hi{93.3\%}，Accuracy \hi{73.3\%}，仅有 \hi{2} 次 cascade opportunity，\ok{realized cascade = 0}。
+  \item Asymmetric：Bayesian \hi{73.3\%}，Accuracy \hi{70.0\%}，有 \hi{8} 次 cascade opportunity，\ok{realized cascade 仍为 0}。
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{LLaMA-70B 重跑后，结论没有变}
+\small
+\begin{block}{重跑确认值}
+\begin{itemize}
+  \item Bayesian：\hi{83.3\%}
+  \item Accuracy：\hi{71.7\%}
+  \item Cascade opportunity：\hi{16.7\%}
+  \item Realized cascade：\ok{0.0\%}
+  \item Reverse cascade：\ok{0.0\%}
+\end{itemize}
+\end{block}
+
+\begin{block}{和 Claude 的对比仍然最有信息量}
+\begin{itemize}
+  \item 两者 Bayesian 一样高：\hi{83.3\% vs 83.3\%}。
+  \item 但 Claude 的 realized cascade 是 \hi{68.4\%}，LLaMA-70B 是 \ok{0\%}。
+  \item 所以最干净的结果不是“谁更会算”，而是：\hi{LLaMA-70B 高准确、高 Bayesian，但几乎不 herd}。
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{机制验证：定向重跑怎么做}
+\small
+\begin{block}{设计}
+\begin{itemize}
+  \item 固定 prompt 结构，只操纵 \hi{history} 与 \hi{private signal}。
+  \item 共 \hi{17 个 case}，每个 case 跑 \hi{3 次}，总计 \hi{51 次调用}。
+  \item 解析失败 \ok{0 次}，所以结果不是 parser artifact。
+\end{itemize}
+\end{block}
+
+\centering
+\begin{tabular}{p{3.0cm}p{6.8cm}}
+\toprule
+检验类型 & 目的 \\
+\midrule
+固定 history，翻转 signal & 看输出是否跟着 private signal 翻转 \\
+固定 signal，强化 history & 看更强 social information 能否改变选择 \\
+\texttt{b vs A} 定向状态 & 专门补齐“signal=b 但 Bayesian=A”的 cascade 状态 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{机制验证：结果非常干净}
+\small
+\centering
+\begin{tabular}{p{4.0cm}p{5.9cm}}
+\toprule
+检验 & 结果 \\
+\midrule
+同一 history，翻转 signal & \hi{12/12} 次输出跟着 signal 翻转 \\
+同一 signal，强化 history & \hi{30/30} 次输出不变，始终跟 signal 走 \\
+\texttt{b vs A} cascade 状态 & \hi{15/15} 次仍选 \texttt{B}，即使 Bayesian 要求选 \texttt{A} \\
+全部 51 次定向 probe & \hi{follow signal = 51/51}；follow Bayesian 仅 \hi{24/51 = 47.1\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.9em}
+\begin{block}{机制结论}
+LLaMA-70B 不发生 cascade，\hi{不是因为没遇到机会}，而是因为它在这个任务里几乎机械地执行 \texttt{a -> A, b -> B}；公共历史再强，也几乎压不过 private signal。
+\end{block}
+\end{frame}
+
+\begin{frame}{最终 takeaway}
+\small
+\begin{block}{1. LLM 会 herd，但差异极大}
+Claude、GPT-4-Turbo 的 realized cascade 都接近 \hi{69\%}；LLaMA-70B 则是 \ok{0\%}。
+\end{block}
+
+\begin{block}{2. Claude 悖论仍然成立}
+Claude 既最理性（Bayesian \hi{83.3\%}），又最容易顺着历史形成 herd（\hi{68.4\%}）。
+\end{block}
+
+\begin{block}{3. Asymmetric urn 是稳健的难例}
+从 symmetric 到 asymmetric：Bayesian 从 \hi{79.3\%} 降到 \hi{64.0\%}，Accuracy 从 \hi{68.0\%} 降到 \hi{55.3\%}，cascade opportunity 从 \hi{17.3\%} 升到 \hi{38.7\%}。
+\end{block}
+
+\begin{block}{4. LLaMA-70B 的异常点已被机制验证支持}
+它的“零 cascade”来自 \hi{private-signal dominance}，而不是 sample luck。
+\end{block}
+\end{frame}
+
+\end{document}

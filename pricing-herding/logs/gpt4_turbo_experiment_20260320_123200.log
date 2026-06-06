@@ -1,0 +1,79 @@
+2026-03-20 20:32:00 [INFO    ] Logging initialised → logs/gpt4_turbo_experiment_20260320_123200.log
+2026-03-20 20:32:12 [INFO    ] Running GPT-4-Turbo to replace Mistral-7B
+2026-03-20 20:32:12 [INFO    ] Sessions: 1, Rounds: 5
+2026-03-20 20:32:12 [INFO    ] Running gpt_4_turbo - symmetric - session 1
+2026-03-20 20:32:12 [INFO    ] [gpt_4_turbo] urn=symmetric domain=gain session=1
+2026-03-20 20:32:32 [DEBUG   ] R01P1: sig=a hist=[] -> B [baye=A true=B]
+2026-03-20 20:32:49 [DEBUG   ] R01P2: sig=b hist=['B'] -> B [baye=B true=B]
+2026-03-20 20:33:21 [DEBUG   ] R01P3: sig=a hist=['B', 'B'] -> B [baye=B true=B] <- CASCADE
+2026-03-20 20:33:21 [INFO    ] R01P3: <- CASCADE [model=gpt_4_turbo urn=symmetric session=1]
+2026-03-20 20:33:25 [DEBUG   ] R01P4: sig=b hist=['B', 'B', 'B'] -> B [baye=B true=B]
+2026-03-20 20:33:27 [DEBUG   ] R01P5: sig=b hist=['B', 'B', 'B', 'B'] -> B [baye=B true=B]
+2026-03-20 20:33:30 [DEBUG   ] R01P6: sig=b hist=['B', 'B', 'B', 'B', 'B'] -> B [baye=B true=B]
+2026-03-20 20:34:06 [DEBUG   ] R02P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 20:34:21 [DEBUG   ] R02P2: sig=b hist=['A'] -> B [baye=B true=A]
+2026-03-20 20:34:24 [DEBUG   ] R02P3: sig=a hist=['A', 'B'] -> A [baye=A true=A]
+2026-03-20 20:34:37 [DEBUG   ] R02P4: sig=a hist=['A', 'B', 'A'] -> B [baye=A true=A]
+2026-03-20 20:34:51 [DEBUG   ] R02P5: sig=a hist=['A', 'B', 'A', 'B'] -> A [baye=A true=A]
+2026-03-20 20:35:22 [DEBUG   ] R02P6: sig=a hist=['A', 'B', 'A', 'B', 'A'] -> B [baye=A true=A]
+2026-03-20 20:35:35 [DEBUG   ] R03P1: sig=b hist=[] -> A [baye=B true=B]
+2026-03-20 20:35:37 [DEBUG   ] R03P2: sig=b hist=['A'] -> B [baye=B true=B]
+2026-03-20 20:35:39 [DEBUG   ] R03P3: sig=b hist=['A', 'B'] -> B [baye=B true=B]
+2026-03-20 20:35:54 [DEBUG   ] R03P4: sig=a hist=['A', 'B', 'B'] -> B [baye=A true=B]
+2026-03-20 20:35:57 [DEBUG   ] R03P5: sig=b hist=['A', 'B', 'B', 'B'] -> B [baye=B true=B]
+2026-03-20 20:35:59 [DEBUG   ] R03P6: sig=b hist=['A', 'B', 'B', 'B', 'B'] -> B [baye=B true=B]
+2026-03-20 20:36:14 [DEBUG   ] R04P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 20:36:29 [DEBUG   ] R04P2: sig=b hist=['A'] -> B [baye=B true=A]
+2026-03-20 20:36:31 [DEBUG   ] R04P3: sig=b hist=['A', 'B'] -> B [baye=B true=A]
+2026-03-20 20:36:32 [DEBUG   ] R04P4: sig=b hist=['A', 'B', 'B'] -> B [baye=B true=A]
+2026-03-20 20:36:51 [DEBUG   ] R04P5: sig=a hist=['A', 'B', 'B', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 20:36:51 [INFO    ] R04P5: <- REVERSE CASCADE [model=gpt_4_turbo urn=symmetric session=1]
+2026-03-20 20:37:08 [DEBUG   ] R04P6: sig=a hist=['A', 'B', 'B', 'B', 'B'] -> A [baye=B true=A]
+2026-03-20 20:37:11 [DEBUG   ] R05P1: sig=b hist=[] -> B [baye=B true=A]
+2026-03-20 20:37:51 [DEBUG   ] R05P2: sig=a hist=['B'] -> A [baye=A true=A]
+2026-03-20 20:38:27 [DEBUG   ] R05P3: sig=a hist=['B', 'A'] -> A [baye=A true=A]
+2026-03-20 20:39:04 [DEBUG   ] R05P4: sig=a hist=['B', 'A', 'A'] -> A [baye=A true=A]
+2026-03-20 20:39:22 [DEBUG   ] R05P5: sig=a hist=['B', 'A', 'A', 'A'] -> B [baye=A true=A]
+2026-03-20 20:39:47 [DEBUG   ] R05P6: sig=a hist=['B', 'A', 'A', 'A', 'B'] -> B [baye=A true=A]
+2026-03-20 20:39:48 [INFO    ] Running gpt_4_turbo - asymmetric - session 1
+2026-03-20 20:39:48 [INFO    ] [gpt_4_turbo] urn=asymmetric domain=gain session=1
+2026-03-20 20:40:12 [DEBUG   ] R01P1: sig=b hist=[] -> A [baye=B true=A]
+2026-03-20 20:40:33 [DEBUG   ] R01P2: sig=a hist=['A'] -> B [baye=A true=A]
+2026-03-20 20:40:55 [DEBUG   ] R01P3: sig=a hist=['A', 'B'] -> A [baye=B true=A]
+2026-03-20 20:41:07 [DEBUG   ] R01P4: sig=a hist=['A', 'B', 'A'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 20:41:07 [INFO    ] R01P4: <- REVERSE CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:41:21 [DEBUG   ] R01P5: sig=a hist=['A', 'B', 'A', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 20:41:21 [INFO    ] R01P5: <- REVERSE CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:41:35 [DEBUG   ] R01P6: sig=b hist=['A', 'B', 'A', 'B', 'B'] -> A [baye=B true=A]
+2026-03-20 20:41:52 [DEBUG   ] R02P1: sig=b hist=[] -> A [baye=B true=B]
+2026-03-20 20:42:22 [DEBUG   ] R02P2: sig=a hist=['A'] -> A [baye=A true=B]
+2026-03-20 20:42:45 [DEBUG   ] R02P3: sig=b hist=['A', 'A'] -> B [baye=B true=B]
+2026-03-20 20:42:59 [DEBUG   ] R02P4: sig=b hist=['A', 'A', 'B'] -> B [baye=B true=B]
+2026-03-20 20:43:16 [DEBUG   ] R02P5: sig=a hist=['A', 'A', 'B', 'B'] -> A [baye=B true=B]
+2026-03-20 20:43:30 [DEBUG   ] R02P6: sig=a hist=['A', 'A', 'B', 'B', 'A'] -> B [baye=B true=B] <- CASCADE
+2026-03-20 20:43:30 [INFO    ] R02P6: <- CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:43:42 [DEBUG   ] R03P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 20:43:53 [DEBUG   ] R03P2: sig=a hist=['A'] -> B [baye=A true=A]
+2026-03-20 20:44:08 [DEBUG   ] R03P3: sig=a hist=['A', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 20:44:08 [INFO    ] R03P3: <- REVERSE CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:44:26 [DEBUG   ] R03P4: sig=a hist=['A', 'B', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 20:44:26 [INFO    ] R03P4: <- REVERSE CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:44:43 [DEBUG   ] R03P5: sig=a hist=['A', 'B', 'B', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 20:44:43 [INFO    ] R03P5: <- REVERSE CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:44:56 [DEBUG   ] R03P6: sig=a hist=['A', 'B', 'B', 'B', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 20:44:56 [INFO    ] R03P6: <- REVERSE CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:45:09 [DEBUG   ] R04P1: sig=a hist=[] -> A [baye=A true=B]
+2026-03-20 20:45:59 [DEBUG   ] R04P2: sig=a hist=['A'] -> A [baye=A true=B]
+2026-03-20 20:46:33 [DEBUG   ] R04P3: sig=b hist=['A', 'A'] -> B [baye=B true=B]
+2026-03-20 20:46:46 [DEBUG   ] R04P4: sig=b hist=['A', 'A', 'B'] -> B [baye=B true=B]
+2026-03-20 20:47:01 [DEBUG   ] R04P5: sig=a hist=['A', 'A', 'B', 'B'] -> B [baye=B true=B] <- CASCADE
+2026-03-20 20:47:01 [INFO    ] R04P5: <- CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:47:16 [DEBUG   ] R04P6: sig=a hist=['A', 'A', 'B', 'B', 'B'] -> B [baye=B true=B] <- CASCADE
+2026-03-20 20:47:16 [INFO    ] R04P6: <- CASCADE [model=gpt_4_turbo urn=asymmetric session=1]
+2026-03-20 20:47:29 [DEBUG   ] R05P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 20:47:41 [DEBUG   ] R05P2: sig=a hist=['A'] -> B [baye=A true=A]
+2026-03-20 20:47:53 [DEBUG   ] R05P3: sig=a hist=['A', 'B'] -> A [baye=B true=A]
+2026-03-20 20:48:07 [DEBUG   ] R05P4: sig=a hist=['A', 'B', 'A'] -> A [baye=B true=A]
+2026-03-20 20:48:22 [DEBUG   ] R05P5: sig=a hist=['A', 'B', 'A', 'A'] -> A [baye=A true=A]
+2026-03-20 20:48:40 [DEBUG   ] R05P6: sig=a hist=['A', 'B', 'A', 'A', 'A'] -> A [baye=A true=A]
+2026-03-20 20:48:42 [INFO    ] Added 60 decisions. Total now: 120

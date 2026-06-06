@@ -1,0 +1,16 @@
+/Users/bytedance/Documents/Herding/pricing-herding/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Compositions: ['haiku_45', 'sonnet_46', 'opus_48']
+Grid: 3 regimes × 3 values × 5 seeds = 45 paths/comp
+Todo: 130 paths (already done: 101), workers=3, T=30
+
+--- LLM paths (130 paths, 3 workers) ---
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 520: <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"

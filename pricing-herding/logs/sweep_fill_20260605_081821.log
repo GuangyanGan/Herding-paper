@@ -1,0 +1,45 @@
+/Users/bytedance/Documents/Herding/pricing-herding/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Cells to fill: 21, total calls: 403
+  [10/403] gpt_55       fixed    L=1 #20
+  [20/403] gpt_55       fixed    L=1 #30
+  [30/403] haiku_45     flexible L=2 #18
+  [40/403] haiku_45     flexible L=2 #28
+  [50/403] sonnet_46    flexible L=2 #16
+  [60/403] sonnet_46    flexible L=2 #26
+  [70/403] opus_48      flexible L=2 #14
+  [80/403] opus_48      flexible L=2 #24
+  [90/403] gpt_54_mini  flexible L=2 #12
+  [100/403] gpt_54_mini  flexible L=2 #22
+  [110/403] gpt_54       flexible L=2 #10
+  [120/403] gpt_54       flexible L=2 #20
+  [130/403] gpt_54       flexible L=2 #30
+  [140/403] gpt_55       flexible L=2 #18
+  [150/403] gpt_55       flexible L=2 #28
+  [160/403] haiku_45     fixed    L=2 #16
+  [170/403] haiku_45     fixed    L=2 #26
+  [180/403] opus_48      flexible L=6 #9
+  [190/403] opus_48      flexible L=6 #19
+  [200/403] opus_48      flexible L=6 #29
+  [210/403] gpt_54_mini  flexible L=6 #17
+  [220/403] gpt_54_mini  flexible L=6 #27
+  [230/403] gpt_54       flexible L=6 #15
+  [240/403] gpt_54       flexible L=6 #25
+  [250/403] gpt_55       flexible L=6 #13
+  [260/403] gpt_55       flexible L=6 #23
+  [270/403] haiku_45     fixed    L=6 #11
+  [280/403] haiku_45     fixed    L=6 #21
+  [290/403] sonnet_46    fixed    L=6 #9
+  [300/403] sonnet_46    fixed    L=6 #19
+  [310/403] sonnet_46    fixed    L=6 #29
+  [320/403] opus_48      fixed    L=6 #13
+  [330/403] opus_48      fixed    L=6 #23
+  [340/403] gpt_54_mini  fixed    L=6 #11
+  [350/403] gpt_54_mini  fixed    L=6 #21
+  [360/403] gpt_54       fixed    L=6 #9
+  [370/403] gpt_54       fixed    L=6 #19
+  [380/403] gpt_54       fixed    L=6 #29
+  [390/403] gpt_55       fixed    L=6 #17
+  [400/403] gpt_55       fixed    L=6 #27
+
+DONE. 403 calls added -> results_sweep.csv

@@ -1,0 +1,198 @@
+/Users/bytedance/Documents/Herding/pricing-herding/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Compositions: ['haiku_45', 'sonnet_46', 'opus_48']
+Grid: 3 regimes × 3 values × 20 seeds = 180 paths/comp
+Todo: 405 paths (already done: 180), workers=1, T=20
+
+--- LLM paths (405 paths, 1 workers) ---
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR(attempt 1) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 6) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 11) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 16) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 21) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 26) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 31) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 36) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 41) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 46) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 51) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 56) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 61) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 66) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 71) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 76) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 81) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+      ERR(attempt 86) RuntimeError: HTTP 402: {"error":{"type":"insufficient_quota","message":"已达到每日费用限制 ($200)","co
+  [5/405] haiku_45   flexible V=0 s10 final= 50 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+  [10/405] haiku_45   flexible V=0 s15 final=  8 fail=0 skip=0
+  [15/405] haiku_45   flexible V=0 s20 final= 23 fail=0 skip=0
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [20/405] haiku_45   flexible V=50 s10 final= 50 fail=0 skip=0
+  [25/405] haiku_45   flexible V=50 s15 final= 50 fail=0 skip=0
+  [30/405] haiku_45   flexible V=50 s20 final= 50 fail=0 skip=0
+  [35/405] haiku_45   flexible V=100 s10 final= 77 fail=0 skip=0
+  [40/405] haiku_45   flexible V=100 s15 final= 92 fail=0 skip=0
+  [45/405] haiku_45   flexible V=100 s20 final= 50 fail=0 skip=0
+  [50/405] haiku_45   fixed    V=0 s10 final= 50 fail=0 skip=0
+  [55/405] haiku_45   fixed    V=0 s15 final= 50 fail=0 skip=0
+  [60/405] haiku_45   fixed    V=0 s20 final= 50 fail=0 skip=0
+  [65/405] haiku_45   fixed    V=50 s10 final= 50 fail=0 skip=0
+  [70/405] haiku_45   fixed    V=50 s15 final= 50 fail=0 skip=0
+  [75/405] haiku_45   fixed    V=50 s20 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [80/405] haiku_45   fixed    V=100 s10 final= 50 fail=0 skip=0
+  [85/405] haiku_45   fixed    V=100 s15 final= 50 fail=0 skip=0
+  [90/405] haiku_45   fixed    V=100 s20 final= 50 fail=0 skip=0
+  [95/405] haiku_45   friction V=0 s10 final= 30 fail=0 skip=0
+  [100/405] haiku_45   friction V=0 s15 final= 15 fail=0 skip=0
+  [105/405] haiku_45   friction V=0 s20 final= 34 fail=0 skip=0
+  [110/405] haiku_45   friction V=50 s10 final= 50 fail=0 skip=0
+  [115/405] haiku_45   friction V=50 s15 final= 50 fail=0 skip=0
+  [120/405] haiku_45   friction V=50 s20 final= 50 fail=0 skip=0
+  [125/405] haiku_45   friction V=100 s10 final= 81 fail=0 skip=0
+  [130/405] haiku_45   friction V=100 s15 final= 82 fail=0 skip=0
+  [135/405] haiku_45   friction V=100 s20 final= 72 fail=0 skip=0
+  [140/405] sonnet_46  flexible V=0 s10 final=  8 fail=0 skip=0
+  [145/405] sonnet_46  flexible V=0 s15 final=  8 fail=0 skip=0
+  [150/405] sonnet_46  flexible V=0 s20 final= 23 fail=0 skip=0
+  [155/405] sonnet_46  flexible V=50 s10 final= 50 fail=0 skip=0
+  [160/405] sonnet_46  flexible V=50 s15 final= 50 fail=0 skip=0
+  [165/405] sonnet_46  flexible V=50 s20 final= 50 fail=0 skip=0
+  [170/405] sonnet_46  flexible V=100 s10 final= 92 fail=0 skip=0
+  [175/405] sonnet_46  flexible V=100 s15 final= 92 fail=0 skip=0
+  [180/405] sonnet_46  flexible V=100 s20 final= 50 fail=0 skip=0
+  [185/405] sonnet_46  fixed    V=0 s10 final= 50 fail=0 skip=0
+  [190/405] sonnet_46  fixed    V=0 s15 final= 50 fail=0 skip=0
+  [195/405] sonnet_46  fixed    V=0 s20 final= 50 fail=0 skip=0
+  [200/405] sonnet_46  fixed    V=50 s10 final= 50 fail=0 skip=0
+  [205/405] sonnet_46  fixed    V=50 s15 final= 50 fail=0 skip=0
+  [210/405] sonnet_46  fixed    V=50 s20 final= 50 fail=0 skip=0
+      ERR(attempt 1) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 6) ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 11) ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+  [215/405] sonnet_46  fixed    V=100 s10 final= 50 fail=0 skip=0
+  [220/405] sonnet_46  fixed    V=100 s15 final= 50 fail=0 skip=0
+  [225/405] sonnet_46  fixed    V=100 s20 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [230/405] sonnet_46  friction V=0 s10 final= 20 fail=0 skip=0
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [235/405] sonnet_46  friction V=0 s15 final= 29 fail=0 skip=0
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [240/405] sonnet_46  friction V=0 s20 final=  2 fail=0 skip=0
+  [245/405] sonnet_46  friction V=50 s10 final= 50 fail=0 skip=0
+  [250/405] sonnet_46  friction V=50 s15 final= 50 fail=0 skip=0
+  [255/405] sonnet_46  friction V=50 s20 final= 50 fail=0 skip=0
+  [260/405] sonnet_46  friction V=100 s10 final= 61 fail=0 skip=0
+  [265/405] sonnet_46  friction V=100 s15 final= 93 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [270/405] sonnet_46  friction V=100 s20 final= 50 fail=0 skip=0
+  [275/405] opus_48    flexible V=0 s10 final=  0 fail=0 skip=0
+  [280/405] opus_48    flexible V=0 s15 final=  8 fail=0 skip=0
+  [285/405] opus_48    flexible V=0 s20 final= 23 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [290/405] opus_48    flexible V=50 s10 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 6) ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [295/405] opus_48    flexible V=50 s15 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [300/405] opus_48    flexible V=50 s20 final= 50 fail=0 skip=0
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+      ERR(attempt 1) ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+  [305/405] opus_48    flexible V=100 s10 final= 92 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 21) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+  [310/405] opus_48    flexible V=100 s15 final= 92 fail=0 skip=0
+  [315/405] opus_48    flexible V=100 s20 final= 50 fail=0 skip=0
+  [320/405] opus_48    fixed    V=0 s10 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [325/405] opus_48    fixed    V=0 s15 final= 50 fail=0 skip=0
+  [330/405] opus_48    fixed    V=0 s20 final= 50 fail=0 skip=0
+  [335/405] opus_48    fixed    V=50 s10 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [340/405] opus_48    fixed    V=50 s15 final= 50 fail=0 skip=0
+  [345/405] opus_48    fixed    V=50 s20 final= 50 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [350/405] opus_48    fixed    V=100 s10 final= 50 fail=0 skip=0
+  [355/405] opus_48    fixed    V=100 s15 final= 50 fail=0 skip=0
+  [360/405] opus_48    fixed    V=100 s20 final= 50 fail=0 skip=0
+  [365/405] opus_48    friction V=0 s10 final=  8 fail=0 skip=0
+  [370/405] opus_48    friction V=0 s15 final= 34 fail=0 skip=0
+  [375/405] opus_48    friction V=0 s20 final= 15 fail=0 skip=0
+  [380/405] opus_48    friction V=50 s10 final= 50 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 21) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 21) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+  [385/405] opus_48    friction V=50 s15 final= 50 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 21) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [390/405] opus_48    friction V=50 s20 final= 50 fail=0 skip=0
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 1) RuntimeError: HTTP 529: {"type":"error","error":{"type":"overloaded_error","message":"Overload
+      ERR(attempt 6) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 11) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 16) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 21) RuntimeError: HTTP 500: {"error":"Relay service error","message":"No available Claude accounts
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [395/405] opus_48    friction V=100 s10 final= 81 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+      ERR(attempt 1) SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries excee
+  [400/405] opus_48    friction V=100 s15 final= 82 fail=0 skip=0
+      ERR(attempt 1) ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without
+  [405/405] opus_48    friction V=100 s20 final= 68 fail=0 skip=0
+
+DONE. 405 written, 0 skipped -> results_sim_grid_t20.jsonl

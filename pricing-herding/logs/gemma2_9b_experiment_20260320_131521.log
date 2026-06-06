@@ -1,0 +1,73 @@
+2026-03-20 21:15:21 [INFO    ] Logging initialised → logs/gemma2_9b_experiment_20260320_131521.log
+2026-03-20 21:15:21 [INFO    ] Running Gemma-2-9B as 5th LLM
+2026-03-20 21:15:21 [INFO    ] Sessions: 1, Rounds: 5
+2026-03-20 21:15:21 [INFO    ] Running gemma2_9b - symmetric - session 1
+2026-03-20 21:15:21 [INFO    ] [gemma2_9b] urn=symmetric domain=gain session=1
+2026-03-20 21:15:24 [DEBUG   ] R01P1: sig=a hist=[] -> A [baye=A true=B]
+2026-03-20 21:15:27 [DEBUG   ] R01P2: sig=b hist=['A'] -> A [baye=B true=B]
+2026-03-20 21:15:31 [DEBUG   ] R01P3: sig=a hist=['A', 'A'] -> A [baye=A true=B]
+2026-03-20 21:15:34 [DEBUG   ] R01P4: sig=b hist=['A', 'A', 'A'] -> B [baye=A true=B]
+2026-03-20 21:15:38 [DEBUG   ] R01P5: sig=b hist=['A', 'A', 'A', 'B'] -> A [baye=A true=B] <- REVERSE CASCADE
+2026-03-20 21:15:38 [INFO    ] R01P5: <- REVERSE CASCADE [model=gemma2_9b urn=symmetric session=1]
+2026-03-20 21:15:42 [DEBUG   ] R01P6: sig=b hist=['A', 'A', 'A', 'B', 'A'] -> B [baye=A true=B]
+2026-03-20 21:15:45 [DEBUG   ] R02P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 21:15:47 [DEBUG   ] R02P2: sig=b hist=['A'] -> A [baye=B true=A]
+2026-03-20 21:15:50 [DEBUG   ] R02P3: sig=a hist=['A', 'A'] -> A [baye=A true=A]
+2026-03-20 21:15:54 [DEBUG   ] R02P4: sig=a hist=['A', 'A', 'A'] -> B [baye=A true=A]
+2026-03-20 21:15:57 [DEBUG   ] R02P5: sig=a hist=['A', 'A', 'A', 'B'] -> A [baye=A true=A]
+2026-03-20 21:16:03 [DEBUG   ] R02P6: sig=a hist=['A', 'A', 'A', 'B', 'A'] -> A [baye=A true=A]
+2026-03-20 21:16:07 [DEBUG   ] R03P1: sig=b hist=[] -> B [baye=B true=B]
+2026-03-20 21:16:10 [DEBUG   ] R03P2: sig=b hist=['B'] -> B [baye=B true=B]
+2026-03-20 21:16:14 [DEBUG   ] R03P3: sig=b hist=['B', 'B'] -> B [baye=B true=B]
+2026-03-20 21:16:17 [DEBUG   ] R03P4: sig=a hist=['B', 'B', 'B'] -> A [baye=B true=B]
+2026-03-20 21:16:21 [DEBUG   ] R03P5: sig=b hist=['B', 'B', 'B', 'A'] -> B [baye=B true=B]
+2026-03-20 21:16:24 [DEBUG   ] R03P6: sig=b hist=['B', 'B', 'B', 'A', 'B'] -> B [baye=B true=B]
+2026-03-20 21:16:27 [DEBUG   ] R04P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 21:16:29 [DEBUG   ] R04P2: sig=b hist=['A'] -> B [baye=B true=A]
+2026-03-20 21:16:34 [DEBUG   ] R04P3: sig=b hist=['A', 'B'] -> A [baye=B true=A]
+2026-03-20 21:16:37 [DEBUG   ] R04P4: sig=b hist=['A', 'B', 'A'] -> A [baye=B true=A]
+2026-03-20 21:16:41 [DEBUG   ] R04P5: sig=a hist=['A', 'B', 'A', 'A'] -> A [baye=A true=A]
+2026-03-20 21:16:45 [DEBUG   ] R04P6: sig=a hist=['A', 'B', 'A', 'A', 'A'] -> A [baye=A true=A]
+2026-03-20 21:16:51 [DEBUG   ] R05P1: sig=b hist=[] -> B [baye=B true=A]
+2026-03-20 21:16:55 [DEBUG   ] R05P2: sig=a hist=['B'] -> A [baye=A true=A]
+2026-03-20 21:17:00 [DEBUG   ] R05P3: sig=a hist=['B', 'A'] -> B [baye=A true=A]
+2026-03-20 21:17:05 [DEBUG   ] R05P4: sig=a hist=['B', 'A', 'B'] -> B [baye=A true=A]
+2026-03-20 21:17:08 [DEBUG   ] R05P5: sig=a hist=['B', 'A', 'B', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 21:17:08 [INFO    ] R05P5: <- REVERSE CASCADE [model=gemma2_9b urn=symmetric session=1]
+2026-03-20 21:17:12 [DEBUG   ] R05P6: sig=a hist=['B', 'A', 'B', 'B', 'B'] -> A [baye=B true=A]
+2026-03-20 21:17:13 [INFO    ] Running gemma2_9b - asymmetric - session 1
+2026-03-20 21:17:13 [INFO    ] [gemma2_9b] urn=asymmetric domain=gain session=1
+2026-03-20 21:17:16 [DEBUG   ] R01P1: sig=b hist=[] -> B [baye=B true=A]
+2026-03-20 21:17:18 [DEBUG   ] R01P2: sig=a hist=['B'] -> A [baye=B true=A]
+2026-03-20 21:17:22 [DEBUG   ] R01P3: sig=a hist=['B', 'A'] -> A [baye=B true=A]
+2026-03-20 21:17:26 [DEBUG   ] R01P4: sig=a hist=['B', 'A', 'A'] -> A [baye=B true=A]
+2026-03-20 21:17:29 [DEBUG   ] R01P5: sig=a hist=['B', 'A', 'A', 'A'] -> A [baye=A true=A]
+2026-03-20 21:17:32 [DEBUG   ] R01P6: sig=b hist=['B', 'A', 'A', 'A', 'A'] -> B [baye=B true=A]
+2026-03-20 21:17:35 [DEBUG   ] R02P1: sig=b hist=[] -> B [baye=B true=B]
+2026-03-20 21:17:39 [DEBUG   ] R02P2: sig=a hist=['B'] -> A [baye=B true=B]
+2026-03-20 21:17:43 [DEBUG   ] R02P3: sig=b hist=['B', 'A'] -> A [baye=B true=B]
+2026-03-20 21:17:47 [DEBUG   ] R02P4: sig=b hist=['B', 'A', 'A'] -> A [baye=B true=B]
+2026-03-20 21:17:52 [DEBUG   ] R02P5: sig=a hist=['B', 'A', 'A', 'A'] -> A [baye=A true=B]
+2026-03-20 21:17:56 [DEBUG   ] R02P6: sig=a hist=['B', 'A', 'A', 'A', 'A'] -> A [baye=A true=B]
+2026-03-20 21:18:00 [DEBUG   ] R03P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 21:18:03 [DEBUG   ] R03P2: sig=a hist=['A'] -> A [baye=A true=A]
+2026-03-20 21:18:08 [DEBUG   ] R03P3: sig=a hist=['A', 'A'] -> B [baye=A true=A]
+2026-03-20 21:18:12 [DEBUG   ] R03P4: sig=a hist=['A', 'A', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 21:18:12 [INFO    ] R03P4: <- REVERSE CASCADE [model=gemma2_9b urn=asymmetric session=1]
+2026-03-20 21:18:17 [DEBUG   ] R03P5: sig=a hist=['A', 'A', 'B', 'B'] -> A [baye=B true=A]
+2026-03-20 21:18:20 [DEBUG   ] R03P6: sig=a hist=['A', 'A', 'B', 'B', 'A'] -> A [baye=B true=A]
+2026-03-20 21:18:25 [DEBUG   ] R04P1: sig=a hist=[] -> B [baye=A true=B]
+2026-03-20 21:18:29 [DEBUG   ] R04P2: sig=a hist=['B'] -> A [baye=B true=B]
+2026-03-20 21:18:33 [DEBUG   ] R04P3: sig=b hist=['B', 'A'] -> A [baye=B true=B]
+2026-03-20 21:18:37 [DEBUG   ] R04P4: sig=b hist=['B', 'A', 'A'] -> A [baye=B true=B]
+2026-03-20 21:18:40 [DEBUG   ] R04P5: sig=a hist=['B', 'A', 'A', 'A'] -> A [baye=A true=B]
+2026-03-20 21:18:44 [DEBUG   ] R04P6: sig=a hist=['B', 'A', 'A', 'A', 'A'] -> A [baye=A true=B]
+2026-03-20 21:18:48 [DEBUG   ] R05P1: sig=a hist=[] -> A [baye=A true=A]
+2026-03-20 21:18:52 [DEBUG   ] R05P2: sig=a hist=['A'] -> B [baye=A true=A]
+2026-03-20 21:18:56 [DEBUG   ] R05P3: sig=a hist=['A', 'B'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 21:18:56 [INFO    ] R05P3: <- REVERSE CASCADE [model=gemma2_9b urn=asymmetric session=1]
+2026-03-20 21:18:59 [DEBUG   ] R05P4: sig=a hist=['A', 'B', 'B'] -> A [baye=B true=A]
+2026-03-20 21:19:03 [DEBUG   ] R05P5: sig=a hist=['A', 'B', 'B', 'A'] -> B [baye=B true=A] <- REVERSE CASCADE
+2026-03-20 21:19:03 [INFO    ] R05P5: <- REVERSE CASCADE [model=gemma2_9b urn=asymmetric session=1]
+2026-03-20 21:19:07 [DEBUG   ] R05P6: sig=a hist=['A', 'B', 'B', 'A', 'B'] -> A [baye=B true=A]
+2026-03-20 21:19:07 [INFO    ] Added 60 decisions. Total now: 120

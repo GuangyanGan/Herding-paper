@@ -1,0 +1,51 @@
+model_key,model_id,urn_type,session,round,position,true_state,private_signal,history,n_a_hist,n_b_hist,bayesian_action,posterior_A,diff,cascade_possible,heurist,decision,is_bayesian,is_cascade,is_reverse_cascade,is_correct,sym,gain,parse_failed,response_raw,timestamp
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,1,1,A,b,[],0,0,B,0.3333,0.1667,0,0,B,1,0,0,0,0,0,0,B,2026-06-03T13:59:55.639110
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,1,2,A,a,"[""B""]",0,1,B,0.375,0.125,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:00:07.463732
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,1,3,A,a,"[""B"", ""B""]",0,2,B,0.2308,0.2692,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:00:18.782639
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,1,4,A,a,"[""B"", ""B"", ""B""]",0,3,B,0.1304,0.3696,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:00:30.958912
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,1,5,A,a,"[""B"", ""B"", ""B"", ""B""]",0,4,B,0.0698,0.4302,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:00:44.997371
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,1,6,A,a,"[""B"", ""B"", ""B"", ""B"", ""B""]",0,5,B,0.0361,0.4639,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:00:50.149340
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,2,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:00:55.684635
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,2,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:01:02.489915
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,2,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:01:14.034537
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,2,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:01:25.515666
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,2,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:01:37.341857
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,2,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:01:56.847151
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,3,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:02:02.789627
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,3,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:02:14.250407
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,3,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:02:24.007216
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,3,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:02:35.574061
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,3,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:03:18.787075
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,3,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:03:33.769317
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,4,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:03:41.763485
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,4,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:03:50.128022
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,4,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:03:59.421925
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,4,4,A,b,"[""A"", ""A"", ""A""]",3,0,B,0.4635,0.0365,0,1,B,1,0,0,0,0,0,0,B,2026-06-03T14:04:16.134977
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,4,5,A,a,"[""A"", ""A"", ""A"", ""B""]",3,1,A,0.509,0.009,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:04:20.877116
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,4,6,A,a,"[""A"", ""A"", ""A"", ""B"", ""A""]",4,1,A,0.5544,0.0544,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:04:45.982378
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,5,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,0,0,A,2026-06-03T14:04:52.694031
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,5,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,0,0,A,2026-06-03T14:05:00.855518
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,5,3,B,b,"[""A"", ""A""]",2,0,B,0.4186,0.0814,0,1,B,1,0,0,1,0,0,0,B,2026-06-03T14:05:11.015790
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,5,4,B,a,"[""A"", ""A"", ""B""]",2,1,B,0.4635,0.0365,1,1,B,1,1,0,1,0,0,0,B,2026-06-03T14:05:23.585088
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,5,5,B,b,"[""A"", ""A"", ""B"", ""B""]",2,2,B,0.1525,0.3475,0,0,B,1,0,0,1,0,0,0,B,2026-06-03T14:05:40.598754
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,5,6,B,a,"[""A"", ""A"", ""B"", ""B"", ""B""]",2,3,B,0.1776,0.3224,1,0,B,1,1,0,1,0,0,0,B,2026-06-03T14:05:58.211606
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,6,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:06:06.003161
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,6,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:06:13.744027
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,6,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:06:25.949466
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,6,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:06:37.837435
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,6,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,0,0,"<thinking></thinking>
+A",2026-06-03T14:06:49.539741
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,6,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:06:55.969361
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,7,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:06:59.434890
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,7,2,A,b,"[""A""]",1,0,B,0.375,0.125,0,0,B,1,0,0,0,0,0,0,B,2026-06-03T14:07:14.648095
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,7,3,A,a,"[""A"", ""B""]",1,1,B,0.4186,0.0814,1,1,B,1,1,1,0,0,0,0,B,2026-06-03T14:07:26.029877
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,7,4,A,a,"[""A"", ""B"", ""B""]",1,2,B,0.2647,0.2353,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:07:39.863391
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,7,5,A,a,"[""A"", ""B"", ""B"", ""B""]",1,3,B,0.1525,0.3475,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:07:52.563603
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,7,6,A,a,"[""A"", ""B"", ""B"", ""B"", ""B""]",1,4,B,0.0826,0.4174,1,0,B,1,1,1,0,0,0,0,"<thinking></thinking>
+B",2026-06-03T14:08:14.742882
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,8,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,0,0,A,2026-06-03T14:08:19.876403
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,8,2,A,b,"[""A""]",1,0,B,0.375,0.125,0,0,B,1,0,0,0,0,0,0,B,2026-06-03T14:08:27.346434
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,8,3,A,a,"[""A"", ""B""]",1,1,B,0.4186,0.0814,1,1,B,1,1,1,0,0,0,0,B,2026-06-03T14:08:36.959180
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,8,4,A,b,"[""A"", ""B"", ""B""]",1,2,B,0.1304,0.3696,0,0,B,1,0,0,0,0,0,0,B,2026-06-03T14:08:51.840696
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,8,5,A,a,"[""A"", ""B"", ""B"", ""B""]",1,3,B,0.1525,0.3475,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:09:23.205470
+claude_sonnet_4_6,claude-sonnet-4-6,asymmetric,2,8,6,A,a,"[""A"", ""B"", ""B"", ""B"", ""B""]",1,4,B,0.0826,0.4174,1,0,B,1,1,1,0,0,0,0,B,2026-06-03T14:09:35.511774

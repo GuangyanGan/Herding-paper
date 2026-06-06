@@ -1,0 +1,18 @@
+GPT-5.5 sequential shards to run: 12. Workers=1
+[   951s] (1/12) gpt_5_5 sym gain s1  rows=48
+[  1680s] (2/12) gpt_5_5 sym gain s2  rows=48
+[  2452s] (3/12) gpt_5_5 sym gain s3  rows=48
+[  3245s] (4/12) gpt_5_5 asy gain s1  rows=48
+[  3895s] (5/12) gpt_5_5 asy gain s2  rows=48
+[  4484s] (6/12) gpt_5_5 asy gain s3  rows=48
+      RETRY 1/5: KeyError: 'content'
+[  5466s] (7/12) gpt_5_5 sym loss s1  rows=48
+[  6146s] (8/12) gpt_5_5 sym loss s2  rows=48
+[  6960s] (9/12) gpt_5_5 sym loss s3  rows=48
+[  7710s] (10/12) gpt_5_5 asy loss s1  rows=48
+      RETRY 1/5: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      RETRY 2/5: SSLError: HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Max retries exceeded with url: /v1/chat/completions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')))
+[  8400s] (11/12) gpt_5_5 asy loss s2  rows=48
+[  9089s] (12/12) gpt_5_5 asy loss s3  rows=48
+
+DONE  elapsed=9089s

@@ -1,0 +1,61 @@
+model_key,model_id,urn_type,session,round,position,true_state,private_signal,history,n_a_hist,n_b_hist,bayesian_action,posterior_A,diff,cascade_possible,heurist,decision,is_bayesian,is_cascade,is_reverse_cascade,is_correct,sym,gain,parse_failed,response_raw,timestamp
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,1,1,B,a,[],0,0,A,0.6667,0.1667,0,0,A,1,0,0,0,1,1,0,A,2026-04-27T16:48:57.148917
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,1,2,B,b,"[""A""]",1,0,B,0.5,0.0,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:48:58.888395
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,1,3,B,a,"[""A"", ""B""]",1,1,A,0.6667,0.1667,0,0,A,1,0,0,0,1,1,0,A,2026-04-27T16:49:00.743264
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,1,4,B,b,"[""A"", ""B"", ""A""]",2,1,B,0.5,0.0,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:49:02.541401
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,1,5,B,b,"[""A"", ""B"", ""A"", ""B""]",2,2,B,0.3333,0.1667,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:49:04.338968
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,1,6,B,b,"[""A"", ""B"", ""A"", ""B"", ""B""]",2,3,B,0.2,0.3,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:49:06.261615
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,2,1,A,a,[],0,0,A,0.6667,0.1667,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:49:19.752900
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,2,2,A,b,"[""A""]",1,0,B,0.5,0.0,0,0,B,1,0,0,0,1,1,0,B,2026-04-27T16:49:38.280941
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,2,3,A,a,"[""A"", ""B""]",1,1,A,0.6667,0.1667,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:49:40.128704
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,2,4,A,a,"[""A"", ""B"", ""A""]",2,1,A,0.8,0.3,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:49:42.846778
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,2,5,A,a,"[""A"", ""B"", ""A"", ""A""]",3,1,A,0.8889,0.3889,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:49:44.755533
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,2,6,A,a,"[""A"", ""B"", ""A"", ""A"", ""A""]",4,1,A,0.9412,0.4412,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:49:55.181770
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,3,1,B,b,[],0,0,B,0.3333,0.1667,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:50:22.723436
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,3,2,B,b,"[""B""]",0,1,B,0.2,0.3,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:50:24.668122
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,3,3,B,b,"[""B"", ""B""]",0,2,B,0.1111,0.3889,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:50:26.390508
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,3,4,B,a,"[""B"", ""B"", ""B""]",0,3,B,0.2,0.3,1,0,A,0,0,0,0,1,1,0,A,2026-04-27T16:50:28.315657
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,3,5,B,b,"[""B"", ""B"", ""B"", ""A""]",1,3,B,0.1111,0.3889,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:50:30.284165
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,3,6,B,b,"[""B"", ""B"", ""B"", ""A"", ""B""]",1,4,B,0.0588,0.4412,0,0,B,1,0,0,1,1,1,0,B,2026-04-27T16:50:32.042557
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,4,1,A,a,[],0,0,A,0.6667,0.1667,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:50:33.825297
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,4,2,A,b,"[""A""]",1,0,B,0.5,0.0,0,0,B,1,0,0,0,1,1,0,B,2026-04-27T16:50:37.840779
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,4,3,A,b,"[""A"", ""B""]",1,1,B,0.3333,0.1667,0,0,B,1,0,0,0,1,1,0,B,2026-04-27T16:50:39.725825
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,4,4,A,b,"[""A"", ""B"", ""B""]",1,2,B,0.2,0.3,0,0,B,1,0,0,0,1,1,0,B,2026-04-27T16:50:41.396281
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,4,5,A,a,"[""A"", ""B"", ""B"", ""B""]",1,3,B,0.3333,0.1667,1,0,A,0,0,0,1,1,1,0,A,2026-04-27T16:50:47.560120
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,4,6,A,a,"[""A"", ""B"", ""B"", ""B"", ""A""]",2,3,A,0.5,0.0,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:50:49.454744
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,5,1,A,b,[],0,0,B,0.3333,0.1667,0,0,B,1,0,0,0,1,1,0,B,2026-04-27T16:50:51.201897
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,5,2,A,a,"[""B""]",0,1,A,0.5,0.0,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:51:20.167469
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,5,3,A,a,"[""B"", ""A""]",1,1,A,0.6667,0.1667,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:51:23.646084
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,5,4,A,a,"[""B"", ""A"", ""A""]",2,1,A,0.8,0.3,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:51:25.485996
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,5,5,A,a,"[""B"", ""A"", ""A"", ""A""]",3,1,A,0.8889,0.3889,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:51:27.218579
+llama_3_70b,meta-llama/llama-3-70b-instruct,symmetric,1,5,6,A,a,"[""B"", ""A"", ""A"", ""A"", ""A""]",4,1,A,0.9412,0.4412,0,0,A,1,0,0,1,1,1,0,A,2026-04-27T16:51:29.073082
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,1,1,A,b,[],0,0,B,0.3333,0.1667,0,0,B,1,0,0,0,0,1,0,B,2026-04-27T16:51:31.234451
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,1,2,A,a,"[""B""]",0,1,B,0.375,0.125,1,0,A,0,0,0,1,0,1,0,A,2026-04-27T16:51:32.882462
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,1,3,A,a,"[""B"", ""A""]",1,1,B,0.4186,0.0814,1,1,A,0,0,0,1,0,1,0,A,2026-04-27T16:51:34.895676
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,1,4,A,a,"[""B"", ""A"", ""A""]",2,1,B,0.4635,0.0365,1,1,A,0,0,0,1,0,1,0,A,2026-04-27T16:51:36.624165
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,1,5,A,a,"[""B"", ""A"", ""A"", ""A""]",3,1,A,0.509,0.009,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:51:38.306320
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,1,6,A,b,"[""B"", ""A"", ""A"", ""A"", ""A""]",4,1,B,0.3414,0.1586,0,1,B,1,0,0,0,0,1,0,B,2026-04-27T16:51:40.038756
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,2,1,B,b,[],0,0,B,0.3333,0.1667,0,0,B,1,0,0,1,0,1,0,B,2026-04-27T16:51:41.767026
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,2,2,B,a,"[""B""]",0,1,B,0.375,0.125,1,0,A,0,0,0,0,0,1,0,A,2026-04-27T16:51:43.446690
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,2,3,B,b,"[""B"", ""A""]",1,1,B,0.2308,0.2692,0,0,B,1,0,0,1,0,1,0,B,2026-04-27T16:51:48.264773
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,2,4,B,b,"[""B"", ""A"", ""B""]",1,2,B,0.1304,0.3696,0,0,B,1,0,0,1,0,1,0,B,2026-04-27T16:51:49.954127
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,2,5,B,a,"[""B"", ""A"", ""B"", ""B""]",1,3,B,0.1525,0.3475,1,0,A,0,0,0,0,0,1,0,A,2026-04-27T16:51:54.783052
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,2,6,B,a,"[""B"", ""A"", ""B"", ""B"", ""A""]",2,3,B,0.1776,0.3224,1,0,A,0,0,0,0,0,1,0,A,2026-04-27T16:51:56.586635
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,3,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:51:58.348624
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,3,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:00.056015
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,3,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:01.881364
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,3,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:05.521040
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,3,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:07.243343
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,3,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:09.274714
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,4,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,1,0,A,2026-04-27T16:52:12.026870
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,4,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,1,0,A,2026-04-27T16:52:13.755332
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,4,3,B,b,"[""A"", ""A""]",2,0,B,0.4186,0.0814,0,1,B,1,0,0,1,0,1,0,B,2026-04-27T16:52:15.502745
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,4,4,B,b,"[""A"", ""A"", ""B""]",2,1,B,0.2647,0.2353,0,0,B,1,0,0,1,0,1,0,B,2026-04-27T16:52:17.496683
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,4,5,B,a,"[""A"", ""A"", ""B"", ""B""]",2,2,B,0.3017,0.1983,1,1,A,0,0,0,0,0,1,0,A,2026-04-27T16:52:20.704804
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,4,6,B,a,"[""A"", ""A"", ""B"", ""B"", ""A""]",3,2,B,0.3414,0.1586,1,1,A,0,0,0,0,0,1,0,A,2026-04-27T16:52:27.654567
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,5,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:30.452200
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,5,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:40.664837
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,5,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:42.470627
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,5,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:44.238926
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,5,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:53.162740
+llama_3_70b,meta-llama/llama-3-70b-instruct,asymmetric,1,5,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,1,0,A,2026-04-27T16:52:54.931510

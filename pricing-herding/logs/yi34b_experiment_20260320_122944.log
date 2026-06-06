@@ -1,0 +1,9 @@
+2026-03-20 20:29:44 [INFO    ] Logging initialised → logs/yi34b_experiment_20260320_122944.log
+2026-03-20 20:29:44 [INFO    ] Running Yi-34B to replace Mistral-7B
+2026-03-20 20:29:44 [INFO    ] Sessions: 1, Rounds: 5
+2026-03-20 20:29:44 [INFO    ] Running yi_34b - symmetric - session 1
+2026-03-20 20:29:44 [INFO    ] [yi_34b] urn=symmetric domain=gain session=1
+2026-03-20 20:29:45 [WARNING ] HTTP error 404 — retrying in 1s (attempt 1/4): 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-03-20 20:29:46 [WARNING ] HTTP error 404 — retrying in 2s (attempt 2/4): 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-03-20 20:29:48 [WARNING ] HTTP error 404 — retrying in 4s (attempt 3/4): 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+2026-03-20 20:29:53 [ERROR   ] HTTP error 404 after 4 attempts: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions

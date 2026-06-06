@@ -1,0 +1,13 @@
+import { Presentation } from '@oai/artifact-tool';
+const p = Presentation.create({ slideSize: { width: 1280, height: 720 } });
+const s = p.slides.add();
+const c = s.charts.add('bar');
+console.log('chart keys', Object.keys(c).sort());
+console.log('barOptions keys', Object.keys(c.barOptions || {}).sort());
+console.log('lineOptions keys', Object.keys(c.lineOptions || {}).sort());
+console.log('xAxis keys', Object.keys(c.xAxis || {}).sort());
+console.log('yAxis keys', Object.keys(c.yAxis || {}).sort());
+console.log('legend keys', Object.keys(c.legend || {}).sort());
+const ser = c.series.add('Test');
+console.log('series keys', Object.keys(ser).sort());
+console.log('dataLabels keys', Object.keys(c.dataLabels || {}).sort());

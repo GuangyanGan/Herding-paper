@@ -1,0 +1,77 @@
+/Users/bytedance/Documents/Herding/pricing-herding/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Compositions: ['rational', 'haiku_45', 'sonnet_46', 'opus_48']
+Grid: 3 regimes × 3 values × 5 seeds = 45 paths/comp
+Todo: 180 paths (already done: 0), workers=1, T=20
+
+--- Rational baseline (45 paths, no API) ---
+  [5/180] rational   flexible V=0 s 5 final=  0 fail=0 skip=0
+  [10/180] rational   flexible V=50 s 5 final= 50 fail=0 skip=0
+  [15/180] rational   flexible V=100 s 5 final=100 fail=0 skip=0
+  [20/180] rational   fixed    V=0 s 5 final= 50 fail=0 skip=0
+  [25/180] rational   fixed    V=50 s 5 final= 50 fail=0 skip=0
+  [30/180] rational   fixed    V=100 s 5 final= 50 fail=0 skip=0
+  [35/180] rational   friction V=0 s 5 final=  2 fail=0 skip=0
+  [40/180] rational   friction V=50 s 5 final= 50 fail=0 skip=0
+  [45/180] rational   friction V=100 s 5 final= 99 fail=0 skip=0
+
+--- LLM paths (135 paths, 1 workers) ---
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR RuntimeError: HTTP 503: {"type":"error","error":{"type":"queue_timeout","code":"QUEUE_TIMEOUT"
+      ERR ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ReadTimeout: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Read timed out. (
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+      ERR ConnectionError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))

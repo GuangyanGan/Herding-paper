@@ -1,0 +1,13 @@
+composition,regime,metric,mean,ci_lo,ci_hi,n_paths
+rational,flexible,mispricing,0.288,0.001,0.862,90
+rational,flexible,bubble_amp,40.732,34.635,46.863,90
+rational,flexible,volatility,5.575,4.687,6.509,90
+rational,flexible,discovery_gap,5.412,4.061,6.988,90
+rational,fixed,mispricing,33.333,28.333,38.333,90
+rational,fixed,bubble_amp,33.333,28.333,38.333,90
+rational,fixed,volatility,0.000,0.000,0.000,90
+rational,fixed,discovery_gap,33.333,28.333,38.333,90
+rational,friction,mispricing,0.387,0.008,1.137,90
+rational,friction,bubble_amp,37.723,31.991,43.325,90
+rational,friction,volatility,3.172,2.697,3.648,90
+rational,friction,discovery_gap,6.741,5.225,8.396,90

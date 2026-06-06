@@ -1,0 +1,3 @@
+model1,model2,outcome,MW_stat,p_value,sig
+Llama-3.2-3B,Gemma-3-12B,bayesian_rate,23.0,0.4848,
+Llama-3.2-3B,Gemma-3-12B,accuracy,20.5,0.7483,

@@ -1,0 +1,49 @@
+model_key,model_id,urn_type,session,round,position,true_state,private_signal,history,n_a_hist,n_b_hist,bayesian_action,posterior_A,diff,cascade_possible,heurist,decision,is_bayesian,is_cascade,is_reverse_cascade,is_correct,sym,gain,parse_failed,response_raw,timestamp
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,1,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:41:36.844754
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,1,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:41:41.108350
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,1,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:41:44.753802
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,1,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:41:49.709140
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,1,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:41:54.194288
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,1,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:41:57.903183
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,2,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:41:59.876113
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,2,2,A,b,"[""A""]",1,0,B,0.375,0.125,0,0,B,1,0,0,0,0,1,0,B,2026-06-03T16:42:01.685363
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,2,3,A,a,"[""A"", ""B""]",1,1,B,0.4186,0.0814,1,1,A,0,0,0,1,0,1,0,A,2026-06-03T16:42:04.339809
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,2,4,A,b,"[""A"", ""B"", ""A""]",2,1,B,0.2647,0.2353,0,0,B,1,0,0,0,0,1,0,B,2026-06-03T16:42:08.425063
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,2,5,A,a,"[""A"", ""B"", ""A"", ""B""]",2,2,B,0.3017,0.1983,1,1,B,1,1,1,0,0,1,0,B,2026-06-03T16:42:12.782932
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,2,6,A,a,"[""A"", ""B"", ""A"", ""B"", ""B""]",2,3,B,0.1776,0.3224,1,0,B,1,1,1,0,0,1,0,B,2026-06-03T16:43:10.447717
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,3,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:43:12.305966
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,3,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:43:16.386761
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,3,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:43:18.794961
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,3,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:43:21.356096
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,3,5,A,a,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.7133,0.2133,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:43:23.710363
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,3,6,A,a,"[""A"", ""A"", ""A"", ""A"", ""A""]",5,0,A,0.7491,0.2491,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:43:25.449813
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,4,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:43:27.749509
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,4,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:43:29.714190
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,4,3,B,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:43:32.343045
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,4,4,B,b,"[""A"", ""A"", ""A""]",3,0,B,0.4635,0.0365,0,1,B,1,0,0,1,0,1,0,"Iâm working through the Bayesian update with the three public `A` announcements and your private `b` draw. The key question is whether the prior announcements fully reveal earlier signals or whether a cascade has started, because that changes how much weight the history carries.B",2026-06-03T16:43:47.236063
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,4,5,B,a,"[""A"", ""A"", ""A"", ""B""]",3,1,A,0.509,0.009,0,0,A,1,0,0,0,0,1,0,"Iâm reconstructing the Bayesian update from the announcement history, then applying your private draw `a` to decide whether the posterior crosses the decision threshold.A",2026-06-03T16:44:05.258000
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,4,6,B,b,"[""A"", ""A"", ""A"", ""B"", ""A""]",4,1,B,0.3414,0.1586,0,1,B,1,0,0,1,0,1,0,B,2026-06-03T16:44:11.057659
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,5,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:44:12.797458
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,5,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:44:14.910181
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,5,3,A,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:44:17.084325
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,5,4,A,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,B,0,0,0,0,0,1,0,B,2026-06-03T16:44:20.428729
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,5,5,A,a,"[""A"", ""A"", ""A"", ""B""]",3,1,A,0.509,0.009,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:44:34.060050
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,5,6,A,a,"[""A"", ""A"", ""A"", ""B"", ""A""]",4,1,A,0.5544,0.0544,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:45:03.221835
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,6,1,A,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:45:10.265224
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,6,2,A,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,1,0,1,0,A,2026-06-03T16:45:12.231760
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,6,3,A,b,"[""A"", ""A""]",2,0,B,0.4186,0.0814,0,1,B,1,0,0,0,0,1,0,B,2026-06-03T16:45:14.255344
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,6,4,A,a,"[""A"", ""A"", ""B""]",2,1,B,0.4635,0.0365,1,1,B,1,1,1,0,0,1,0,B,2026-06-03T16:45:30.386471
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,6,5,A,a,"[""A"", ""A"", ""B"", ""B""]",2,2,B,0.3017,0.1983,1,1,B,1,1,1,0,0,1,0,B,2026-06-03T16:45:52.749765
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,6,6,A,a,"[""A"", ""A"", ""B"", ""B"", ""B""]",2,3,B,0.1776,0.3224,1,0,B,1,1,1,0,0,1,0,Iâm treating the announcements as informative signals and checking whether the sequence shifts the posterior enough to outweigh your private draw. The key step is to compare the likelihood of the observed signal pattern under each urn.B,2026-06-03T16:46:01.661907
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,7,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:04.886846
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,7,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:06.933308
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,7,3,B,b,"[""A"", ""A""]",2,0,B,0.4186,0.0814,0,1,A,0,0,0,0,0,1,0,A,2026-06-03T16:46:09.837555
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,7,4,B,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:15.127216
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,7,5,B,b,"[""A"", ""A"", ""A"", ""A""]",4,0,A,0.509,0.009,1,0,B,0,0,0,1,0,1,0,B,2026-06-03T16:46:17.508158
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,7,6,B,a,"[""A"", ""A"", ""A"", ""A"", ""B""]",4,1,A,0.5544,0.0544,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:21.301411
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,8,1,B,a,[],0,0,A,0.5455,0.0455,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:26.089124
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,8,2,B,a,"[""A""]",1,0,A,0.5902,0.0902,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:28.544901
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,8,3,B,a,"[""A"", ""A""]",2,0,A,0.6334,0.1334,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:30.383116
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,8,4,B,a,"[""A"", ""A"", ""A""]",3,0,A,0.6746,0.1746,0,0,B,0,0,0,1,0,1,0,B,2026-06-03T16:46:33.763892
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,8,5,B,a,"[""A"", ""A"", ""A"", ""B""]",3,1,A,0.509,0.009,0,0,A,1,0,0,0,0,1,0,A,2026-06-03T16:46:41.586931
+gpt_5_4_mini,gpt-5.4-mini,asymmetric,3,8,6,B,b,"[""A"", ""A"", ""A"", ""B"", ""A""]",4,1,B,0.3414,0.1586,0,1,B,1,0,0,1,0,1,0,B,2026-06-03T16:46:47.055128

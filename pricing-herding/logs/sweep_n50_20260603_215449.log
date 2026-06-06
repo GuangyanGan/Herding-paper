@@ -1,0 +1,12 @@
+Existing data: 576 cells
+Todo: 3024 cells (504 per model), target n=50, workers=10
+  [1/3024] haiku_45    flexible L=1 # 9 -> FAIL (fail=1)
+  [2/3024] haiku_45    flexible L=1 #14 -> FAIL (fail=2)
+  [3/3024] haiku_45    flexible L=1 #12 -> FAIL (fail=3)
+  [4/3024] haiku_45    flexible L=1 #13 -> FAIL (fail=4)
+  [5/3024] haiku_45    flexible L=1 #17 -> FAIL (fail=5)
+  [6/3024] haiku_45    flexible L=1 #15 -> FAIL (fail=6)
+  [7/3024] haiku_45    flexible L=1 #18 -> FAIL (fail=7)
+  [8/3024] haiku_45    flexible L=1 #16 -> FAIL (fail=8)
+  [9/3024] haiku_45    flexible L=1 #11 -> FAIL (fail=9)
+  [10/3024] haiku_45    flexible L=1 #10 -> FAIL (fail=10)

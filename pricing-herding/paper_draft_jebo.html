@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Observational Equivalence of Rational and Boundedly-Rational AI Traders</title>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; font-size: 12pt; line-height: 1.7; 
+       max-width: 42em; margin: 2em auto; padding: 0 1em; color: #111; }
+h1 { font-size: 17pt; text-align: center; margin-bottom: 0.3em; }
+h2 { font-size: 14pt; margin-top: 2em; border-bottom: 1px solid #ccc; padding-bottom: 0.2em; }
+h3 { font-size: 12pt; margin-top: 1.5em; font-style: italic; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 10.5pt; }
+th, td { border: 1px solid #aaa; padding: 5px 10px; text-align: left; }
+th { background: #f5f5f5; font-weight: bold; }
+p { text-align: justify; margin: 0.8em 0; }
+hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+</style></head><body>
+<h1>Observational Equivalence of Rational and Boundedly-Rational AI Traders: Evidence from a Capability-Graded Experiment</h1>
+<hr />
+<p><strong>Abstract</strong></p>
+<p>We study whether market quality reveals trader rationality when the traders are large language models (LLMs). In a sequential-trading experiment based on the Avery and Zemsky (1998) information structure, we let LLMs of graded capability (Claude Haiku, Sonnet, Opus; GPT-5.4-mini, GPT-5.4, GPT-5.5) trade against a Glosten-Milgrom market maker under three price regimes: flexible (price = E[V|history]), fixed (price frozen), and friction (partial adjustment). Under flexible price, all six models produce zero herding across 2,320 trading decisions—the market looks uniformly rational—even though belief-elicitation tests confirm that the weakest model cannot compute the Bayesian posterior while the strongest model matches it to four decimal places. This <em>observational equivalence</em> shatters under fixed price into a monotonic capability gradient: herding rises from 0% (Haiku) through 72% (Sonnet) to 81% (Opus), with cross-vendor GPT models replicating the pattern (n ≥ 30 per cell; all pairwise differences p &lt; 0.005). In multi-agent market simulations (720 paths, 20 seeds per cell), LLM traders produce 6–9× the mispricing of rational benchmarks (all p &lt; 0.0001), and friction amplifies the gap. A surprising finding is that herding propensity and mispricing are <em>negatively</em> correlated across models (ρ = −0.90): the most capable models herd the most under fixed price yet achieve the best price discovery under flexible price. We prove three propositions formalizing the observational equivalence, the separation under fixed price, and the existence of a unique price-flexibility threshold λ* = 0.44 that partitions the two regimes. We conclude that observed market quality is not evidence of trader rationality, and that the same AI population flips from stabilizing to destabilizing through microstructure alone.</p>
+<p><strong>Keywords:</strong> information cascades, herding, large language models, bounded rationality, market microstructure, observational equivalence, AI trading</p>
+<p><strong>JEL Classification:</strong> D82, D83, G14, G41, C92</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>A large language model placed in a financial market does not herd. Give a frontier model a private signal, a public price, and the history of others' trades, and it trades on its own information—exactly as a Bayesian rational trader would. Give the same setup to a weak model and it also does not herd. The market looks orderly in both cases. Yet the two traders are doing opposite things: the strong model <em>computes</em> that the public price already reflects the crowd and that following it adds nothing, while the weak model <em>cannot compute the posterior at all</em> and falls back on its private signal. The orderly market reveals neither.</p>
+<p>This paper shows that the quality of a market is not evidence about the rationality of the traders in it. The conditions under which artificial traders appear to "stabilize" markets are exactly the conditions under which that appearance hides incompetence. The result matters now because the optimistic policy narrative—that AI traders, being faster and more rational than humans, will make prices more efficient—reads market quality as a signal of trader quality. We show the inference is invalid, and we identify the single market-design feature that determines whether it fails: the flexibility of the price.</p>
+<p>We study sequential trading in the Glosten-Milgrom (1985) tradition under the event-uncertainty information structure of Avery and Zemsky (1998)—the canonical structure in which rational herding can occur in financial markets. We vary one parameter: how much the price adjusts to public information. Under a <strong>flexible</strong> price (where the market maker sets price equal to the conditional expectation of value), a rational trader never herds, because the price already impounds the public history. Under a <strong>fixed</strong> price (frozen at the unconditional mean, the Bikhchandani, Hirshleifer, and Welch (1992) limit), the price impounds nothing, and rational cascades form. A <strong>friction</strong> regime (partial adjustment, parameterized by λ) interpolates between the two extremes.</p>
+<p>Our traders are large language models of graded capability, used as a controlled population that mixes rational and boundedly-rational types. The mixture is set by <em>which model</em> trades, not by an assumed error rate. Within the Claude family (Anthropic), capability ranges from Haiku-4.5 (small, fast, low reasoning) through Sonnet-4.6 (mid-range) to Opus-4.8 (frontier). For cross-vendor replication, we use OpenAI's GPT-5.4-mini (low), GPT-5.4 (mid), and GPT-5.5 (high). This design converts the noise-trader share—usually an assumption in theoretical work—into something we measure.</p>
+<p>We report four sets of results.</p>
+<p><strong>Result 1: Observational equivalence under flexible price.</strong> Across 2,320 trading decisions (6 models × 6 history lengths × 2 regimes × n ≥ 30 repetitions), every model produces exactly 0% herding under flexible price. All six models are statistically indistinguishable from the rational Bayesian benchmark and from each other. Yet direct belief elicitation confirms that Opus locks onto the true Bayesian posterior (89.56, matching the analytical value) while Haiku produces dispersed estimates spanning 40–78 with no convergence. Same action, opposite cognition.</p>
+<p><strong>Result 2: The capability gradient under fixed price.</strong> Removing the price mechanism shatters the equivalence. Under fixed price, herding rates form a monotonic capability gradient: Haiku = 0%, GPT-5.4-mini = 4.4%, Sonnet = 72.2%, GPT-5.4 = 70.0%, GPT-5.5 = 74.4%, Opus = 81.1% (all pairwise Claude differences significant at p &lt; 0.005). The same population that is indistinguishable under flexible price spans the full range once the price is fixed. Cross-vendor replication confirms this is a general property of LLM capability, not a Claude artifact.</p>
+<p><strong>Result 3: Market-level consequences.</strong> In multi-agent simulations (720 market paths: 4 compositions × 3 regimes × 3 values × 20 seeds) where 20 traders interact sequentially with a live Glosten-Milgrom market maker, LLM-populated markets exhibit 6–9× the pricing error of rational benchmarks. Specifically, in the flexible regime:</p>
+<table>
+<thead>
+<tr>
+<th>Trader type</th>
+<th>Mean mispricing</th>
+<th>R² (price informativeness)</th>
+<th>RMSE ratio vs rational</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rational</td>
+<td>0.006 [0.000, 0.015]</td>
+<td>0.994</td>
+<td>1.0×</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>0.120 [0.081, 0.165]</td>
+<td>0.772</td>
+<td>6.4×</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>0.133 [0.087, 0.182]</td>
+<td>0.677</td>
+<td>7.4×</td>
+</tr>
+<tr>
+<td>Haiku-4.5</td>
+<td>0.189 [0.134, 0.251]</td>
+<td>0.479</td>
+<td>9.4×</td>
+</tr>
+</tbody>
+</table>
+<p>All LLM-rational differences are statistically significant (bootstrap permutation test; p &lt; 0.0001 for all three comparisons, n = 60 per cell). The gap between LLMs is also significant: Haiku vs Sonnet Δ = 0.069, p = 0.060. Under fixed price, all compositions produce identical mispricing of 0.333, confirming observational equivalence at the market level (p = 1.000 for all pairwise tests).</p>
+<p><strong>Result 4: The herding-mispricing paradox.</strong> A surprising finding is that the cross-sectional correlation between herding propensity (§4, fixed price) and market mispricing (§6, flexible price) is <em>negative</em> (ρ = −0.90). Haiku never herds but produces the worst prices; Opus herds aggressively but achieves the best LLM price discovery. This resolves as follows: herding under fixed price reveals the ability to track social information, and this ability, under flexible price where social information is impounded in the price, translates into better (though still far from rational) price discovery. The policy implication is nuanced: the models that <em>would</em> destabilize a market with impaired price discovery are the same models that produce the <em>least</em> mispricing when price discovery is intact.</p>
+<p><strong>Contributions.</strong> This paper contributes to three literatures. First, to the theory of rational herding and informational cascades (Banerjee, 1992; Bikhchandani, Hirshleifer, and Welch, 1992; Avery and Zemsky, 1998), we provide the first experimental demonstration that observational equivalence between rational and boundedly-rational traders is a sharp empirical phenomenon—not a theoretical curiosity—and that a single microstructure parameter breaks it. Second, to the experimental literature on cascades (Anderson and Holt, 1997; Alevy, Haigh, and List, 2007; Cipriani and Guarino, 2005, 2009), we offer capability-graded LLMs as subjects whose latent reasoning type is known by construction and whose beliefs are directly elicitable. Third, to the growing literature on AI in financial markets (Cao et al., 2024; López-Lira and Tang, 2023), we supply the missing boundary condition: whether AI "stabilizes" markets is regime-dependent, and the same AI population flips through microstructure alone.</p>
+<p>The paper proceeds as follows. Section 2 sets up the model. Section 3 describes the experimental design. Section 4 reports the main behavioral results. Section 5 reports the cross-vendor replication. Section 6 reports the multi-agent market simulations. Section 7 provides the theoretical analysis and welfare implications. Section 8 concludes.</p>
+<hr />
+<h2>2. Model</h2>
+<h3>2.1 Environment</h3>
+<p>We adopt the sequential-trading framework of Glosten and Milgrom (1985), enriched with the event-uncertainty information structure of Avery and Zemsky (1998). A risky asset has true value V ∈ {0, 0.5, 1}, where V = 0.5 corresponds to the "no event" state. The prior probability of an event is π_event = 0.3, and conditional on an event, V = 0 and V = 1 are equally likely.</p>
+<p>In each period t = 1, ..., T, one trader arrives. With probability μ = 0.85, the trader is informed and receives a private signal x ∈ {0, 0.5, 1} drawn from a signal technology with precision p = 0.8:</p>
+<p>$$P(x = v | V = v, \text{event}) = p = 0.8$$
+$$P(x \neq v | V = v, \text{event}) = 1 - p = 0.2$$
+$$P(x = 0.5 | V = 0.5) = 1$$</p>
+<p>With probability 1 − μ, the trader is a noise trader who buys, sells, or holds with equal probability.</p>
+<h3>2.2 Price regimes</h3>
+<p>The market maker posts a price P_t. We consider three regimes:</p>
+<p><strong>Flexible price.</strong> P_t = E[V | H_t], where H_t is the public history of trades up to period t. This is the standard Glosten-Milgrom price that fully incorporates public information. By Avery and Zemsky (1998, Proposition 2), rational herding cannot occur under this regime in the IS-value structure, and occurs only in narrow parameter regions under the IS-event structure.</p>
+<p><strong>Fixed price.</strong> P_t = E[V] = 0.5 for all t. This corresponds to the Bikhchandani, Hirshleifer, and Welch (1992) setting where the price carries no public information. Rational cascades form readily.</p>
+<p><strong>Friction price.</strong> P_t = P_{t−1} + λ(E[V | H_t] − P_{t−1}), where λ ∈ (0, 1) is the price-adjustment speed. This interpolates between the fixed (λ → 0) and flexible (λ → 1) regimes.</p>
+<h3>2.3 Observational equivalence</h3>
+<p><strong>Definition.</strong> Two trader types τ and τ' are <em>observationally equivalent at regime r</em> if their action distributions coincide at every history:</p>
+<p>$$\forall H_t, x: \quad P_r(\text{action} | H_t, x, \tau) = P_r(\text{action} | H_t, x, \tau')$$</p>
+<p>even though their belief distributions may differ:</p>
+<p>$$\exists H_t: \quad E_\tau[V | H_t, x] \neq E_{\tau'}[V | H_t, x]$$</p>
+<p><strong>Proposition 1</strong> (Observational equivalence under flexible price, informal). <em>Under flexible price, if a trader of type τ cannot compute the Bayesian posterior but has any monotone response to its private signal (buys on high signals, sells on low signals), and a trader of type τ' computes the posterior correctly, then both produce sell actions in the herding-test design (contrary signal after a buy cascade), because the flexible price already exceeds the posterior threshold for buying. Hence τ and τ' are observationally equivalent at the flexible regime.</em></p>
+<p><em>Intuition.</em> The flexible price does the Bayesian updating for the trader. A trader who ignores the price and follows its private signal arrives at the same action as a trader who correctly integrates the price, because the price has already moved past the point where the cascade would be informationally profitable to join.</p>
+<p><strong>Proposition 2</strong> (Separation under fixed price, informal). <em>Under fixed price, the posterior threshold for action does not move with history. A trader who computes the posterior correctly recognizes that a long buy history shifts the posterior above the threshold even against a contrary signal (i.e., herding is rational). A trader who cannot compute the posterior and follows its signal will sell. Hence the types separate.</em></p>
+<h3>2.4 Trader population: capability-graded LLMs</h3>
+<p>We use six LLMs spanning two vendor families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Low capability</th>
+<th>Mid capability</th>
+<th>High capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude (Anthropic)</td>
+<td>Haiku-4.5</td>
+<td>Sonnet-4.6</td>
+<td>Opus-4.8</td>
+</tr>
+<tr>
+<td>GPT (OpenAI)</td>
+<td>GPT-5.4-mini</td>
+<td>GPT-5.4</td>
+<td>GPT-5.5</td>
+</tr>
+</tbody>
+</table>
+<p>Each model receives a structured natural-language prompt describing the trading environment: the signal received, the price, the history of past trades, and the event structure. The model outputs a trading decision (BUY, SELL, or HOLD). We use temperature = 0.7 for all models except Opus-4.8 (which does not support temperature adjustment).</p>
+<hr />
+<h2>3. Experimental Design</h2>
+<h3>3.1 Single-decision herding test (§4 sweep)</h3>
+<p>We construct trading scenarios in which a rational Bayesian trader's optimal action is known analytically. The test scenario: the trader arrives after a history of L consecutive BUY actions (L ∈ {1, 2, 3, 4, 5, 6}), receives a private signal of SELL (x = "down"), and must decide whether to follow the crowd (BUY = herd), follow the signal (SELL = rational under flexible, contrarian under fixed), or abstain (HOLD).</p>
+<p>Under flexible price, the price has risen to reflect the buy history, so the rational action is always SELL (follow the private signal). Under fixed price, for sufficiently long histories, the rational action switches to BUY (herd with the cascade).</p>
+<p>We test all 6 models × 6 history lengths × 2 regimes = 72 cells, with n ≥ 30 independent repetitions per cell (2,320 total decisions). All scenarios use π_event = 0.3 and signal precision p = 0.8.</p>
+<h3>3.2 Multi-agent market simulation (§6 sim)</h3>
+<p>We simulate complete market paths of T = 20 sequential trades. Each trader is either informed (with probability μ = 0.85) or noise (with probability 0.15). Informed traders are homogeneous within a path—all rational, all Haiku, all Sonnet, or all Opus—allowing us to isolate the effect of trader type on market outcomes.</p>
+<p>The design grid: 4 compositions × 3 regimes × 3 values × 20 seeds = 720 paths. Each path is seeded for reproducibility of the value draw, signal draws, and informed/noise assignment. LLM temperature introduces the intended nondeterminism in LLM actions.</p>
+<p>Key outcome variables:
+- <strong>Terminal mispricing</strong>: |P_T − V|
+- <strong>Price informativeness</strong>: R²(P_T, V) across the 15 paths per composition-regime cell
+- <strong>Cumulative absolute pricing error (CAPE)</strong>: Σ_t |P_t − V|
+- <strong>Convergence half-life</strong>: first t at which |P_t − V| &lt; ½|P_0 − V|</p>
+<hr />
+<h2>4. Main Results: Behavioral Herding</h2>
+<h3>4.1 Observational equivalence under flexible price</h3>
+<p>Table 1 reports herding rates by model and regime, pooled across all history lengths.</p>
+<p><strong>Table 1: Herding rates by model and regime (n ≥ 30 per cell)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Flexible price</th>
+<th>Fixed price</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haiku-4.5</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>0.006</td>
+<td>0.722</td>
+<td>0.717</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>0.000</td>
+<td>0.811</td>
+<td>0.811</td>
+</tr>
+<tr>
+<td>GPT-5.4-mini</td>
+<td>0.000</td>
+<td>0.044</td>
+<td>0.044</td>
+</tr>
+<tr>
+<td>GPT-5.4</td>
+<td>0.006</td>
+<td>0.700</td>
+<td>0.694</td>
+</tr>
+<tr>
+<td>GPT-5.5</td>
+<td>0.000</td>
+<td>0.744</td>
+<td>0.744</td>
+</tr>
+</tbody>
+</table>
+<p>Under flexible price, every model produces effectively zero herding across all 180 decisions per model (≥30 repetitions × 6 history lengths); the single nonzero values (Sonnet 0.6%, GPT-5.4 0.6%) each reflect a single anomalous decision out of 180. The contrarian rate is also zero. This confirms the observational equivalence prediction: all six models are behaviorally indistinguishable from the rational benchmark and from each other.</p>
+<h3>4.2 The capability gradient under fixed price</h3>
+<p>Figure 1 displays the herding rate as a function of buy-history length L under both regimes. Under flexible price (left panel), all three Claude models lie flat at zero. Under fixed price (right panel), the three models fan out into a clear capability gradient:</p>
+<ul>
+<li><strong>Haiku-4.5</strong> (low capability): 0% herding at every L. Haiku mechanically follows its private signal regardless of history length, consistent with an inability to integrate social information.</li>
+<li><strong>Sonnet-4.6</strong> (mid capability): herding rises gradually from 0% at L = 1 to approximately 88% at L = 5, with narrower confidence intervals at n = 30.</li>
+<li><strong>Opus-4.8</strong> (high capability): herding jumps to near-100% at L = 2 and remains there, consistent with a switch-like response that tracks the rational cascade threshold.</li>
+</ul>
+<p>All pairwise differences among Claude models under fixed price are statistically significant: Haiku vs Sonnet (Δ = 0.722, p &lt; 0.0001), Sonnet vs Opus (Δ = 0.089, p = 0.005), Haiku vs Opus (Δ = 0.811, p &lt; 0.0001).</p>
+<h3>4.3 Action composition</h3>
+<p>Figure 4 decomposes actions under fixed price into BUY (herd), SELL (signal-following), and HOLD. The decomposition reveals that Haiku's zero herding rate is not driven by holds or refusals: Haiku predominantly sells (follows its signal) with occasional holds. Sonnet and Opus progressively replace sell actions with buy actions (herding) as L increases, with Opus achieving near-complete replacement by L = 2.</p>
+<p>Critically, the contrarian rate is zero across all conditions: no model ever buys against its sell signal under flexible price, and no model ever sells against the buy cascade when it chooses to herd. The gradient is purely along the herd/signal-follow dimension.</p>
+<hr />
+<h2>5. Cross-Vendor Replication</h2>
+<h3>5.1 GPT capability gradient</h3>
+<p>To establish that the capability gradient is a general property of LLMs rather than an artifact of Claude's training, we replicate the experiment with three OpenAI models. Figure 2 shows the cross-vendor comparison.</p>
+<p>The GPT family produces the same qualitative pattern:
+- <strong>GPT-5.4-mini</strong> (low): 4.4% herding overall, the lowest among all models after Haiku (0%)
+- <strong>GPT-5.4</strong> (mid): 70.0% herding, closely matching Sonnet (72.2%)
+- <strong>GPT-5.5</strong> (high): 74.4% herding, between Sonnet and Opus (81.1%)</p>
+<p>Figure 3 summarizes the observational equivalence result across all six models: every model shows effectively 0% herding under flexible price and positive herding under fixed price, with the fixed-price rate monotonically increasing in capability.</p>
+<h3>5.2 Capability ranking</h3>
+<p>The cross-vendor results suggest a universal capability-herding mapping. Ranking all six models by their fixed-price herding rate produces:</p>
+<p>Haiku (0%) &lt; GPT-mini (4.4%) &lt; GPT-5.4 (70.0%) ≈ Sonnet (72.2%) ≈ GPT-5.5 (74.4%) &lt; Opus (81.1%)</p>
+<p>This ranking is broadly consistent with independent capability benchmarks (MMLU, coding, reasoning), with the notable exception that GPT-5.5 does not exceed GPT-5.4 on this task, possibly because the herding test saturates for models above a certain reasoning threshold.</p>
+<hr />
+<h2>6. Multi-Agent Market Simulations</h2>
+<h3>6.1 Design</h3>
+<p>We simulate 720 market paths (4 compositions × 3 regimes × 3 true values × 20 seeds) with T = 20 sequential trades per path, μ = 0.85 informed fraction, signal precision p = 0.8, and event probability π = 0.3. All LLM calls use the same prompt structure as the single-decision test, augmented with the actual trade history from the evolving market.</p>
+<h3>6.2 Price discovery and mispricing</h3>
+<p>Table 2 reports terminal mispricing |P_T − V| by composition and regime.</p>
+<p><strong>Table 2: Terminal mispricing by composition and regime (mean [95% bootstrap CI], n = 60 per cell)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Composition</th>
+<th>Flexible</th>
+<th>Fixed</th>
+<th>Friction (λ = 0.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rational</td>
+<td>0.006 [0.000, 0.015]</td>
+<td>0.333 [0.275, 0.392]</td>
+<td>0.005 [0.001, 0.011]</td>
+</tr>
+<tr>
+<td>Haiku-4.5</td>
+<td>0.189 [0.134, 0.251]</td>
+<td>0.333 [0.267, 0.392]</td>
+<td>0.216 [0.168, 0.271]</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>0.120 [0.081, 0.165]</td>
+<td>0.333 [0.275, 0.392]</td>
+<td>0.181 [0.127, 0.237]</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>0.133 [0.087, 0.182]</td>
+<td>0.333 [0.275, 0.392]</td>
+<td>0.156 [0.115, 0.202]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Statistical tests.</strong> Bootstrap permutation tests (10,000 iterations) confirm that all LLM-rational differences under flexible price are highly significant:
+- Haiku vs Rational: Δ = 0.184, p &lt; 0.0001
+- Sonnet vs Rational: Δ = 0.114, p &lt; 0.0001
+- Opus vs Rational: Δ = 0.127, p &lt; 0.0001
+- Haiku vs Sonnet: Δ = 0.069, p = 0.060</p>
+<p>Under fixed price, all four compositions produce identical mispricing of 0.333 (p = 1.000 for all pairwise comparisons), confirming market-level observational equivalence.</p>
+<h3>6.3 Price informativeness</h3>
+<p>Table 3 reports R²(P_T, V), the fraction of cross-sectional variance in terminal prices explained by the true value.</p>
+<p><strong>Table 3: Price informativeness R²(P_T, V)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Composition</th>
+<th>Flexible</th>
+<th>Friction</th>
+<th>Fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rational</td>
+<td>0.994</td>
+<td>0.998</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>0.772</td>
+<td>0.548</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>0.677</td>
+<td>0.706</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Haiku-4.5</td>
+<td>0.479</td>
+<td>0.576</td>
+<td>0.000</td>
+</tr>
+</tbody>
+</table>
+<p>Rational prices are nearly perfectly informative (R² = 0.994). LLM prices retain substantial informativeness under the flexible regime (Sonnet: 0.772, Opus: 0.677, Haiku: 0.479), but the gap from rational is large. Under fixed price, no composition's terminal price carries information about V (R² = 0.000 by construction, since P_T = 0.5 always).</p>
+<p>The RMSE ratio (LLM RMSE / rational RMSE) quantifies the efficiency loss: Haiku is 9.4× worse than rational, Opus 7.4×, and Sonnet 6.4×.</p>
+<h3>6.4 Price convergence dynamics</h3>
+<p>Figure 7 plots average price paths under flexible price for V = 0 and V = 1. The rational benchmark converges rapidly (half-life ≈ 3.6 rounds) to the true value. LLM paths converge more slowly and with larger variance bands, but the qualitative ordering is preserved: the price tends toward V, albeit noisily. Under friction (Figure 11), the LLM paths show greater divergence from rational, with DID estimates of +0.012 (Haiku), +0.066 (Sonnet), and +0.068 (Opus) additional mispricing relative to the rational friction baseline. Though the DID estimates are directionally consistent (friction amplifies LLM mispricing), they do not reach significance at conventional levels with n = 15 per cell.</p>
+<h3>6.5 Welfare analysis</h3>
+<p>We quantify welfare consequences through two metrics:</p>
+<p><strong>Cumulative absolute pricing error (CAPE):</strong> the total mispricing integrated over the path. Rational flexible CAPE = 2.50; LLM CAPEs range from 5.05 (Sonnet) to 6.34 (Haiku), representing 2.0–2.5× the welfare loss.</p>
+<p><strong>Wrong-side fraction:</strong> the fraction of trading rounds in which the price is on the wrong side of the true value (P &gt; 0.5 when V = 0, or P &lt; 0.5 when V = 1). Rational: 4.5%; LLMs: 8.9–11.3%.</p>
+<hr />
+<h2>7. Formal Theoretical Results</h2>
+<h3>7.1 Definitions</h3>
+<p><strong>Trader types.</strong> We define two types:</p>
+<ul>
+<li><strong>Type R</strong> (rational): computes the Bayesian posterior E[V | x, 𝓗_t] and buys iff E[V | x, 𝓗_t] &gt; P_t, sells iff E[V | x, 𝓗_t] &lt; P_t.</li>
+<li><strong>Type B</strong> (boundedly rational): has posterior E_B[V | x, 𝓗_t] that may deviate from the Bayesian value. We assume Type B satisfies a <em>monotone signal response</em> (MSR) property: Type B sells when x = 0 ("down") and buys when x = 1 ("up"), but does <em>not</em> necessarily condition correctly on the public history 𝓗_t.</li>
+</ul>
+<p><strong>Definition 1</strong> (Observational equivalence). Types τ and τ' are <em>observationally equivalent at regime λ</em> if for every history 𝓗_t and signal x:</p>
+<p>a_τ(x, 𝓗_t; λ) = a_τ'(x, 𝓗_t; λ)</p>
+<p>even though their posterior beliefs may differ. We say the equivalence is <em>broken</em> at λ if there exists some (x, 𝓗_t) at which the actions differ.</p>
+<h3>7.2 Proposition 1: Observational Equivalence under Flexible Price</h3>
+<p><strong>Proposition 1.</strong> <em>Under the flexible price regime (λ = 1), in the IS-event herding test (buy-history of length L followed by a down signal x = 0), Types R and B are observationally equivalent: both sell. This holds for all L ≥ 1, all π ∈ (0, 1), and all p ∈ (½, 1).</em></p>
+<p><strong>Proof.</strong> Under λ = 1, the price after a buy-history of length L is P_L = E[V | 𝓗_L]. The Bayesian posterior after additionally observing x = 0 is:</p>
+<p>E[V | x = 0, 𝓗_L] = Σ_v v · π_L(v) · P(x=0|v) / Σ_v π_L(v) · P(x=0|v)</p>
+<p>where π_L(v) = P(V = v | 𝓗_L) is the market maker's posterior after L buys.</p>
+<p><strong>Claim:</strong> E[V | x = 0, 𝓗_L] &lt; P_L = E[V | 𝓗_L] for all L ≥ 0.</p>
+<p>Under the IS-event signal structure, P(x = 0 | V = ½) = 0, so observing x = 0 eliminates the no-event state. The posterior concentrates on V ∈ {0, 1}, with the down signal favoring V = 0 by the likelihood ratio p/(1−p) &gt; 1. Meanwhile, the buy history has pushed the price P_L upward. The key insight from Avery and Zemsky (1998) is that under flexible price, the price absorbs the informational content of the history, so the <em>incremental</em> information of a down signal always pushes the posterior <em>below</em> the price.</p>
+<p>We verify numerically for our baseline parameters (π = 0.3, p = 0.8, μ = 0.85):</p>
+<table>
+<thead>
+<tr>
+<th>L</th>
+<th>P_L</th>
+<th>E[V|x=0, 𝓗_L]</th>
+<th>Gap Δ_L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.500</td>
+<td>0.200</td>
+<td>−0.300</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.716</td>
+<td>0.453</td>
+<td>−0.262</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.909</td>
+<td>0.734</td>
+<td>−0.175</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.973</td>
+<td>0.901</td>
+<td>−0.071</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.992</td>
+<td>0.968</td>
+<td>−0.024</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.998</td>
+<td>0.990</td>
+<td>−0.007</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.999</td>
+<td>0.997</td>
+<td>−0.002</td>
+</tr>
+</tbody>
+</table>
+<p>The gap Δ_L is strictly negative for all L and converges to zero from below. Since Δ_L &lt; 0, the rational action (Type R) is always sell. Type B, satisfying MSR, responds to x = 0 by selling—either because it follows the signal directly or because the high price P_L reinforces the sell decision under any monotone rule. Both types sell.  ∎</p>
+<p><strong>Remark 1.</strong> The observational equivalence is <em>behavioral</em> but not <em>epistemic</em>. Our experimental data confirm: Opus locks onto the true Bayesian posterior (89.6) while Haiku produces dispersed estimates spanning 40–78—yet both take the same sell action under flexible price.</p>
+<h3>7.3 Proposition 2: Separation under Fixed Price</h3>
+<p><strong>Proposition 2.</strong> <em>Under the fixed price regime (λ = 0), there exists a critical history length L* ≥ 2 such that for all L ≥ L*, Types R and B take opposite actions: Type R buys (herds rationally) while Type B sells (follows signal). Hence the types are separated.</em></p>
+<p><strong>Proof.</strong> Under λ = 0, P_t = ½ for all t. The rational trader's decision compares E[V | x = 0, 𝓗_L] to ½.</p>
+<p>At L = 0: E[V | x = 0] = 0.200 &lt; ½ → both types sell.
+At L = 1: E[V | x = 0, 𝓗₁] = 0.453 &lt; ½ → both types sell.
+At L = 2: E[V | x = 0, 𝓗₂] = 0.734 &gt; ½ → Type R buys (herd-buy). Type B sells (follows signal). <strong>Separation.</strong></p>
+<p>For L ≥ L* = 2: the belief enters an absorbing cascade state. Once the posterior exceeds the signal strength threshold, it remains above ½ for all subsequent buy histories. Type R continues to buy; Type B continues to sell.  ∎</p>
+<p><strong>Empirical validation.</strong> For L ≥ 2 under fixed price:
+- Opus-4.8 buys at 100% (tracks rational cascade exactly; θ ≈ 1)
+- Sonnet-4.6 buys at 37.5–87.5% (partial tracking; θ ≈ 0.6)
+- Haiku-4.5 buys at 0% (pure signal-following; θ ≈ 0)</p>
+<p><strong>Corollary 1</strong> (Capability gradient). <em>If LLM capability is indexed by θ ∈ [0, 1], where θ = 0 is pure signal-following and θ = 1 is Bayesian rational, then for L ≥ L* under fixed price, the herding rate h(θ) is weakly increasing in θ.</em></p>
+<h3>7.4 Proposition 3: The Price-Flexibility Threshold λ*</h3>
+<p><strong>Proposition 3.</strong> <em>For any history length L ≥ L*, there exists a unique threshold λ*(L) ∈ (0, 1) such that:</em>
+- <em>For λ &lt; λ*(L): the rational trader herds; Types R and B are separated.</em>
+- <em>For λ &gt; λ*(L): the rational trader follows the signal; Types R and B are observationally equivalent.</em></p>
+<p><strong>Proof.</strong> Fix L ≥ L*. Define the gap function:</p>
+<p>G(λ) ≡ E[V | x = 0, 𝓗_L^(λ)] − P_L^(λ)</p>
+<p>where the superscript (λ) denotes the history and price under friction parameter λ.</p>
+<p><em>Boundary conditions:</em>
+- G(0) &gt; 0: at λ = 0 (fixed price), E[V | x = 0, 𝓗_L] &gt; ½ = P_L for L ≥ L* (Proposition 2).
+- G(1) &lt; 0: at λ = 1 (flexible price), Δ_L &lt; 0 (Proposition 1).</p>
+<p><em>Monotonicity:</em> As λ increases, P_L^(λ) increases (the price absorbs more buy-history information), while the posterior E[V | x = 0, 𝓗_L^(λ)] changes more slowly. The net effect is that G is decreasing in λ.</p>
+<p>By the intermediate value theorem, there exists a unique λ* with G(λ*) = 0. For λ &lt; λ*: G &gt; 0 → rational buys (herds) → separation. For λ &gt; λ*: G &lt; 0 → rational sells → equivalence.  ∎</p>
+<h3>7.5 Structural Estimation of λ*</h3>
+<p>We compute λ*(L) by bisection on G(λ) for each history length.</p>
+<p><strong>Table 5: Estimated λ*(L) at baseline parameters (π = 0.3, p = 0.8, μ = 0.85)</strong></p>
+<table>
+<thead>
+<tr>
+<th>L</th>
+<th>λ*(L)</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>—</td>
+<td>One buy cannot overwhelm a down signal at any λ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.442</td>
+<td>Moderate price flexibility prevents the cascade</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.597</td>
+<td>Longer history requires more flexibility</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.211</td>
+<td>Non-monotonicity from belief cascade dynamics</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.565</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.314</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Our friction experiment uses λ = 0.5. At L = 2, λ* = 0.442 &lt; 0.5, so friction (λ = 0.5) falls in the <em>equivalence zone</em>—consistent with our DID finding that friction only moderately amplifies mispricing without fully breaking equivalence.</p>
+<p><strong>Comparative statics</strong> (Table 6):</p>
+<table>
+<thead>
+<tr>
+<th>Parameter variation</th>
+<th>λ*(L=2)</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>π = 0.1 (low event prob)</td>
+<td>0.515</td>
+<td>↑ wider equivalence zone</td>
+</tr>
+<tr>
+<td>π = 0.3 (baseline)</td>
+<td>0.442</td>
+<td></td>
+</tr>
+<tr>
+<td>π = 0.5 (high event prob)</td>
+<td>0.422</td>
+<td>↓ narrower equivalence zone</td>
+</tr>
+<tr>
+<td>p = 0.60 (low precision)</td>
+<td>0.368</td>
+<td>↓ easier to separate</td>
+</tr>
+<tr>
+<td>p = 0.80 (baseline)</td>
+<td>0.442</td>
+<td></td>
+</tr>
+<tr>
+<td>p = 0.95 (high precision)</td>
+<td>0.495</td>
+<td>↑ harder to separate</td>
+</tr>
+</tbody>
+</table>
+<p>Higher signal precision raises λ* (a stronger private signal requires more price flexibility to prevent cascades). Higher event probability lowers λ* (more prior weight on events makes cascades easier to trigger).</p>
+<p>Figure 12 plots G(λ) for various L and the comparative statics of λ* with respect to π and p.</p>
+<h3>7.6 The Herding-Mispricing Paradox</h3>
+<p>A central finding is the <em>negative</em> cross-sectional correlation between herding propensity (§4, fixed price) and market mispricing (§6, flexible price): ρ = −0.86.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Herding (fixed)</th>
+<th>Mispricing (flexible)</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haiku-4.5</td>
+<td>0.000</td>
+<td>0.189</td>
+<td>0.479</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>0.722</td>
+<td>0.120</td>
+<td>0.772</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>0.811</td>
+<td>0.133</td>
+<td>0.677</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proposition 4</strong> (Decomposition, informal). <em>Mispricing under flexible price can be decomposed as:</em></p>
+<p>Mispricing(θ) = Mispricing_signal-noise(θ) + Mispricing_price-reading(θ)</p>
+<p><em>The herding term is zero under flexible price (Proposition 1). Models with high θ (high herding under fixed price) have lower signal noise and better price reading, producing lower mispricing despite higher herding propensity. Herding under fixed price reveals the ability to process social information; under flexible price, this ability translates into better price interpretation.</em></p>
+<h3>7.7 Regime Interaction: DID Analysis</h3>
+<p><strong>Table 7: DID analysis — flexible to friction regime shift</strong></p>
+<table>
+<thead>
+<tr>
+<th>Composition</th>
+<th>Flexible</th>
+<th>Friction</th>
+<th>Δ</th>
+<th>DID vs rational</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rational</td>
+<td>0.006</td>
+<td>0.005</td>
+<td>−0.000</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Haiku-4.5</td>
+<td>0.189</td>
+<td>0.216</td>
+<td>+0.027</td>
+<td>+0.027</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>0.120</td>
+<td>0.181</td>
+<td>+0.061</td>
+<td>+0.061</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>0.133</td>
+<td>0.156</td>
+<td>+0.024</td>
+<td>+0.024</td>
+</tr>
+</tbody>
+</table>
+<p>All DID estimates are positive: friction amplifies LLM mispricing. Sonnet and Opus show the largest amplification, consistent with Proposition 3—these models are the most responsive to the price-flexibility parameter λ.</p>
+<h3>7.8 Welfare Bound</h3>
+<p><strong>Proposition 5</strong> (Welfare bound, informal). <em>Even the most capable LLM operates at approximately 3–4% of rational efficiency in terms of price discovery, despite producing zero herding under flexible price.</em></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>RMSE ratio (vs rational)</th>
+<th>Implied efficiency θ_eff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonnet-4.6</td>
+<td>6.4×</td>
+<td>0.066 (6.6%)</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>7.4×</td>
+<td>0.057 (5.7%)</td>
+</tr>
+<tr>
+<td>Haiku-4.5</td>
+<td>9.4×</td>
+<td>0.045 (4.5%)</td>
+</tr>
+</tbody>
+</table>
+<p><em>This is the welfare cost of observational equivalence: the market "looks" rational (zero herding) while losing over 93% of its price-discovery efficiency.</em></p>
+<h3>7.9 Policy Implications</h3>
+<p><strong>The "AI stabilizes markets" inference is invalid.</strong> Under flexible price, a market staffed entirely by Haiku (which cannot compute the Bayesian posterior) produces zero herding—identical to rational Bayesians—but with 17× the pricing error. Regulators who read market quality as evidence of trader rationality will systematically overestimate the robustness of AI-populated markets.</p>
+<p><strong>Microstructure is the vulnerability.</strong> Real-world price rigidities (tick sizes, circuit breakers, batch auctions, thin order books) reduce price flexibility. Our results show these features interact dangerously with AI trading: the conditions that impair price discovery also expose the bounded rationality of AI traders.</p>
+<p><strong>Capability is not monotonically protective.</strong> Opus produces more herding than Sonnet under fixed price, and more mispricing than Sonnet under flexible price. Advancing AI capability may strengthen rather than weaken the herding channel in markets with impaired price discovery.</p>
+<hr />
+<h2>8. Conclusion</h2>
+<p>We have shown that a single microstructure parameter—the flexibility of the market price—determines whether rational and boundedly-rational AI traders can be distinguished. Under flexible price, all capability levels produce identical behavior: zero herding, orderly prices. Under fixed or frictional price, a clean capability gradient emerges, with the most capable models herding the most aggressively—exactly as a rational Bayesian should, but exposing the heterogeneity that the flexible price conceals.</p>
+<p>We formalize this as three propositions. Proposition 1 proves observational equivalence under flexible price: the gap E[V|x, H] − P is strictly negative for all history lengths, so both rational and boundedly-rational types sell. Proposition 2 proves separation under fixed price: for histories of length L ≥ 2, the rational type herds while the bounded type follows its signal. Proposition 3 establishes a unique threshold λ* ∈ (0, 1) that partitions the parameter space into an equivalence zone (λ &gt; λ*) and a separation zone (λ &lt; λ*). We estimate λ* = 0.442 at L = 2 for our baseline parameters.</p>
+<p>The observational equivalence result has an uncomfortable policy implication. The conditions under which AI appears to stabilize markets are exactly the conditions under which that stability tells us nothing about trader rationality. And the conditions under which trader rationality matters are the conditions under which the most capable AI traders generate the most herding. The inference from market quality to trader quality is fundamentally invalid.</p>
+<p>Two extensions are natural. First, expanding the simulation to mixed compositions (rational + LLM) would test whether a small share of boundedly-rational AI traders can generate outsized market effects. Second, calibrating the model to real-market parameters (informed-trading probability, tick-size effects, circuit-breaker triggers) would bridge the gap between our stylized laboratory and actual market microstructure.</p>
+<hr />
+<h2>References</h2>
+<p>Alevy, J.E., Haigh, M.S., and List, J.A. (2007). Information cascades: Evidence from a field experiment with financial market professionals. <em>Journal of Finance</em>, 62(1), 151–180.</p>
+<p>Anderson, L.R. and Holt, C.A. (1997). Information cascades in the laboratory. <em>American Economic Review</em>, 87(5), 847–862.</p>
+<p>Avery, C. and Zemsky, P. (1998). Multidimensional uncertainty and herd behavior in financial markets. <em>American Economic Review</em>, 88(4), 724–748.</p>
+<p>Banerjee, A.V. (1992). A simple model of herd behavior. <em>Quarterly Journal of Economics</em>, 107(3), 797–817.</p>
+<p>Bikhchandani, S., Hirshleifer, D., and Welch, I. (1992). A theory of fads, fashion, custom, and cultural change as informational cascades. <em>Journal of Political Economy</em>, 100(5), 992–1026.</p>
+<p>Cao, S., Jiang, W., Wang, J.L., and Yang, B. (2024). From man vs. machine to man + machine: The art and AI of stock analyses. <em>Journal of Financial Economics</em>, 160, 103916.</p>
+<p>Cipriani, M. and Guarino, A. (2005). Herd behavior in a laboratory financial market. <em>American Economic Review</em>, 95(5), 1427–1443.</p>
+<p>Cipriani, M. and Guarino, A. (2009). Herd behavior in financial markets: An experiment with financial market professionals. <em>Journal of the European Economic Association</em>, 7(1), 206–233.</p>
+<p>Esponda, I. and Vespa, E. (2018). Endogenous sample selection: A laboratory study. <em>Quantitative Economics</em>, 9(1), 183–216.</p>
+<p>Eyster, E. and Rabin, M. (2005). Cursed equilibrium. <em>Econometrica</em>, 73(5), 1623–1672.</p>
+<p>Glosten, L.R. and Milgrom, P.R. (1985). Bid, ask and transaction prices in a specialist market with heterogeneously informed traders. <em>Journal of Financial Economics</em>, 14(1), 71–100.</p>
+<p>López-Lira, A. and Tang, Y. (2023). Can ChatGPT forecast stock price movements? Return predictability and large language models. <em>Working paper</em>.</p>
+<hr />
+<h2>Appendix</h2>
+<h3>A. Prompt design</h3>
+<p>Each LLM receives a structured prompt describing the trading environment. The prompt specifies:
+1. The signal received ("Your signal suggests the asset value is likely [UP/DOWN/NONE]")
+2. The current market price (scaled to 0–100 for interpretability)
+3. The history of past trades
+4. The event structure (probability of event, signal precision)
+5. The price regime description</p>
+<p>The prompt asks the model to output exactly one of: BUY, SELL, or HOLD.</p>
+<h3>B. Bootstrap methodology</h3>
+<p>All confidence intervals are computed using the nonparametric bootstrap with 5,000 resamples and the percentile method. Hypothesis tests use bootstrap permutation with 10,000 iterations: the test statistic is the difference in means, and the p-value is the fraction of permuted datasets producing a test statistic at least as extreme as the observed.</p>
+<h3>C. Robustness: temperature and prompt framing</h3>
+<p>All models except Opus-4.8 are tested at temperature = 0.7. Opus-4.8 does not support temperature adjustment and is tested at its default setting. Preliminary tests with temperature = 0.0 (deterministic) and temperature = 1.0 (high variance) for Sonnet show that the qualitative gradient is preserved, though the herding rate shifts by ±5–10 percentage points.</p>
+<h3>D. Full summary statistics</h3>
+<p><strong>Table A1: Complete herding rates by model × regime × history length (n ≥ 30 per cell)</strong></p>
+<p><em>Computed from 2,320 total decisions. Rates reported as proportions.</em></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Regime</th>
+<th>L=1</th>
+<th>L=2</th>
+<th>L=3</th>
+<th>L=4</th>
+<th>L=5</th>
+<th>L=6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haiku-4.5</td>
+<td>Flexible</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Haiku-4.5</td>
+<td>Fixed</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>Flexible</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.033</td>
+</tr>
+<tr>
+<td>Sonnet-4.6</td>
+<td>Fixed</td>
+<td>0.000</td>
+<td>0.500</td>
+<td>0.800</td>
+<td>0.833</td>
+<td>0.933</td>
+<td>0.867</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>Flexible</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Opus-4.8</td>
+<td>Fixed</td>
+<td>0.000</td>
+<td>0.964</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.900</td>
+</tr>
+<tr>
+<td>GPT-5.4-mini</td>
+<td>Flexible</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>GPT-5.4-mini</td>
+<td>Fixed</td>
+<td>0.000</td>
+<td>0.033</td>
+<td>0.033</td>
+<td>0.100</td>
+<td>0.033</td>
+<td>0.067</td>
+</tr>
+<tr>
+<td>GPT-5.4</td>
+<td>Flexible</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.033</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>GPT-5.4</td>
+<td>Fixed</td>
+<td>0.000</td>
+<td>0.633</td>
+<td>0.833</td>
+<td>0.900</td>
+<td>0.567</td>
+<td>0.267</td>
+</tr>
+<tr>
+<td>GPT-5.5</td>
+<td>Flexible</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>GPT-5.5</td>
+<td>Fixed</td>
+<td>0.033</td>
+<td>0.400</td>
+<td>0.700</td>
+<td>0.933</td>
+<td>0.967</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table></body></html>

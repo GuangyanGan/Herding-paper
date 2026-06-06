@@ -1,0 +1,52 @@
+Sessions to run: 12 (of 36 total). Workers=1
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   661s] (1/12) claude_opus_4_8    sym gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1298s] (2/12) claude_opus_4_8    sym gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1928s] (3/12) claude_opus_4_8    sym gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  2565s] (4/12) claude_opus_4_8    asy gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  3241s] (5/12) claude_opus_4_8    asy gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  3921s] (6/12) claude_opus_4_8    asy gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  4508s] (7/12) claude_opus_4_8    sym loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  4901s] (8/12) claude_opus_4_8    sym loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  5568s] (9/12) claude_opus_4_8    sym loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+      RETRY 1/5 claude-opus-4-8: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      RETRY 1/5 claude-opus-4-8: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+      RETRY 1/5 claude-opus-4-8: SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')))
+      RETRY 1/5 claude-opus-4-8: SSLError: HTTPSConnectionPool(host='claude-proxy.myproxy.cc', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')))
+      RETRY 1/5 claude-opus-4-8: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[  6625s] (10/12) claude_opus_4_8    asy loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+      RETRY 1/5 claude-opus-4-8: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[  7378s] (11/12) claude_opus_4_8    asy loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_claude.py:243: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+      REFIRE claude-opus-4-8 asy loss s3 r6 p4
+      REFIRE claude-opus-4-8 asy loss s3 r6 p4
+      REFIRE claude-opus-4-8 asy loss s3 r6 p4
+      REFIRE claude-opus-4-8 asy loss s3 r6 p4
+      REFIRE claude-opus-4-8 asy loss s3 r6 p4
+      REFIRE claude-opus-4-8 asy loss s3 r6 p4
+[  8643s] (12/12) claude_opus_4_8    asy loss s3  rows=48
+
+DONE  rows=1728  elapsed=8643s  -> data/experiment_results_claude.csv
+parse_failed: 11

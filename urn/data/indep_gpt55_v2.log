@@ -1,0 +1,40 @@
+GPT-5.5 independent shards to run: 12. Workers=1
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   460s] (1/12) gpt_5_5 sym gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[   927s] (2/12) gpt_5_5 sym gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1407s] (3/12) gpt_5_5 sym gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  1828s] (4/12) gpt_5_5 asy gain s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  2232s] (5/12) gpt_5_5 asy gain s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  2657s] (6/12) gpt_5_5 asy gain s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  3139s] (7/12) gpt_5_5 sym loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  3619s] (8/12) gpt_5_5 sym loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  4024s] (9/12) gpt_5_5 sym loss s3  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  4462s] (10/12) gpt_5_5 asy loss s1  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+      RETRY 1/5: SSLError: HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Max retries exceeded with url: /v1/chat/completions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')))
+[  4875s] (11/12) gpt_5_5 asy loss s2  rows=48
+/Users/bytedance/Documents/Herding/urn/run_indep_gpt55.py:136: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "timestamp": datetime.utcnow().isoformat(),
+[  5337s] (12/12) gpt_5_5 asy loss s3  rows=48
+
+DONE  elapsed=5337s

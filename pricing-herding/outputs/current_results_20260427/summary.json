@@ -1,0 +1,300 @@
+{
+  "snapshot_date": "2026-04-27",
+  "repo_status": {
+    "pilot_complete": {
+      "n": 300,
+      "models": 5
+    },
+    "two_model_complete": {
+      "n": 1080,
+      "models": 2
+    },
+    "partial_clean_extension": {
+      "n": 1440,
+      "models": 4,
+      "counts_by_model": {
+        "llama_3b": 540,
+        "gemma_12b": 540,
+        "llama_70b": 270,
+        "gemma_27b": 90
+      }
+    },
+    "note": "Deck uses the audited local CSV/tables; paper/main.tex appears ahead of synchronized local outputs."
+  },
+  "pilot": {
+    "overall": {
+      "n": 300,
+      "bayesian": 70.7,
+      "accuracy": 59.0,
+      "cascade_total": 12.7,
+      "reverse": 7.7,
+      "cascade_possible": 29.0,
+      "realized_cascade": 43.7
+    },
+    "models": [
+      {
+        "key": "gpt_4o",
+        "label": "GPT-4o",
+        "n": 60,
+        "bayesian": 66.7,
+        "accuracy": 60.0,
+        "cascade_total": 15.0,
+        "reverse": 8.3,
+        "cascade_possible": 35.0,
+        "realized_cascade": 42.9
+      },
+      {
+        "key": "claude_35_sonnet",
+        "label": "Claude-3.5-Sonnet",
+        "n": 60,
+        "bayesian": 83.3,
+        "accuracy": 65.0,
+        "cascade_total": 21.7,
+        "reverse": 10.0,
+        "cascade_possible": 31.7,
+        "realized_cascade": 68.4
+      },
+      {
+        "key": "llama_3_70b",
+        "label": "LLaMA-3-70B",
+        "n": 60,
+        "bayesian": 78.3,
+        "accuracy": 58.3,
+        "cascade_total": 0.0,
+        "reverse": 0.0,
+        "cascade_possible": 21.7,
+        "realized_cascade": 0.0
+      },
+      {
+        "key": "gpt_4_turbo",
+        "label": "GPT-4-Turbo",
+        "n": 60,
+        "bayesian": 70.0,
+        "accuracy": 58.3,
+        "cascade_total": 18.3,
+        "reverse": 11.7,
+        "cascade_possible": 26.7,
+        "realized_cascade": 68.8
+      },
+      {
+        "key": "gemma2_9b",
+        "label": "Gemma-2-9B",
+        "n": 60,
+        "bayesian": 55.0,
+        "accuracy": 53.3,
+        "cascade_total": 8.3,
+        "reverse": 8.3,
+        "cascade_possible": 30.0,
+        "realized_cascade": 27.8
+      }
+    ],
+    "urns": [
+      {
+        "urn": "symmetric",
+        "n": 150,
+        "bayesian": 78.0,
+        "accuracy": 66.0,
+        "cascade_total": 9.3,
+        "reverse": 3.3,
+        "cascade_possible": 18.7,
+        "realized_cascade": 50.0
+      },
+      {
+        "urn": "asymmetric",
+        "n": 150,
+        "bayesian": 63.3,
+        "accuracy": 52.0,
+        "cascade_total": 16.0,
+        "reverse": 12.0,
+        "cascade_possible": 39.3,
+        "realized_cascade": 40.7
+      }
+    ]
+  },
+  "two_model": {
+    "overall": {
+      "n": 1080,
+      "bayesian": 53.9,
+      "accuracy": 48.7,
+      "cascade_total": 13.5,
+      "reverse": 8.4,
+      "cascade_possible": 28.4,
+      "realized_cascade": 47.6
+    },
+    "models": [
+      {
+        "key": "llama_3b",
+        "label": "Llama-3.2-3B",
+        "n": 540,
+        "bayesian": 56.5,
+        "accuracy": 49.4,
+        "cascade_total": 9.6,
+        "reverse": 5.9,
+        "cascade_possible": 23.9,
+        "realized_cascade": 40.3
+      },
+      {
+        "key": "gemma_12b",
+        "label": "Gemma-3-12B",
+        "n": 540,
+        "bayesian": 51.3,
+        "accuracy": 48.0,
+        "cascade_total": 17.4,
+        "reverse": 10.9,
+        "cascade_possible": 33.0,
+        "realized_cascade": 52.8
+      }
+    ],
+    "urns": [
+      {
+        "urn": "symmetric",
+        "n": 540,
+        "bayesian": 58.3,
+        "accuracy": 50.0,
+        "cascade_total": 9.3,
+        "reverse": 7.4,
+        "cascade_possible": 15.2,
+        "realized_cascade": 61.0
+      },
+      {
+        "urn": "asymmetric",
+        "n": 540,
+        "bayesian": 49.4,
+        "accuracy": 47.4,
+        "cascade_total": 17.8,
+        "reverse": 9.4,
+        "cascade_possible": 41.7,
+        "realized_cascade": 42.7
+      }
+    ],
+    "positions": [
+      {
+        "position": 1,
+        "bayesian": 53.3,
+        "accuracy": 51.1,
+        "cascade_total": 0.0,
+        "reverse": 0.0,
+        "cascade_possible": 0.0
+      },
+      {
+        "position": 2,
+        "bayesian": 63.3,
+        "accuracy": 50.6,
+        "cascade_total": 8.3,
+        "reverse": 4.4,
+        "cascade_possible": 15.6
+      },
+      {
+        "position": 3,
+        "bayesian": 46.7,
+        "accuracy": 48.3,
+        "cascade_total": 15.0,
+        "reverse": 8.9,
+        "cascade_possible": 31.7
+      },
+      {
+        "position": 4,
+        "bayesian": 54.4,
+        "accuracy": 46.1,
+        "cascade_total": 21.1,
+        "reverse": 12.2,
+        "cascade_possible": 42.2
+      },
+      {
+        "position": 5,
+        "bayesian": 52.8,
+        "accuracy": 51.7,
+        "cascade_total": 17.2,
+        "reverse": 11.1,
+        "cascade_possible": 36.7
+      },
+      {
+        "position": 6,
+        "bayesian": 52.8,
+        "accuracy": 44.4,
+        "cascade_total": 19.4,
+        "reverse": 13.9,
+        "cascade_possible": 44.4
+      }
+    ]
+  },
+  "clean_extension": {
+    "overall": {
+      "n": 1440,
+      "bayesian": 54.0,
+      "accuracy": 48.5,
+      "cascade_total": 13.3,
+      "reverse": 8.1,
+      "cascade_possible": 28.1,
+      "realized_cascade": 47.2
+    },
+    "models": [
+      {
+        "key": "llama_3b",
+        "label": "Llama-3.2-3B",
+        "n": 540,
+        "bayesian": 56.5,
+        "accuracy": 49.4,
+        "cascade_total": 9.6,
+        "reverse": 5.9,
+        "cascade_possible": 23.9,
+        "realized_cascade": 40.3
+      },
+      {
+        "key": "gemma_12b",
+        "label": "Gemma-3-12B",
+        "n": 540,
+        "bayesian": 51.3,
+        "accuracy": 48.0,
+        "cascade_total": 17.4,
+        "reverse": 10.9,
+        "cascade_possible": 33.0,
+        "realized_cascade": 52.8
+      },
+      {
+        "key": "gemma_27b",
+        "label": "Gemma-3-27B",
+        "n": 90,
+        "bayesian": 48.9,
+        "accuracy": 44.4,
+        "cascade_total": 15.6,
+        "reverse": 14.4,
+        "cascade_possible": 23.3,
+        "realized_cascade": 66.7
+      },
+      {
+        "key": "llama_70b",
+        "label": "Llama-3.3-70B",
+        "n": 270,
+        "bayesian": 56.3,
+        "accuracy": 49.3,
+        "cascade_total": 11.5,
+        "reverse": 4.8,
+        "cascade_possible": 28.5,
+        "realized_cascade": 40.3
+      }
+    ],
+    "urns": [
+      {
+        "urn": "symmetric",
+        "n": 630,
+        "bayesian": 57.0,
+        "accuracy": 49.2,
+        "cascade_total": 10.2,
+        "reverse": 8.4,
+        "cascade_possible": 16.3,
+        "realized_cascade": 62.1
+      },
+      {
+        "urn": "asymmetric",
+        "n": 810,
+        "bayesian": 51.7,
+        "accuracy": 48.0,
+        "cascade_total": 15.7,
+        "reverse": 7.9,
+        "cascade_possible": 37.3,
+        "realized_cascade": 42.1
+      }
+    ]
+  }
+}

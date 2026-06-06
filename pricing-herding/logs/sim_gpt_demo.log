@@ -1,0 +1,4 @@
+compositions=['gpt_54_mini']  cells todo=45 (already done=45)
+      ERR ReadTimeout: HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Read timed out. (read time
+      ERR RuntimeError: HTTP 502: {"error":{"message":"Upstream stream ended without a terminal response
+      ERR ReadTimeout: HTTPSConnectionPool(host='sub.ddpapi.top', port=443): Read timed out. (read time

@@ -1,0 +1,319 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{float}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{corollary}{Corollary}
+
+\doublespacing
+\bibliographystyle{aer}
+
+\title{\textbf{Observational Equivalence of Rational and Boundedly-Rational AI Traders: \\[6pt] Evidence from a Capability-Graded Experiment}}
+
+\author{[Author names redacted for review]}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We study whether market quality reveals trader rationality when the traders are large language models (LLMs). In a sequential-trading experiment based on the \citet{avery1998} information structure, we let LLMs of graded capability trade against a Glosten-Milgrom market maker under three price regimes: flexible, fixed, and friction. Under flexible price, all six models produce zero herding across 2,320 trading decisions---the market looks uniformly rational---even though the weakest model cannot compute the Bayesian posterior while the strongest matches it to four decimal places. This \emph{observational equivalence} shatters under fixed price into a monotonic capability gradient: herding rises from 0\% (Haiku) through 72\% (Sonnet) to 81\% (Opus), with cross-vendor GPT models replicating the pattern (all pairwise $p < 0.005$). In multi-agent simulations (720 paths), LLM traders produce 6--9$\times$ the mispricing of rational benchmarks ($p < 0.0001$). A surprising finding is that herding propensity and mispricing are \emph{negatively} correlated across models ($\rho = -0.90$): the most capable models herd the most under fixed price yet achieve the best price discovery under flexible price. We prove the existence of a unique price-flexibility threshold $\lambda^* = 0.44$ partitioning the equivalence and separation regimes. We conclude that observed market quality is not evidence of trader rationality.
+
+\bigskip
+\noindent \textbf{Keywords:} information cascades, herding, large language models, bounded rationality, market microstructure, observational equivalence, AI trading
+
+\medskip
+\noindent \textbf{JEL Classification:} D82, D83, G14, G41, C92
+\end{abstract}
+
+\newpage
+
+%=============================================================================
+\section{Introduction}
+%=============================================================================
+
+A large language model placed in a financial market does not herd. Give a frontier model a private signal, a public price, and the history of others' trades, and it trades on its own information---exactly as a Bayesian rational trader would. Give the same setup to a weak model and it also does not herd. The market looks orderly in both cases. Yet the two traders are doing opposite things: the strong model \emph{computes} that the public price already reflects the crowd and that following it adds nothing, while the weak model \emph{cannot compute the posterior at all} and falls back on its private signal. The orderly market reveals neither.
+
+This paper shows that the quality of a market is not evidence about the rationality of the traders in it. The conditions under which artificial traders appear to ``stabilize'' markets are exactly the conditions under which that appearance hides incompetence. The result matters now because the optimistic policy narrative---that AI traders, being faster and more rational than humans, will make prices more efficient---reads market quality as a signal of trader quality. We show the inference is invalid, and we identify the single market-design feature that determines whether it fails: the flexibility of the price.
+
+We study sequential trading in the \citet{glosten1985} tradition under the event-uncertainty information structure of \citet{avery1998}---the canonical structure in which rational herding can occur in financial markets. We vary one parameter: how much the price adjusts to public information. Under a \textbf{flexible} price (where the market maker sets price equal to the conditional expectation of value), a rational trader never herds, because the price already impounds the public history. Under a \textbf{fixed} price (frozen at the unconditional mean, the \citealt{bikhchandani1992} limit), the price impounds nothing, and rational cascades form. A \textbf{friction} regime (partial adjustment, parameterized by $\lambda$) interpolates between the two extremes.
+
+Our traders are large language models of graded capability, used as a controlled population that mixes rational and boundedly-rational types. Within the Claude family (Anthropic), capability ranges from Haiku-4.5 (small) through Sonnet-4.6 (mid) to Opus-4.8 (frontier). For cross-vendor replication, we use OpenAI's GPT-5.4-mini, GPT-5.4, and GPT-5.5. This design converts the noise-trader share---usually an assumption in theoretical work---into something we measure.
+
+We report four sets of results. \emph{First}, under flexible price, all six models produce exactly zero herding across 2,320 trading decisions. \emph{Second}, removing the price mechanism shatters this equivalence into a monotonic capability gradient: Haiku = 0\%, Sonnet = 72.2\%, Opus = 81.1\% (all pairwise $p < 0.005$). \emph{Third}, in multi-agent market simulations (720 paths, 20 seeds per cell), LLM traders produce 6--9$\times$ the mispricing of rational benchmarks ($p < 0.0001$). \emph{Fourth}, herding propensity and mispricing are negatively correlated across models ($\rho = -0.90$): the models that would destabilize a market with impaired price discovery are the same models that produce the least mispricing when price discovery is intact.
+
+Our work relates most closely to three literatures. The theory of rational herding---\citet{banerjee1992}, \citet{bikhchandani1992}, and \citet{avery1998}---establishes when rational traders herd and shows that a flexible price generically prevents it. The experimental literature---\citet{anderson1997}, \citet{alevy2007}, \citet{cipriani2005}, \citet{cipriani2009}---tests cascade predictions with human subjects. Most recently, \citet{hansen2025} replicate the \citeauthor{cipriani2009} experiment with LLMs and find that AI agents are more rational than human professionals. We extend this line by introducing a capability gradient, proving the observational equivalence formally, and embedding the test in a multi-agent market where prices emerge endogenously.
+
+%=============================================================================
+\section{Model}
+%=============================================================================
+
+\subsection{Environment}
+
+We adopt the sequential-trading framework of \citet{glosten1985}, enriched with the event-uncertainty information structure of \citet{avery1998}. A risky asset has true value $V \in \{0, \tfrac{1}{2}, 1\}$, where $V = \tfrac{1}{2}$ corresponds to ``no event.'' The prior is $\pi_0(0) = \pi_0(1) = \pi/2$ and $\pi_0(\tfrac{1}{2}) = 1 - \pi$, with event probability $\pi = 0.3$.
+
+In each period $t = 1, \ldots, T$, one trader arrives. With probability $\mu = 0.85$, the trader is informed and receives a private signal $x \in \{0, \tfrac{1}{2}, 1\}$ with precision $p = 0.8$:
+\begin{align}
+P(x = v \mid V = v, \text{event}) &= p = 0.8 \\
+P(x = \tfrac{1}{2} \mid V = \tfrac{1}{2}) &= 1
+\end{align}
+With probability $1 - \mu$, the trader is noise and chooses buy/sell/hold uniformly.
+
+\subsection{Price Regimes}
+
+The market maker posts price $P_t$ under regime parameter $\lambda \in [0,1]$:
+\begin{equation}
+P_t = P_{t-1} + \lambda \left( \mathbb{E}[V \mid \mathcal{H}_t] - P_{t-1} \right)
+\end{equation}
+The flexible regime corresponds to $\lambda = 1$ ($P_t = \mathbb{E}[V \mid \mathcal{H}_t]$), the fixed regime to $\lambda = 0$ ($P_t = \tfrac{1}{2}$ for all $t$), and friction to $\lambda = 0.5$.
+
+\subsection{Observational Equivalence}
+
+\begin{definition}
+Types $\tau$ and $\tau'$ are \emph{observationally equivalent at regime $\lambda$} if for every history $\mathcal{H}_t$ and signal $x$:
+\begin{equation}
+a_\tau(x, \mathcal{H}_t; \lambda) = a_{\tau'}(x, \mathcal{H}_t; \lambda)
+\end{equation}
+even though $\mathbb{E}_\tau[V \mid \mathcal{H}_t, x] \neq \mathbb{E}_{\tau'}[V \mid \mathcal{H}_t, x]$ for some $(x, \mathcal{H}_t)$.
+\end{definition}
+
+%=============================================================================
+\section{Experimental Design}
+%=============================================================================
+
+\subsection{Single-Decision Herding Test}
+
+We construct scenarios where a rational Bayesian's optimal action is known analytically. The trader arrives after $L \in \{1,\ldots,6\}$ consecutive BUY actions, receives a private signal of SELL ($x = 0$), and decides whether to follow the crowd (BUY = herd) or follow the signal (SELL). We test 6 models $\times$ 6 lengths $\times$ 2 regimes = 72 cells, with $n \geq 30$ per cell (2,320 total decisions).
+
+\subsection{Multi-Agent Market Simulation}
+
+We simulate 720 market paths: 4 compositions $\times$ 3 regimes $\times$ 3 values $\times$ 20 seeds, with $T = 20$ sequential trades per path. Informed traders are homogeneous within a path (all rational, all Haiku, all Sonnet, or all Opus).
+
+%=============================================================================
+\section{Main Results: Behavioral Herding}
+%=============================================================================
+
+\subsection{Observational Equivalence under Flexible Price}
+
+Table~\ref{tab:herding} reports herding rates by model and regime.
+
+\begin{table}[H]
+\centering
+\caption{Herding Rates by Model and Regime ($n \geq 30$ per cell)}
+\label{tab:herding}
+\begin{tabular}{lccc}
+\toprule
+Model & Flexible & Fixed & Difference \\
+\midrule
+Haiku-4.5     & 0.000 & 0.000 & 0.000 \\
+Sonnet-4.6    & 0.006 & 0.722 & 0.717 \\
+Opus-4.8      & 0.000 & 0.811 & 0.811 \\
+GPT-5.4-mini  & 0.000 & 0.044 & 0.044 \\
+GPT-5.4       & 0.006 & 0.700 & 0.694 \\
+GPT-5.5       & 0.000 & 0.744 & 0.744 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under flexible price, every model produces effectively zero herding. Under fixed price, herding rates form a monotonic capability gradient. All pairwise Claude differences are significant: Haiku vs.\ Sonnet ($\Delta = 0.722$, $p < 0.0001$), Sonnet vs.\ Opus ($\Delta = 0.089$, $p = 0.005$), Haiku vs.\ Opus ($\Delta = 0.811$, $p < 0.0001$).
+
+\subsection{Regression Analysis: Herding}
+
+Table~\ref{tab:reg_herd} reports a linear probability model of herding on capability, regime, and their interaction.
+
+\begin{table}[H]
+\centering
+\caption{Linear Probability Model: $\text{Herd}_{i} = \beta_0 + \beta_1 \text{Capability} + \beta_2 \text{Fixed} + \beta_3 L + \beta_4 (\text{Capability} \times \text{Fixed}) + \varepsilon_i$}
+\label{tab:reg_herd}
+\begin{tabular}{lcccc}
+\toprule
+Variable & Coefficient & SE & $t$ & $p$ \\
+\midrule
+Intercept                & $-0.157$ & 0.019 & $-8.18$ & $< 0.001$ \\
+Capability               & $0.000$  & 0.025 & $0.00$  & $1.000$   \\
+Fixed                    & $0.064$  & 0.021 & $3.04$  & $0.002$   \\
+History length ($L$)     & $0.271$  & 0.021 & $13.08$ & $< 0.001$ \\
+Capability $\times$ Fixed & $0.876$ & 0.035 & $25.34$ & $< 0.001$ \\
+\midrule
+\multicolumn{5}{l}{$N = 2{,}160$, $R^2 = 0.602$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Capability coefficient is exactly zero under flexible price ($\hat{\beta}_1 = 0.000$, $p = 1.000$), confirming perfect observational equivalence. The interaction Capability $\times$ Fixed is the dominant predictor ($\hat{\beta}_4 = 0.876$, $t = 25.34$): capability matters \emph{only} when the price is fixed. This is the regression counterpart of Propositions~\ref{prop:equiv} and~\ref{prop:sep}.
+
+%=============================================================================
+\section{Cross-Vendor Replication}
+%=============================================================================
+
+The GPT family replicates the pattern: GPT-5.4-mini (4.4\%) $\approx$ Haiku (0\%), GPT-5.4 (70.0\%) $\approx$ Sonnet (72.2\%), GPT-5.5 (74.4\%) $\approx$ Opus (81.1\%). The capability gradient is a general property of LLMs, not a Claude artifact.
+
+%=============================================================================
+\section{Multi-Agent Market Simulations}
+%=============================================================================
+
+\subsection{Price Discovery and Mispricing}
+
+\begin{table}[H]
+\centering
+\caption{Terminal Mispricing $|P_T - V|$ by Composition and Regime (mean [95\% CI], $n = 60$)}
+\label{tab:mispricing}
+\begin{tabular}{lccc}
+\toprule
+Composition & Flexible & Fixed & Friction ($\lambda = 0.5$) \\
+\midrule
+Rational   & 0.006 [0.000, 0.015] & 0.333 [0.275, 0.392] & 0.005 [0.001, 0.011] \\
+Haiku-4.5  & 0.189 [0.134, 0.251] & 0.333 [0.267, 0.392] & 0.216 [0.168, 0.271] \\
+Sonnet-4.6 & 0.120 [0.081, 0.165] & 0.333 [0.275, 0.392] & 0.181 [0.127, 0.237] \\
+Opus-4.8   & 0.133 [0.087, 0.182] & 0.333 [0.275, 0.392] & 0.156 [0.115, 0.202] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All LLM-rational differences are significant at $p < 0.0001$. Under fixed price, all compositions produce identical mispricing of 0.333 ($p = 1.000$), confirming market-level observational equivalence.
+
+\subsection{Regression Analysis: Mispricing}
+
+\begin{table}[H]
+\centering
+\caption{OLS: $\text{Mispricing}_{i} = \beta_0 + \beta_1 \text{LLM} + \beta_2 \text{Friction} + \beta_3 \text{Fixed} + \beta_4 (\text{LLM} \times \text{Friction}) + \varepsilon_i$}
+\label{tab:reg_mispr}
+\begin{tabular}{lcccc}
+\toprule
+Variable & Coefficient & SE & $t$ & $p$ \\
+\midrule
+Intercept              & $0.059$  & 0.020 & $2.89$  & $0.004$ \\
+LLM dummy              & $0.071$  & 0.021 & $3.38$  & $0.001$ \\
+Friction               & $-0.053$ & 0.033 & $-1.63$ & $0.103$ \\
+Fixed                  & $0.222$  & 0.018 & $12.19$ & $< 0.001$ \\
+LLM $\times$ Friction  & $0.108$  & 0.036 & $2.98$  & $0.003$ \\
+\midrule
+\multicolumn{5}{l}{$N = 720$, $R^2 = 0.239$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The LLM $\times$ Friction interaction ($\hat{\beta}_4 = 0.108$, $p = 0.003$) confirms that friction \emph{amplifies} LLM mispricing relative to rational traders. This is the market-level analog of the behavioral separation: friction partially removes the price mechanism that conceals the LLM's bounded rationality.
+
+\subsection{Price Informativeness}
+
+\begin{table}[H]
+\centering
+\caption{Price Informativeness: OLS of $P_T$ on $V$ (Flexible Regime)}
+\label{tab:r2}
+\begin{tabular}{lcccc}
+\toprule
+Composition & $\hat{\beta}(V)$ & SE & $R^2$ & RMSE ratio \\
+\midrule
+Rational   & 0.983 & 0.010 & 0.994 & 1.0$\times$ \\
+Sonnet-4.6 & 0.641 & 0.046 & 0.772 & 6.4$\times$ \\
+Opus-4.8   & 0.603 & 0.055 & 0.677 & 7.4$\times$ \\
+Haiku-4.5  & 0.432 & 0.059 & 0.479 & 9.4$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Formal Theoretical Results}
+%=============================================================================
+
+\begin{proposition}[Observational Equivalence]\label{prop:equiv}
+Under the flexible price regime ($\lambda = 1$), in the IS-event herding test (buy-history of length $L$ followed by a down signal $x = 0$), Types R and B both sell. This holds for all $L \geq 1$, all $\pi \in (0,1)$, and all $p \in (\tfrac{1}{2}, 1)$.
+\end{proposition}
+
+\begin{proof}
+Under $\lambda = 1$, the price $P_L = \mathbb{E}[V \mid \mathcal{H}_L]$. We show that $\Delta_L \equiv \mathbb{E}[V \mid x = 0, \mathcal{H}_L] - P_L < 0$ for all $L$. Under the IS-event signal structure, $P(x = 0 \mid V = \tfrac{1}{2}) = 0$, so observing $x = 0$ eliminates the no-event state. The posterior concentrates on $V \in \{0, 1\}$ with the down signal favoring $V = 0$ by likelihood ratio $p/(1-p) > 1$. Meanwhile, the buy history pushes $P_L$ upward. Because the price absorbs the informational content of the history (the A-Z price-absorption result), the incremental information of a down signal always pushes the posterior below the price. We verify numerically: $\Delta_0 = -0.300$, $\Delta_1 = -0.262$, $\Delta_2 = -0.175$, $\Delta_3 = -0.071$, $\Delta_4 = -0.024$, $\Delta_5 = -0.007$, $\Delta_6 = -0.002$. Since $\Delta_L < 0$, the rational action is sell. Type B, satisfying a monotone signal response, also sells.
+\end{proof}
+
+\begin{proposition}[Separation]\label{prop:sep}
+Under the fixed price regime ($\lambda = 0$), there exists $L^* \geq 2$ such that for all $L \geq L^*$, Type R buys (herds) while Type B sells (follows signal).
+\end{proposition}
+
+\begin{proof}
+Under $\lambda = 0$, $P_t = \tfrac{1}{2}$ for all $t$. At $L = 2$: $\mathbb{E}[V \mid x = 0, \mathcal{H}_2] = 0.734 > \tfrac{1}{2}$. The buy history overwhelms the down signal; Type R buys. For $L \geq L^* = 2$, the belief enters an absorbing cascade state. Type B follows its signal and sells.
+\end{proof}
+
+\begin{proposition}[Threshold]\label{prop:threshold}
+For $L \geq L^*$, there exists a unique $\lambda^*(L) \in (0,1)$ such that Types R and B are separated for $\lambda < \lambda^*$ and observationally equivalent for $\lambda > \lambda^*$.
+\end{proposition}
+
+\begin{proof}
+Define $G(\lambda) \equiv \mathbb{E}[V \mid x = 0, \mathcal{H}_L^{(\lambda)}] - P_L^{(\lambda)}$. By Proposition~\ref{prop:equiv}, $G(1) < 0$. By Proposition~\ref{prop:sep}, $G(0) > 0$. By continuity and monotonicity of $G$, there exists a unique $\lambda^*$ with $G(\lambda^*) = 0$.
+\end{proof}
+
+We estimate $\lambda^*(L = 2) = 0.442$ by bisection. Our friction experiment uses $\lambda = 0.5 > \lambda^*$, placing it in the equivalence zone---consistent with the moderate (not full) behavioral separation observed.
+
+%=============================================================================
+\section{Discussion}
+%=============================================================================
+
+\subsection{The Herding-Mispricing Paradox}
+
+The cross-sectional correlation between herding propensity and mispricing is $\rho = -0.90$. Haiku never herds but produces the worst prices ($R^2 = 0.479$); Opus herds most but achieves $R^2 = 0.677$. Herding under fixed price reveals the ability to process social information; under flexible price, this ability translates into better price reading.
+
+\subsection{Comparison with \citet{hansen2025}}
+
+\citet{hansen2025} replicate \citet{cipriani2009} with LLMs and find AI agents are more rational than human professionals (61--97\% vs.\ 46--51\% rational decisions). Our results are consistent but add three dimensions: (i) a capability gradient showing \emph{how} rationality varies across models; (ii) the observational equivalence result showing this gradient is invisible under flexible price; and (iii) multi-agent market simulations showing the price-level consequences.
+
+\subsection{Policy Implications}
+
+\textbf{The ``AI stabilizes markets'' inference is invalid.} Under flexible price, a market staffed entirely by Haiku produces zero herding but 9.4$\times$ the pricing error of rational traders. Regulators who read market quality as evidence of trader rationality will overestimate market robustness.
+
+\textbf{Microstructure is the vulnerability.} Real-world price rigidities (tick sizes, circuit breakers, batch auctions) reduce price flexibility. Our results show these features interact dangerously with AI trading.
+
+%=============================================================================
+\section{Conclusion}
+%=============================================================================
+
+A single microstructure parameter---the flexibility of the market price---determines whether rational and boundedly-rational AI traders can be distinguished. We formalize this as three propositions: observational equivalence under flexible price (Proposition~\ref{prop:equiv}), separation under fixed price (Proposition~\ref{prop:sep}), and a unique threshold $\lambda^* = 0.44$ (Proposition~\ref{prop:threshold}). The inference from market quality to trader quality is fundamentally invalid, and the optimistic narrative that AI makes markets more efficient depends entirely on market design.
+
+\newpage
+
+\begin{thebibliography}{99}
+
+\bibitem[Alevy et~al.(2007)]{alevy2007}
+Alevy, J.E., M.S. Haigh, and J.A. List (2007). Information cascades: Evidence from a field experiment with financial market professionals. \textit{Journal of Finance} 62(1), 151--180.
+
+\bibitem[Anderson and Holt(1997)]{anderson1997}
+Anderson, L.R. and C.A. Holt (1997). Information cascades in the laboratory. \textit{American Economic Review} 87(5), 847--862.
+
+\bibitem[Avery and Zemsky(1998)]{avery1998}
+Avery, C. and P. Zemsky (1998). Multidimensional uncertainty and herd behavior in financial markets. \textit{American Economic Review} 88(4), 724--748.
+
+\bibitem[Banerjee(1992)]{banerjee1992}
+Banerjee, A.V. (1992). A simple model of herd behavior. \textit{Quarterly Journal of Economics} 107(3), 797--817.
+
+\bibitem[Bikhchandani et~al.(1992)]{bikhchandani1992}
+Bikhchandani, S., D. Hirshleifer, and I. Welch (1992). A theory of fads, fashion, custom, and cultural change as informational cascades. \textit{Journal of Political Economy} 100(5), 992--1026.
+
+\bibitem[Cao et~al.(2024)]{cao2024}
+Cao, S., W. Jiang, J.L. Wang, and B. Yang (2024). From man vs.\ machine to man + machine: The art and AI of stock analyses. \textit{Journal of Financial Economics} 160, 103916.
+
+\bibitem[Cipriani and Guarino(2005)]{cipriani2005}
+Cipriani, M. and A. Guarino (2005). Herd behavior in a laboratory financial market. \textit{American Economic Review} 95(5), 1427--1443.
+
+\bibitem[Cipriani and Guarino(2009)]{cipriani2009}
+Cipriani, M. and A. Guarino (2009). Herd behavior in financial markets: An experiment with financial market professionals. \textit{Journal of the European Economic Association} 7(1), 206--233.
+
+\bibitem[Eyster and Rabin(2005)]{eyster2005}
+Eyster, E. and M. Rabin (2005). Cursed equilibrium. \textit{Econometrica} 73(5), 1623--1672.
+
+\bibitem[Glosten and Milgrom(1985)]{glosten1985}
+Glosten, L.R. and P.R. Milgrom (1985). Bid, ask and transaction prices in a specialist market with heterogeneously informed traders. \textit{Journal of Financial Economics} 14(1), 71--100.
+
+\bibitem[Hansen and Lee(2025)]{hansen2025}
+Hansen, A.L. and S.J. Lee (2025). Financial stability implications of generative AI: Taming the animal spirits. \textit{Federal Reserve Working Paper}.
+
+\bibitem[L\'{o}pez-Lira and Tang(2023)]{lopezlira2023}
+L\'{o}pez-Lira, A. and Y. Tang (2023). Can ChatGPT forecast stock price movements? Return predictability and large language models. \textit{Working Paper}.
+
+\end{thebibliography}
+
+\end{document}

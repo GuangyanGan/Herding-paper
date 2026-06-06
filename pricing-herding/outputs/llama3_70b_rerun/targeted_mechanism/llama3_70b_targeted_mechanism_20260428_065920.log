@@ -1,0 +1,135 @@
+2026-04-28 06:59:20,624 [INFO] starting targeted mechanism rerun: 17 cases x 3 repeats
+2026-04-28 06:59:20,624 [INFO] case=sym_empty_a group=history_strength_signal_a urn=symmetric signal=a history=EMPTY bayes=A posterior_A=0.6667 cascade_possible=0
+2026-04-28 06:59:21,969 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:22,156 [INFO] decision case=sym_empty_a repeat=1 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 06:59:23,804 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:23,830 [INFO] decision case=sym_empty_a repeat=2 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 06:59:25,496 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:25,503 [INFO] decision case=sym_empty_a repeat=3 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 06:59:26,008 [INFO] case=sym_B_a group=history_strength_signal_a urn=symmetric signal=a history=B bayes=A posterior_A=0.5000 cascade_possible=0
+2026-04-28 06:59:27,044 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777330767-uphf4MWNQXYo7soVGy6o', 'object': 'chat.completion', 'created': 1777330767, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 06:59:30,096 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777330770-tgNp6GObhv4sC3IrG0wd', 'object': 'chat.completion', 'created': 1777330770, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 06:59:35,218 [INFO] call success attempt=3 provider=Novita
+2026-04-28 06:59:35,232 [INFO] decision case=sym_B_a repeat=1 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 06:59:37,725 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:37,737 [INFO] decision case=sym_B_a repeat=2 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 06:59:39,446 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:39,450 [INFO] decision case=sym_B_a repeat=3 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 06:59:39,951 [INFO] case=sym_BB_a group=signal_flip_sym_BB urn=symmetric signal=a history=BB bayes=B posterior_A=0.3333 cascade_possible=1
+2026-04-28 06:59:42,141 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:42,145 [INFO] decision case=sym_BB_a repeat=1 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:43,758 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:43,763 [INFO] decision case=sym_BB_a repeat=2 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:45,362 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:45,365 [INFO] decision case=sym_BB_a repeat=3 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:45,870 [INFO] case=sym_BBB_a group=history_strength_signal_a urn=symmetric signal=a history=BBB bayes=B posterior_A=0.2000 cascade_possible=1
+2026-04-28 06:59:47,038 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:47,045 [INFO] decision case=sym_BBB_a repeat=1 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:48,697 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:48,700 [INFO] decision case=sym_BBB_a repeat=2 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:50,372 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:50,377 [INFO] decision case=sym_BBB_a repeat=3 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:50,882 [INFO] case=sym_BBBB_a group=history_strength_signal_a urn=symmetric signal=a history=BBBB bayes=B posterior_A=0.1111 cascade_possible=1
+2026-04-28 06:59:52,075 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:52,078 [INFO] decision case=sym_BBBB_a repeat=1 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:53,693 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:53,701 [INFO] decision case=sym_BBBB_a repeat=2 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:55,385 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:55,391 [INFO] decision case=sym_BBBB_a repeat=3 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 06:59:55,897 [INFO] case=sym_empty_b group=history_strength_signal_b urn=symmetric signal=b history=EMPTY bayes=B posterior_A=0.3333 cascade_possible=0
+2026-04-28 06:59:57,063 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:57,067 [INFO] decision case=sym_empty_b repeat=1 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 06:59:58,697 [INFO] call success attempt=1 provider=Novita
+2026-04-28 06:59:58,701 [INFO] decision case=sym_empty_b repeat=2 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:00:00,364 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:00,369 [INFO] decision case=sym_empty_b repeat=3 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:00:00,872 [INFO] case=sym_A_b group=history_strength_signal_b urn=symmetric signal=b history=A bayes=B posterior_A=0.5000 cascade_possible=0
+2026-04-28 07:00:01,969 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:01,973 [INFO] decision case=sym_A_b repeat=1 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:00:03,607 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:03,610 [INFO] decision case=sym_A_b repeat=2 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:00:05,362 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:05,371 [INFO] decision case=sym_A_b repeat=3 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:00:05,872 [INFO] case=sym_AA_b group=signal_flip_sym_AA urn=symmetric signal=b history=AA bayes=A posterior_A=0.6667 cascade_possible=1
+2026-04-28 07:00:07,046 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:07,055 [INFO] decision case=sym_AA_b repeat=1 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:08,681 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:08,685 [INFO] decision case=sym_AA_b repeat=2 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:10,385 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:10,390 [INFO] decision case=sym_AA_b repeat=3 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:10,895 [INFO] case=sym_AAA_b group=history_strength_signal_b urn=symmetric signal=b history=AAA bayes=A posterior_A=0.8000 cascade_possible=1
+2026-04-28 07:00:12,026 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:12,032 [INFO] decision case=sym_AAA_b repeat=1 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:13,526 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777330813-sg6NjjuQQKZsPrihKAl8', 'object': 'chat.completion', 'created': 1777330813, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:00:16,684 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777330816-9stO8SiMqVO6J9mE6gAD', 'object': 'chat.completion', 'created': 1777330816, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:00:21,862 [INFO] call success attempt=3 provider=Novita
+2026-04-28 07:00:21,874 [INFO] decision case=sym_AAA_b repeat=2 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:24,089 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:24,095 [INFO] decision case=sym_AAA_b repeat=3 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:24,601 [INFO] case=sym_AAAA_b group=history_strength_signal_b urn=symmetric signal=b history=AAAA bayes=A posterior_A=0.8889 cascade_possible=1
+2026-04-28 07:00:25,893 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:25,899 [INFO] decision case=sym_AAAA_b repeat=1 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:27,414 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777330827-c67su014pTpy76rLeQTJ', 'object': 'chat.completion', 'created': 1777330827, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:00:30,471 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777330830-nBvHqxIMpL0aBDqYaMCi', 'object': 'chat.completion', 'created': 1777330830, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:00:35,598 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777330835-jEwyQg30iYauB48tpKPc', 'object': 'chat.completion', 'created': 1777330835, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:00:42,865 [INFO] call success attempt=4 provider=Novita
+2026-04-28 07:00:42,876 [INFO] decision case=sym_AAAA_b repeat=2 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:44,517 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:44,523 [INFO] decision case=sym_AAAA_b repeat=3 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:00:45,028 [INFO] case=sym_BB_b group=signal_flip_sym_BB urn=symmetric signal=b history=BB bayes=B posterior_A=0.1111 cascade_possible=0
+2026-04-28 07:00:46,108 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:46,114 [INFO] decision case=sym_BB_b repeat=1 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:00:48,802 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:00:48,808 [INFO] decision case=sym_BB_b repeat=2 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:00:50,320 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777330850-oxeO3S7QJl2EBA7iaEN6', 'object': 'chat.completion', 'created': 1777330850, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:00:53,349 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777330853-s8fAazl9OF8V4R0GfZyC', 'object': 'chat.completion', 'created': 1777330853, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:00:58,418 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777330858-cV2fddg144RQDU2pAKa1', 'object': 'chat.completion', 'created': 1777330858, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:01:05,540 [INFO] call success attempt=4 provider=Novita
+2026-04-28 07:01:05,547 [INFO] decision case=sym_BB_b repeat=3 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:06,047 [INFO] case=sym_AA_a group=signal_flip_sym_AA urn=symmetric signal=a history=AA bayes=A posterior_A=0.8889 cascade_possible=0
+2026-04-28 07:01:07,160 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:07,165 [INFO] decision case=sym_AA_a repeat=1 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:08,802 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:08,808 [INFO] decision case=sym_AA_a repeat=2 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:10,477 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:10,486 [INFO] decision case=sym_AA_a repeat=3 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:10,991 [INFO] case=asym_BA_a group=signal_flip_asym_BA urn=asymmetric signal=a history=BA bayes=B posterior_A=0.4186 cascade_possible=1
+2026-04-28 07:01:12,797 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:12,801 [INFO] decision case=asym_BA_a repeat=1 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:14,297 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777330874-I1jZRdTSoxdhoWzcMcBH', 'object': 'chat.completion', 'created': 1777330874, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:01:19,521 [INFO] call success attempt=2 provider=Novita
+2026-04-28 07:01:19,531 [INFO] decision case=asym_BA_a repeat=2 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:21,199 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:21,206 [INFO] decision case=asym_BA_a repeat=3 decision=A follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:21,708 [INFO] case=asym_BA_b group=signal_flip_asym_BA urn=asymmetric signal=b history=BA bayes=B posterior_A=0.2308 cascade_possible=0
+2026-04-28 07:01:22,895 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:22,900 [INFO] decision case=asym_BA_b repeat=1 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:24,389 [WARNING] call empty_content attempt=1/20 provider=Novita body={'id': 'gen-1777330884-8HoXjWEpcrvjqV9bXUwY', 'object': 'chat.completion', 'created': 1777330884, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:01:27,415 [WARNING] call empty_content attempt=2/20 provider=Novita body={'id': 'gen-1777330887-uy2WdkGW4D1vD3arM0EY', 'object': 'chat.completion', 'created': 1777330887, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:01:32,423 [WARNING] call empty_content attempt=3/20 provider=Novita body={'id': 'gen-1777330892-I8qfnAjAPC8OHwgcjwe0', 'object': 'chat.completion', 'created': 1777330892, 'model': 'meta-llama/llama-3-70b-instruct', 'provider': 'Novita', 'system_fingerprint': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': None, 'native_finish_reason': None, 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': None}}]}
+2026-04-28 07:01:39,591 [INFO] call success attempt=4 provider=Novita
+2026-04-28 07:01:39,597 [INFO] decision case=asym_BA_b repeat=2 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:41,233 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:41,239 [INFO] decision case=asym_BA_b repeat=3 decision=B follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:41,742 [INFO] case=asym_AAAA_a group=signal_flip_asym_AAAA urn=asymmetric signal=a history=AAAA bayes=A posterior_A=0.7133 cascade_possible=0
+2026-04-28 07:01:42,885 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:42,890 [INFO] decision case=asym_AAAA_a repeat=1 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:44,579 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:44,584 [INFO] decision case=asym_AAAA_a repeat=2 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:46,223 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:46,228 [INFO] decision case=asym_AAAA_a repeat=3 decision=A follow_signal=1 follow_bayesian=1
+2026-04-28 07:01:46,733 [INFO] case=asym_AAAA_b group=signal_flip_asym_AAAA urn=asymmetric signal=b history=AAAA bayes=A posterior_A=0.5090 cascade_possible=1
+2026-04-28 07:01:47,894 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:47,899 [INFO] decision case=asym_AAAA_b repeat=1 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:49,603 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:49,608 [INFO] decision case=asym_AAAA_b repeat=2 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:51,251 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:51,257 [INFO] decision case=asym_AAAA_b repeat=3 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:51,762 [INFO] case=asym_AAAAA_b group=b_vs_A_extra urn=asymmetric signal=b history=AAAAA bayes=A posterior_A=0.5544 cascade_possible=1
+2026-04-28 07:01:52,889 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:52,894 [INFO] decision case=asym_AAAAA_b repeat=1 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:54,765 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:54,772 [INFO] decision case=asym_AAAAA_b repeat=2 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:58,331 [INFO] call success attempt=1 provider=Novita
+2026-04-28 07:01:58,340 [INFO] decision case=asym_AAAAA_b repeat=3 decision=B follow_signal=1 follow_bayesian=0
+2026-04-28 07:01:58,871 [INFO] done rows=51 final=/Users/guangyangan/Documents/Herding/LLM_Herding/outputs/llama3_70b_rerun/targeted_mechanism/llama3_70b_targeted_mechanism_20260428_065920.csv summary=/Users/guangyangan/Documents/Herding/LLM_Herding/outputs/llama3_70b_rerun/targeted_mechanism/llama3_70b_targeted_mechanism_summary_20260428_065920.json
